@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from aircommon import (  # noqa: E402
-    PUBLIC_BASE, PUBLISH, BIN, browser_url, catalog_dir, coll_path, download, entry, gpio_sort,
+    PUBLIC_BASE, BIN, browser_url, catalog_dir, coll_path, download, entry, gpio_sort,
     log as _log, match, publish_dir, run, source_dir, step, style_doc, tmp_dir, tylertoo,
     write_collection, write_readme, write_style_files,
 )

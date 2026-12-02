@@ -25,9 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from aircommon import (  # noqa: E402
-    PUBLIC_BASE, BIN, browser_url, catalog_dir, coll_path, gpio_sort, log as _log, match,
-    publish_dir, run, source_dir, step, style_doc, tmp_dir, tylertoo, write_collection,
-    write_readme, write_style_files, REGISTRY,
+    PUBLIC_BASE, browser_url, catalog_dir, coll_path, gpio_sort, log as _log, match,
+    publish_dir, source_dir, step, style_doc, tmp_dir, tylertoo, write_collection,
+    write_readme, write_style_files,
 )
 import oacommon as oa  # noqa: E402
 import refmatch  # noqa: E402
@@ -271,7 +271,7 @@ def build_parquet(release: str) -> dict:
              length(m.match_rules) - length(replace(m.match_rules, '+', '')) DESC, m.match_km NULLS LAST, m.sid) AS rn
           FROM src s JOIN src_match m ON m.sid = s.sid) WHERE rn = 1""")
     stats["match_items"] = con.execute("SELECT count(*) FROM item_match").fetchone()[0]
-    sql = f"""
+    sql = """
     SELECT m.qid, 'https://www.wikidata.org/wiki/' || m.qid AS wikidata_url, m.label_en,
            m.icao, m.iata, m.faa, m.other_codes,
            m.country_qid, m.country_iso2, m.country_name,
@@ -735,7 +735,6 @@ def update_registry(release: str) -> None:
 
 
 def thumbnail() -> None:
-    import pandas as pd  # noqa: F401
     refmatch.thumbnail(coll_path(ID), where=lambda g: g["patronage"].notna(), context=lambda g: g["patronage"].isna(),
                        sort_by="patronage", window="-170,-58,190,78", size=2.0, context_size=0.2)
 

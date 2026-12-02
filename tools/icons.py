@@ -12,7 +12,6 @@ without one it gets the group's glyph.
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 

@@ -206,7 +206,6 @@ STYLES = [
 
 def write_styles() -> None:
     s = {}
-    n = ID
     s["condicion.json"] = style_doc(ID, PMTILES.name, "Argentina aerodromes by condicion",
                                     [circle("condicion", match("condicion", COND))], ATTRIBUTION)
     s["tipo.json"] = style_doc(ID, PMTILES.name, "Argentina aerodromes by tipo",

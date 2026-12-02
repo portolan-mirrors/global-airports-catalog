@@ -72,7 +72,6 @@ COLUMNS = [
 def build_parquet() -> dict:
     import duckdb
     import geopandas as gpd
-    import pandas as pd
 
     OUT.mkdir(parents=True, exist_ok=True)
     gpkg = download(GPKG_URL, source_dir(ID) / "flugplaetze-heliports_2056.gpkg", force=ARGS.refresh)

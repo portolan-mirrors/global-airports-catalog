@@ -178,7 +178,6 @@ def build_parquet() -> dict:
             link.append("on placeholder square"); dist.append(0.0); aidx.append(best)
             continue
         c = gm.representative_point()
-        kx = 111_320.0 * np.cos(np.radians(c.y))
         near = tree.query(gm.buffer(1500 / 111_000 * 1.7))
         ds = [(eunat._local(gm, c.y, c.x).distance(eunat._local(a.geometry.iat[j], c.y, c.x)), j) for j in near]
         ds = [t for t in ds if t[0] <= 1000]

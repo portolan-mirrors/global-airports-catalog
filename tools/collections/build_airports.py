@@ -523,7 +523,7 @@ def main() -> int:
     ap.add_argument("--skip-tiles", action="store_true")
     args = ap.parse_args()
     oa.fetch(force=args.refresh)
-    info = build_parquet()
+    build_parquet()
     tiles = build_tiles() if not args.skip_tiles or not PMTILES.exists() else {"command": "(skipped)", "zmin": 0, "zmax": 12}
     write_styles()
     f = facts()

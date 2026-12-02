@@ -64,7 +64,7 @@ COLUMNS = [
     ("gps_code", "string", f"Source column `gps_code`. A four-letter ICAO-style airport code. The [5.0.0 changelog]({CHANGELOG}) says the column was renamed `icao_code`, but the 5.0.0 files this collection reads still carry `gps_code`, so the name is kept. Null on {{gps_null}} rows. Not an OurAirports `gps_code`: for the join use `ourairports_id`."),
     ("iata_code", "string", "Source column `iata_code`. Three-letter IATA code. Null on {iata_null} rows."),
     ("wikipedia", "string", "Source column `wikipedia`. URL of the airport's English Wikipedia article (the data uses http://). Null on {wiki_null} rows. On {wiki_list} row(s) it is a list article rather than the airport's own page."),
-    ("natlscale", "double", f"Source column `natlscale`. Not documented by Natural Earth. Values that occur: {{natl_values}}; each `scalerank` has one value except rank 3, which has two. It looks like a cartographic scale hint but this is not stated by Natural Earth."),
+    ("natlscale", "double", "Source column `natlscale`. Not documented by Natural Earth. Values that occur: {natl_values}; each `scalerank` has one value except rank 3, which has two. It looks like a cartographic scale hint but this is not stated by Natural Earth."),
     ("comments", "string", "Source column `comments`. Not documented by Natural Earth. Free-text notes left by the data's editors on {comments_n} rows, such as 'ok', '???' or 'fixed name'. Treat as an editing trace, not as data."),
     ("wikidataid", "string", f"Source column `wikidataid`. The Wikidata item (QID) of the airport. Added in Natural Earth 4.1.0 ('Add wikidataid and name translations to airports', [changelog]({CHANGELOG})). Null on {{wd_null}} rows."),
     ("wdid_score", "int32", "Source column `wdid_score`. Not documented by Natural Earth. The changelog lists it only as a column removed from populated places. Values that occur: {score_values}. Do not use it as a join filter."),
@@ -233,7 +233,6 @@ def write_styles(f) -> None:
     s["military.json"] = style_doc(ID, PMTILES.name, "Military in the type text", [
         circle("military", match("military_class", MIL_COLORS), radius=RADIUS_FLAT,
                sort=["match", ["get", "military_class"], "military in type", 2, 1])], ATTRIBUTION)
-    lab_all = ["has", "scalerank"]
     s["labelled.json"] = style_doc(ID, PMTILES.name, "Natural Earth airports labelled", [
         circle("rank", step("scalerank", RANK_BASE, RANK_COLORS)),
         {"id": "labels-major", "type": "symbol", "source": ID, "source-layer": ID, "minzoom": 3,

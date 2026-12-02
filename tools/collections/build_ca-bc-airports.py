@@ -101,7 +101,6 @@ def build_parquet(files: dict) -> dict:
     m = ao.oa_match(con, "src", country="CA", code_rungs=CODE_RUNGS, radius_km=RADIUS_KM,
                     name_radius_km=NAME_RADIUS_KM)
     con.register("m", m)
-    dmeaning = lambda attr: (f"(SELECT meaning FROM dict_df WHERE attr = '{attr}' AND val = ")  # noqa: E731
     sql = f"""
     SELECT r.SEQUENCE_ID AS sequence_id, r.AIRPORT_NAME AS airport_name, r.DESCRIPTION AS description,
            (SELECT meaning FROM dict_df WHERE attr = 'DESCRIPTION' AND val = r.DESCRIPTION) AS description_desc,

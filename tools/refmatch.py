@@ -114,7 +114,7 @@ def match(con, src: str = "src", out: str = "src_match") -> dict:
                    WHEN km <= 20 AND sim >= 0.70 THEN 'medium' END AS conf
     FROM _cand""")
     n_cand = con.execute("SELECT count(DISTINCT sid) FROM _cand").fetchone()[0]
-    con.execute(f"""
+    con.execute("""
     CREATE OR REPLACE TEMP TABLE _best AS
     SELECT sid, id AS ourairports_id, rules[1] AS match_rule, array_to_string(rules, '+') AS match_rules,
            conf AS match_confidence, round(km, 3) AS match_km, round(sim, 3) AS match_name_similarity
@@ -131,7 +131,7 @@ def match(con, src: str = "src", out: str = "src_match") -> dict:
     FROM {src} s, (SELECT unnest([-1, 0, 1]) AS v) dx, (SELECT unnest([-1, 0, 1]) AS v) dy
     WHERE s.lat IS NOT NULL AND s.lon IS NOT NULL AND norm_name(s.name) <> ''
       AND NOT EXISTS (SELECT 1 FROM _best b WHERE b.sid = s.sid)""")
-    con.execute(f"""
+    con.execute("""
     CREATE OR REPLACE TEMP TABLE _fb AS
     SELECT sid, ourairports_id, 'spatial_name' AS match_rule, 'spatial_name' AS match_rules,
            'medium' AS match_confidence, round(km, 3) AS match_km, round(sim, 3) AS match_name_similarity
@@ -185,7 +185,6 @@ def thumbnail(cid: str, *, where=None, context=None, sort_by=None, window: str =
     returns rows to draw first as faint grey dots. Everything else is tools/thumbnail.py's code.
     """
     import json
-    import sys as _sys
     from pathlib import Path
 
     import geopandas as gpd

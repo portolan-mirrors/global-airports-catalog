@@ -193,7 +193,6 @@ def build_parquet() -> dict:
     import duckdb
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial;")
-    cols = ", ".join(f'"{c}"' for c, _, _ in COLUMNS if c in g.columns)
     derived = {
         "categorie_desc": desc_sql("categorie", CATEGORIE), "nature_desc": desc_sql("nature", NATURE),
         "usage_desc": desc_sql("usage", USAGE), "etat_de_l_objet_desc": desc_sql("etat_de_l_objet", ETAT),

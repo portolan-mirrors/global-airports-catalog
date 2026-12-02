@@ -30,8 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from aircommon import (  # noqa: E402
-    PUBLIC_BASE, BIN, browser_url, catalog_dir, coll_path, download, gpio_sort, log as _log,
-    match, publish_dir, run, source_dir, step, style_doc, tmp_dir, tylertoo, write_collection,
+    PUBLIC_BASE, browser_url, catalog_dir, coll_path, download, gpio_sort, log as _log,
+    match, publish_dir, source_dir, step, style_doc, tmp_dir, tylertoo, write_collection,
     write_readme, write_style_files,
 )
 import oacommon as oa  # noqa: E402
@@ -701,7 +701,6 @@ CODE_RULES = "; ".join(f"`{r}` ({d})" for r, d in refmatch.RULES if r not in ("i
 
 
 def colspec(f):
-    es = next(r for r in f["per_source"] if r[0] == "eurostat_avia_paoa")
     return [
         ("row_id", "int32", "Derived. Sequence number of the row after sorting by source, source key, metric and year. Not stable across releases; the natural key is (`source`, `source_airport_key`, `metric`, `year`)."),
         ("source", "string", "Derived. Which publisher: `eurostat_avia_paoa`, `faa_enplanements`, `statcan_23100253` or `bitre_airport_traffic`."),

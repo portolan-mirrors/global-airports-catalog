@@ -17,10 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-import oacommon as oa  # noqa: E402
 from aircommon import (  # noqa: E402
-    BIN, browser_url, catalog_dir, coll_path, gpio_sort, publish_dir, run, tmp_dir,
-    write_collection, write_readme,
+    browser_url, catalog_dir, coll_path, gpio_sort, write_collection, write_readme,
 )
 
 STOP = {"airport", "airstrip", "aerodrome", "airfield", "field", "station", "strip", "heliport", "helipad",

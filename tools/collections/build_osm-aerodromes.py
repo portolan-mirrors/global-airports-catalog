@@ -45,7 +45,7 @@ COLUMNS = [
     ("osm_version", "int32", "Derived. The OpenStreetMap element version Overture read, from the `@` suffix of `sources[1].record_id`."),
     ("osm_url", "string", "Derived. `https://www.openstreetmap.org/<osm_type>/<osm_id>`: the element's history and the place to fix it."),
     ("osm_updated", "timestamp", "When the OpenStreetMap element was last edited, as Overture records it in `sources[1].update_time`."),
-    ("class", "string", f"Overture's classification: international_airport, regional_airport, municipal_airport, airport, private_airport, military_airport, seaplane_airport, airstrip, heliport. Overture says only that the class is derived from OSM tags and publishes no mapping table ([infrastructure class list](https://docs.overturemaps.org/schema/reference/base/types/infrastructure_class/)). This catalog's research dossier has a cross-tabulation of class against the aeroway, aerodrome:type, aerodrome and military tags; it is not a simple function of aerodrome:type."),
+    ("class", "string", "Overture's classification: international_airport, regional_airport, municipal_airport, airport, private_airport, military_airport, seaplane_airport, airstrip, heliport. Overture says only that the class is derived from OSM tags and publishes no mapping table ([infrastructure class list](https://docs.overturemaps.org/schema/reference/base/types/infrastructure_class/)). This catalog's research dossier has a cross-tabulation of class against the aeroway, aerodrome:type, aerodrome and military tags; it is not a simple function of aerodrome:type."),
     ("aeroway", "string", f"The OSM `aeroway` tag: aerodrome, airstrip or heliport. See [Key:aeroway]({WIKI}/Key:aeroway)."),
     ("name", "string", "Overture `names.primary`, normally the OSM `name` tag."),
     ("name_en", "string", "Overture `names.common['en']`, normally the OSM `name:en` tag."),
@@ -105,7 +105,7 @@ def build_parquet() -> dict:
                  FROM a JOIN oa o ON {cond} WHERE {dist} < 20000""" for name, cond, pri in code_rules]
     con.execute(f"""CREATE TEMP TABLE code_m AS SELECT * EXCLUDE rn FROM (
         SELECT *, row_number() OVER (PARTITION BY fid ORDER BY pri, d) rn FROM ({' UNION ALL '.join(parts)})) WHERE rn = 1""")
-    con.execute(f"""CREATE TEMP TABLE near_m AS SELECT * EXCLUDE rn FROM (
+    con.execute("""CREATE TEMP TABLE near_m AS SELECT * EXCLUDE rn FROM (
         SELECT a.id AS fid, o.id AS oa_id, 'within 2 km' AS how, 9 AS pri,
                ST_Distance_Sphere(ST_FlipCoordinates(ST_ClosestPoint(a.geometry, ST_Point(o.longitude_deg, o.latitude_deg))),
                                   ST_Point(o.latitude_deg, o.longitude_deg)) AS d,

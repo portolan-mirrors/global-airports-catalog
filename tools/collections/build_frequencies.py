@@ -16,7 +16,6 @@ sit on one point. Every number quoted in the docs is computed here at build time
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
