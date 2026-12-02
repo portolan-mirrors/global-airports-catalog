@@ -9,7 +9,7 @@
   ],
   "id": "derived/source-gaps",
   "title": "Source gaps: airports missing from OurAirports or OpenStreetMap",
-  "description": "Where the open sources disagree: 14,753 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.",
+  "description": "Where the open sources disagree: 17,513 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.",
   "license": "ODbL-1.0",
   "keywords": [
     "airports",
@@ -86,8 +86,8 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:53:17Z",
-  "table:row_count": 49362,
+  "updated": "2026-12-02T17:26:55Z",
+  "table:row_count": 52122,
   "table:columns": [
     {
       "name": "gap",
@@ -183,10 +183,10 @@
       "roles": [
         "data"
       ],
-      "file:size": 2743739,
-      "file:checksum": "1220ddbf1792d038af77fb332088e3c8979e1bcae32c1492e2e0347e0df7f550fbc9",
+      "file:size": 3041801,
+      "file:checksum": "1220d4ec3125539efb21a9f53eb9e094dcda25ffbb211472e3479064493d8be9d9cb",
       "table:primary_geometry": "geometry",
-      "table:row_count": 49362
+      "table:row_count": 52122
     },
     "pmtiles": {
       "href": "./source-gaps.pmtiles",
@@ -195,8 +195,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 12698359,
-      "file:checksum": "12204984d47e2cffaff4d05864c98a1cbcee310e93ba2b43057ca3c0e724cae67e83",
+      "file:size": 13466574,
+      "file:checksum": "1220072ef26eb5f9bf9f75f2e67aa9a275ba70f266cb302d8740fa451697689d241d",
       "pmtiles:layers": [
         "source-gaps"
       ]
@@ -217,12 +217,12 @@
       "href": "./styles/corroboration.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Missing from OurAirports: how many sources agree",
-      "description": "Only the airports missing from OurAirports, light to dark by how many independent sources have them: 1, 2, 3, 4 or more. Several sources agreeing makes a real gap likely.",
+      "description": "Only the airports missing from OurAirports, light to dark by how many independent sources have them: 1, 2, 3 or more. Several sources agreeing makes a real gap likely.",
       "roles": [
         "style"
       ],
-      "file:size": 1857,
-      "file:checksum": "1220febe844082a40a408d659b1470f49a8374ac32c9aeebf91b97e1289b372a77c8"
+      "file:size": 1774,
+      "file:checksum": "1220db8a5746d5949196cc06d49681185f274156d416edbe31f8af68c28de26e65ea"
     },
     "style-missing-from-osm-by-type": {
       "href": "./styles/missing-from-osm-by-type.json",
@@ -243,8 +243,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2568,
-      "file:checksum": "12208ca0d5b54210d1e45d25c57a79352ce034677300cfef86be2792b2cda48956be"
+      "file:size": 2687,
+      "file:checksum": "122077d95a603345a8ba5434aafe9ce3122b6f2bf85633eb72098141d13e903eb902"
     },
     "style-with-codes": {
       "href": "./styles/with-codes.json",
@@ -264,8 +264,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 222432,
-      "file:checksum": "12204c044f7162e740c4d09af81078a16d73c651d09063ea7804046840ebaa10fbad"
+      "file:size": 226715,
+      "file:checksum": "1220ede740ef96ab0e85e9416f62a95c4b98d6f1e3c9ac05bacfd8a0840c2b15c6f6"
     }
   },
   "links": [

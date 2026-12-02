@@ -1,0 +1,241 @@
+{
+  "version": 8,
+  "name": "Wikidata airports over one million passengers, labelled",
+  "metadata": {
+    "portolan:collection": "reference/wikidata-airports"
+  },
+  "sources": {
+    "wikidata-airports": {
+      "type": "vector",
+      "url": "pmtiles://../wikidata-airports.pmtiles",
+      "attribution": "Wikidata (CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "patronage",
+      "type": "circle",
+      "source": "wikidata-airports",
+      "source-layer": "wikidata-airports",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "patronage"
+          ],
+          "#ffffb2",
+          100000,
+          "#fed976",
+          500000,
+          "#feb24c",
+          1000000,
+          "#fd8d3c",
+          5000000,
+          "#fc4e2a",
+          10000000,
+          "#e31a1c",
+          25000000,
+          "#b10026",
+          50000000,
+          "#67001f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "patronage"
+            ],
+            1.6,
+            1000000,
+            2.6,
+            10000000,
+            4.2,
+            50000000,
+            5.5
+          ],
+          5,
+          [
+            "step",
+            [
+              "get",
+              "patronage"
+            ],
+            3.0,
+            1000000,
+            4.6,
+            10000000,
+            7.0,
+            50000000,
+            9.0
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "patronage"
+            ],
+            5.0,
+            1000000,
+            7.0,
+            10000000,
+            10.0,
+            50000000,
+            13.0
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "patronage"
+          ],
+          "rgba(20,20,20,0.6)",
+          100000,
+          "rgba(20,20,20,0.6)",
+          500000,
+          "rgba(20,20,20,0.6)",
+          1000000,
+          "rgba(20,20,20,0.6)",
+          5000000,
+          "rgba(20,20,20,0.6)",
+          10000000,
+          "rgba(255,255,255,0.85)",
+          25000000,
+          "rgba(255,255,255,0.85)",
+          50000000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "patronage"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        ">=",
+        [
+          "coalesce",
+          [
+            "get",
+            "patronage"
+          ],
+          0
+        ],
+        1000000
+      ]
+    },
+    {
+      "id": "labels",
+      "type": "symbol",
+      "source": "wikidata-airports",
+      "source-layer": "wikidata-airports",
+      "minzoom": 3,
+      "filter": [
+        ">=",
+        [
+          "coalesce",
+          [
+            "get",
+            "patronage"
+          ],
+          0
+        ],
+        1000000
+      ],
+      "layout": {
+        "text-field": [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "coalesce",
+            [
+              "get",
+              "iata"
+            ],
+            [
+              "get",
+              "icao"
+            ],
+            ""
+          ],
+          6,
+          [
+            "coalesce",
+            [
+              "get",
+              "label_en"
+            ],
+            [
+              "get",
+              "iata"
+            ],
+            ""
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-anchor": "top",
+        "symbol-sort-key": [
+          "-",
+          0,
+          [
+            "coalesce",
+            [
+              "get",
+              "patronage"
+            ],
+            0
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#3b0a0a",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.2
+      }
+    }
+  ],
+  "glyphs": "https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf"
+}

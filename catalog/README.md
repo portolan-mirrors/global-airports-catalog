@@ -4,7 +4,7 @@
 
 Every airport, airstrip, heliport and seaplane base in the world that open data knows of, brought together from the sources that describe them, as cloud-native GeoParquet and PMTiles with map styles. The public-domain [OurAirports](https://ourairports.com/) database is the spine. [OpenStreetMap](https://www.openstreetmap.org/) adds aerodrome outlines, runway geometry and remote strips. National aviation authorities that publish their aerodrome registers openly add the official record for their countries, and [Wikidata](https://www.wikidata.org/) and statistical offices add identifiers and passenger counts. A derived crosswalk links the same airport across every source, and gap layers show where the sources disagree. Collections are grouped by source because their licenses differ: public domain, CC BY, national open licences and the share-alike ODbL. Each collection states its own license and producer. Read the [agent guide](AGENTS.md) before you query.
 
-20 collections, 1,550,096 rows, in 5 groups.
+22 collections, 1,638,461 rows, in 5 groups.
 
 ## Collections
 
@@ -44,14 +44,16 @@ Every airport, airstrip, heliport and seaplane base in the world that open data 
 | Collection | Source | License | Rows | Docs |
 |---|---|---|---:|---|
 | [Natural Earth airports (1:10m)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/reference/natural-earth-airports/collection.json) | [Natural Earth 1:10m Cultural Vectors, Airports (ne_10m_airports)](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/airports/) | [Public domain (Natural Earth terms of use)](https://www.naturalearthdata.com/about/terms-of-use/) | 893 | [README](reference/natural-earth-airports/README.md) · [agent guide](reference/natural-earth-airports/AGENTS.md) |
+| [Wikidata airports](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/collection.json) | [Wikidata Query Service (items with an ICAO, IATA or FAA airport code)](https://www.wikidata.org/wiki/Q1248784) | [Creative Commons CC0 1.0 Universal (Wikidata licensing)](https://www.wikidata.org/wiki/Wikidata:Licensing) | 38,735 | [README](reference/wikidata-airports/README.md) · [agent guide](reference/wikidata-airports/AGENTS.md) |
+| [Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/collection.json) | [Eurostat avia_paoa; FAA CY enplanements; Statistics Canada 23-10-0253-01; BITRE Australia airport traffic data](https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table) | [Mixed: per-row `source_license` (CC BY 4.0, US public domain, Open Government Licence - Canada, CC BY 3.0 AU)](https://github.com/portolan-mirrors/global-airports-catalog/blob/main/catalog/reference/passenger-traffic/README.md#source-and-license) | 44,110 | [README](reference/passenger-traffic/README.md) · [agent guide](reference/passenger-traffic/AGENTS.md) |
 
 ### [Derived: cross-source products](derived/README.md)
 
 | Collection | Source | License | Rows | Docs |
 |---|---|---|---:|---|
 | [Distance to the nearest airport (H3 grid)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/collection.json) | [Computed from OurAirports airports (this catalog)](https://ourairports.com/data/) | [Public domain (derived only from public-domain OurAirports data)](https://ourairports.com/data/) | 590,432 | [README](derived/airport-access/README.md) · [agent guide](derived/airport-access/AGENTS.md) |
-| [Airport crosswalk across all sources](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json) | [Computed from every source collection in this catalog](https://github.com/portolan-mirrors/global-airports-catalog) | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | 101,169 | [README](derived/airport-crosswalk/README.md) · [agent guide](derived/airport-crosswalk/AGENTS.md) |
-| [Source gaps: airports missing from OurAirports or OpenStreetMap](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/collection.json) | [Computed from every source collection in this catalog](https://github.com/portolan-mirrors/global-airports-catalog) | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | 49,362 | [README](derived/source-gaps/README.md) · [agent guide](derived/source-gaps/AGENTS.md) |
+| [Airport crosswalk across all sources](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json) | [Computed from every source collection in this catalog](https://github.com/portolan-mirrors/global-airports-catalog) | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | 103,929 | [README](derived/airport-crosswalk/README.md) · [agent guide](derived/airport-crosswalk/AGENTS.md) |
+| [Source gaps: airports missing from OurAirports or OpenStreetMap](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/collection.json) | [Computed from every source collection in this catalog](https://github.com/portolan-mirrors/global-airports-catalog) | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | 52,122 | [README](derived/source-gaps/README.md) · [agent guide](derived/source-gaps/AGENTS.md) |
 
 ## Sources assessed
 
@@ -158,7 +160,7 @@ behind each verdict, with citations, is in
 | [BTS T-100 segment and market tables](https://www.transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EEE&Yv0x=D) | future | Best open route-level passenger source but covers US carriers and US-touching routes only; not downloaded. A route layer is a later collection. |
 | [ANAC Brazil, Dados Estatisticos do Transporte Aereo](https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/dados-estatisticos) | pending | Data is verified (ICAO-keyed, 2000 to 2026) but the licence statement could not be obtained: the gov.br pages return a CAPTCHA to automated clients. Not republished until the licence is confirmed. |
 | [UK CAA airport data](https://www.caa.co.uk/data-and-analysis/uk-aviation-market/airports/uk-airport-data/) | pending | Annual tables keyed by airport name; the licence is not stated on the page we read (UK government data is often under the Open Government Licence, which is unconfirmed here). Not republished until confirmed. Eurostat avia_paoa stops at 2019 for UK airports. |
-| [ACI World airport traffic reports](https://aci.aero/data-centre/) | rejected | Not open: ACI's airport traffic statistics are sold or member-only, with no open licence. |
+| [ACI World airport traffic reports](https://aci.aero/data-centre/) | rejected | Not assessed in depth: no openly licensed bulk download was found; ACI presents its data centre as a commercial product. Unverified. |
 
 ## License and attribution
 

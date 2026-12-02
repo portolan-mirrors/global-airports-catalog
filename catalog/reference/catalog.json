@@ -7,7 +7,7 @@
   "id": "reference",
   "title": "Reference and traffic",
   "description": "Identifier and importance data that is not itself a list of aerodromes: [Wikidata](https://www.wikidata.org/) airport items with their codes and passenger counts, the curated [Natural Earth](https://www.naturalearthdata.com/) airports for small-scale maps, and open passenger statistics from statistical offices. Use these to label, rank and filter the other collections.",
-  "updated": "2026-12-02T16:53:17Z",
+  "updated": "2026-12-02T17:26:55Z",
   "links": [
     {
       "rel": "root",
@@ -80,6 +80,18 @@
       "href": "./natural-earth-airports/collection.json",
       "type": "application/json",
       "title": "Natural Earth airports (1:10m)"
+    },
+    {
+      "rel": "child",
+      "href": "./wikidata-airports/collection.json",
+      "type": "application/json",
+      "title": "Wikidata airports"
+    },
+    {
+      "rel": "child",
+      "href": "./passenger-traffic/collection.json",
+      "type": "application/json",
+      "title": "Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE)"
     }
   ]
 }

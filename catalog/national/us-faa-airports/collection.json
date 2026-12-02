@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:35:08Z",
+  "updated": "2026-12-02T17:26:26Z",
   "table:row_count": 19451,
   "table:columns": [
     {
@@ -396,8 +396,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 1504126,
-      "file:checksum": "122073424708a22e087b9418d0be39f8f334d77370432598e7a13b9e2d64906769bc",
+      "file:size": 1505024,
+      "file:checksum": "1220b5556262badd26f1a972e35a058c70041194c1eaf6f56708ed2b1dfc926e03be",
       "table:primary_geometry": "geometry",
       "table:row_count": 19451
     },
@@ -408,8 +408,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 9633681,
-      "file:checksum": "1220746dfaa0ec9190acf927591ce05888db4a4f1618734e1ea6379278d55368a785",
+      "file:size": 9632202,
+      "file:checksum": "1220faa67e78258eb232f630e4f3b376520dde57c38d8869a9bdf6a8a9d634ead0dc",
       "pmtiles:layers": [
         "us-faa-airports"
       ]

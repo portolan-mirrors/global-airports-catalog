@@ -53,11 +53,11 @@ Public-use airports within 50 km of a point (DuckDB spatial; filter on the bbox 
 ```sql
 INSTALL spatial; LOAD spatial;
 SELECT arpt_id, arpt_name, site_type_desc,
-       round(ST_Distance_Sphere(geometry, ST_Point(-122.38, 37.62)) / 1000, 1) AS km
+       round(ST_Distance_Sphere(ST_FlipCoordinates(geometry), ST_Point(37.62, -122.38)) / 1000, 1) AS km
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-airports/us-faa-airports.parquet')
 WHERE bbox.xmin BETWEEN -123.5 AND -121.2 AND bbox.ymin BETWEEN 36.9 AND 38.3
   AND facility_use_code = 'PU' AND arpt_status = 'O'
-  AND ST_Distance_Sphere(geometry, ST_Point(-122.38, 37.62)) < 50000
+  AND ST_Distance_Sphere(ST_FlipCoordinates(geometry), ST_Point(37.62, -122.38)) < 50000
 ORDER BY km;
 ```
 
@@ -109,7 +109,7 @@ joins the NPIAS and enplanement workbooks and the OurAirports snapshot, writes p
 Tiles:
 
 ```
-(skipped)
+tylertoo tiles us-faa-airports.parquet us-faa-airports.pmtiles --layer-name us-faa-airports --max-zoom 11 --name "FAA airports and landing facilities" --description "Every landing facility in the FAA NASR airport file: airports, heliports, seaplane bases, gliderports, ultralight parks and balloonports" --attribution "FAA NASR (public domain)" --spill-dir <tmp dir> --memory-limit 1500MB -f --entry-zoom tile_rank:7=0,6=0,5=2,4=3,3=5,2=6 --feature-order tile_rank:asc --min-zoom 0 --include-property site_no --include-property site_type_code --include-property arpt_id --include-property icao_id --include-property arpt_name --include-property city --include-property state_code --include-property ownership_type_code --include-property facility_use_code --include-property arpt_status --include-property elev --include-property twr_type_code --include-property far_139_certificate --include-property far_139_class --include-property far_139_type_code --include-property npias_category --include-property npias_hub --include-property npias_role --include-property cy2025_enplanements --include-property ourairports_id --include-property tile_rank --include-property in_npias_list
 ```
 
 Tiles cover z0-z11. Large and medium hubs enter at z0, small hubs at z2, nonhub primaries at z3, other NPIAS airports at z5

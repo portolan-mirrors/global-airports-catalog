@@ -1,0 +1,498 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "reference/passenger-traffic",
+  "title": "Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE)",
+  "description": "Annual passenger counts as one long table, 44,110 rows, one per airport, source, year and metric, from four open sources: Eurostat (EU and EFTA airports, avia_paoa), the US FAA (calendar-year enplanements), Statistics Canada (table 23-10-0253-01) and Australia's BITRE. The sources count different things (arrivals plus departures, or boardings only), so every row carries a `metric` and a `count_basis`, and the maps never put the two on one legend. Rows are matched to [OurAirports](../../ourairports/airports/README.md) and drawn at its point; unmatched rows stay in the table without a geometry. UK and Brazil are not included (licence unconfirmed).",
+  "license": "other",
+  "keywords": [
+    "airports",
+    "passengers",
+    "traffic",
+    "enplanements",
+    "Eurostat",
+    "FAA",
+    "Statistics Canada",
+    "BITRE",
+    "reference"
+  ],
+  "providers": [
+    {
+      "name": "Eurostat",
+      "description": "Statistical office of the European Union. Producer and licensor of avia_paoa.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ec.europa.eu/eurostat/"
+    },
+    {
+      "name": "Federal Aviation Administration",
+      "description": "US civil aviation regulator. Producer of the CY passenger boarding (enplanement) tables.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger"
+    },
+    {
+      "name": "Statistics Canada",
+      "description": "Canada's national statistical office. Producer and licensor of table 23-10-0253-01.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www150.statcan.gc.ca/"
+    },
+    {
+      "name": "Bureau of Infrastructure and Transport Research Economics (BITRE)",
+      "description": "Australian Government research bureau. Producer and licensor of the airport traffic data.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.bitre.gov.au/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Eurostat (avia_paoa), CC BY 4.0; FAA, Passenger Boarding (Enplanement) data; Statistics Canada, Table 23-10-0253-01, Open Government Licence - Canada; BITRE, Airport Traffic Data, CC BY 3.0 AU. Changes made: reshaped into one long table, airports matched to OurAirports.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -176.642783,
+          -42.837032,
+          174.113998,
+          83.091029
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1986-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T17:23:28Z",
+  "table:row_count": 44110,
+  "table:columns": [
+    {
+      "name": "row_id",
+      "type": "int32",
+      "description": "Derived. Sequence number of the row after sorting by source, source key, metric and year. Not stable across releases; the natural key is (`source`, `source_airport_key`, `metric`, `year`)."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Derived. Which publisher: `eurostat_avia_paoa`, `faa_enplanements`, `statcan_23100253` or `bitre_airport_traffic`."
+    },
+    {
+      "name": "source_license",
+      "type": "string",
+      "description": "The publisher's licence for this row, as this catalog records it (see the README, 'Source and license')."
+    },
+    {
+      "name": "source_attribution",
+      "type": "string",
+      "description": "The attribution wording to keep when reusing this row (see the README)."
+    },
+    {
+      "name": "metric",
+      "type": "string",
+      "description": "Derived name of what the number counts, per source: `passengers_carried` (Eurostat PAS_CRD), `enplanements` (FAA), `passengers_enplaned_deplaned` and `passengers_enplaned` (Statistics Canada), `passenger_movements_rpt` (BITRE). The exact definitions are in the README."
+    },
+    {
+      "name": "count_basis",
+      "type": "string",
+      "description": "Derived. 'arrivals plus departures' or 'departures only (boardings)'. Two-way counts are roughly twice boardings for the same airport; never add or compare across the two."
+    },
+    {
+      "name": "year",
+      "type": "int32",
+      "description": "Reference year. Calendar year for Eurostat, FAA and Statistics Canada; for BITRE the year ended 30 June (`period` says which)."
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "description": "'calendar year' or 'year ended 30 June'."
+    },
+    {
+      "name": "value",
+      "type": "int64",
+      "description": "The published count of passengers for that airport, year and metric. Unrounded as published (Statistics Canada and Eurostat values are whole numbers)."
+    },
+    {
+      "name": "value_flag",
+      "type": "string",
+      "description": "The source's quality flag where it gives one. Eurostat: flags such as `p` (provisional) and `e` (estimated) trail the value in its TSV; Statistics Canada: its STATUS code (`E` use with caution, `F` too unreliable, `A`-`D` quality grades). Non-null on 3,385 rows. Not interpreted here."
+    },
+    {
+      "name": "source_airport_key",
+      "type": "string",
+      "description": "The key the source uses: Eurostat `REP_AIRP` code (country prefix, underscore, ICAO code, e.g. `DE_EDDF`; the prefix is Eurostat's, not ISO: `EL` Greece, `UK` United Kingdom); FAA Locid; Statistics Canada `GEO` string (name and province); BITRE `AIRPORT` name."
+    },
+    {
+      "name": "source_airport_name",
+      "type": "string",
+      "description": "The source's name for the airport: Eurostat's REP_AIRP label, FAA 'Airport Name', Statistics Canada GEO, BITRE AIRPORT."
+    },
+    {
+      "name": "source_region",
+      "type": "string",
+      "description": "Eurostat country prefix, FAA state code, or Statistics Canada province name; null for BITRE."
+    },
+    {
+      "name": "icao",
+      "type": "string",
+      "description": "ICAO code where the source keys on it (Eurostat); otherwise null. Not looked up from OurAirports: see `ourairports_ident`."
+    },
+    {
+      "name": "iata",
+      "type": "string",
+      "description": "Always null: none of the four sources publishes IATA codes. Use `ourairports_iata_code`."
+    },
+    {
+      "name": "faa",
+      "type": "string",
+      "description": "FAA location identifier where the source keys on it (FAA); otherwise null."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matched row in the [OurAirports airports collection](../../ourairports/airports/README.md), or null. Code-keyed sources (Eurostat, FAA) are matched by code through tools/refmatch.py; name-keyed sources (Statistics Canada, BITRE) by name and region with a short table of manual matches. See the README for the rules and rates."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matched OurAirports row."
+    },
+    {
+      "name": "ourairports_name",
+      "type": "string",
+      "description": "Derived. `name` of the matched OurAirports row."
+    },
+    {
+      "name": "ourairports_iata_code",
+      "type": "string",
+      "description": "Derived. `iata_code` of the matched OurAirports row."
+    },
+    {
+      "name": "ourairports_iso_country",
+      "type": "string",
+      "description": "Derived. `iso_country` of the matched OurAirports row."
+    },
+    {
+      "name": "ourairports_match_rule",
+      "type": "string",
+      "description": "Derived. The rule that matched the source key. Code sources: Candidates come from code equality (ICAO, FAA LID, IATA) and from equality of the English Wikipedia URL, in this order: `icao_code` (source ICAO = OurAirports icao_code); `ident` (source ICAO = OurAirports ident); `gps_code` (source ICAO = OurAirports gps_code); `local_code` (source FAA LID = OurAirports local_code); `faa_ident` (source FAA LID = OurAirports ident); `faa_k_gps_code` ('K' + source FAA LID = OurAirports gps_code); `faa_k_icao` ('K' + source FAA LID = OurAirports icao_code or ident); `iata_code` (source IATA = OurAirports iata_code); `wikipedia_link` (source English Wikipedia URL = OurAirports wikipedia_link). A candidate is accepted when the two points are within 5 km (`high`), or within 20 km with a normalised-name Jaro-Winkler similarity of at least 0.70 (`medium`); where the source has no coordinate the candidate is accepted unchecked (`unchecked`). Where several OurAirports rows are accepted, the one on which most rules agree wins, then the best confidence, then the best rule, then the nearest, then a row that is not closed. A record with no accepted candidate falls back to the nearest OurAirports row of a compatible family (airport, heliport, seaplane base) within 500 m with similarity at least 0.85, or within 1 km with similarity at least 0.90 (`spatial_name`, `medium`). Names are lower-cased, stripped of accents and of words such as international, airport, airfield, regional and municipal before comparing. The thresholds are the research dossier's proposals from one snapshot and are not validated against labelled pairs. Name sources: `name_exact` (normalised names equal), `municipality_exact`, `name_similar` (name contained in or Jaro-Winkler 0.95 or more) within the same country and, for Canada, province; or `manual_name_table` (a hand-checked entry in the builder)."
+    },
+    {
+      "name": "ourairports_match_confidence",
+      "type": "string",
+      "description": "Derived. For name matches: 'high' for an exact name, 'medium' otherwise and for manual entries. For code matches: 'unchecked', because the sources carry no coordinates to test the distance against. Null where unmatched."
+    },
+    {
+      "name": "is_latest_year",
+      "type": "boolean",
+      "description": "Derived. True where `year` is the last year of this series, defined as the same source, metric and OurAirports airport (or the same source key where unmatched). A series that ended in 2012 has its 2012 row flagged."
+    },
+    {
+      "name": "series_latest_year",
+      "type": "int32",
+      "description": "Derived. The last year of the series, repeated on every row of it."
+    },
+    {
+      "name": "value_2019",
+      "type": "int64",
+      "description": "Derived. The same series' value for 2019, repeated on every row; null where the series has no 2019 row."
+    },
+    {
+      "name": "change_vs_2019_pct",
+      "type": "float64",
+      "description": "Derived. 100 * (value - value_2019) / value_2019, rounded to 0.1, for years after 2019 where the 2019 value is above zero."
+    },
+    {
+      "name": "basis_class",
+      "type": "string",
+      "description": "Derived. 'two-way (arrivals plus departures)' or 'boardings (departures only)', from `metric`. Used by the map styles to keep the two on separate legends."
+    },
+    {
+      "name": "tile_rank",
+      "type": "int32",
+      "description": "Derived. Importance used by the tiles to decide which points survive at low zoom: 3 = two-way value of 10 million or more, or boardings of 5 million or more; 2 = 1 million (two-way) or 500,000 (boardings) or more; 1 otherwise."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Derived. A short label for maps: OurAirports IATA code, else FAA code, else ICAO code, else the first 24 characters of the source name."
+    },
+    {
+      "name": "source_short",
+      "type": "string",
+      "description": "Derived. Publisher name for the source style: Eurostat, FAA, Statistics Canada or BITRE."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. The matched OurAirports point (WKB, OGC:CRS84, longitude and latitude), not a position published by the source. Null where there is no match."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column; null where the geometry is null."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./passenger-traffic.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Passenger traffic, GeoParquet (long table; geometry is the matched OurAirports point, null if unmatched)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 931666,
+      "file:checksum": "12205f6f971196d0cec724406849ccbbc187dabaf85f8df7fa177c37a78534482f7c",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 44110
+    },
+    "pmtiles": {
+      "href": "./passenger-traffic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Passenger traffic, PMTiles (latest-year rows with a geometry; layer: passenger-traffic)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2834973,
+      "file:checksum": "122041c326f3269ec741bcd1d142304f659519485ea2496106fbf7da59e778f259fb",
+      "pmtiles:layers": [
+        "passenger-traffic"
+      ]
+    },
+    "style-latest-two-way": {
+      "href": "./styles/latest-two-way.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Latest figure, arrivals plus departures",
+      "description": "Each series' most recent year, for the sources that count passengers arriving and departing (Eurostat, Statistics Canada total, BITRE), stepped from pale yellow (under 100,000) to dark maroon (50 million or more). FAA boardings are not on this map because they are about half of a two-way count; see the 'boardings' style. Airports shown can have different latest years; see 'Year of the latest figure'.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3061,
+      "file:checksum": "12201dad0a7c29a3f5e67466581ef446450138a47123894f2534e9185f94347fb45e"
+    },
+    "style-boardings": {
+      "href": "./styles/boardings.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Latest figure, boardings only",
+      "description": "Each series' most recent year, for the sources that count passengers boarding only (FAA enplanements, Statistics Canada 'passengers enplaned'), stepped from pale to dark blue on a scale of half the two-way one: the bands are 50,000, 250,000, 500,000, 2.5 million, 5 million, 12.5 million and 25 million. Do not read a blue dot against a yellow-red dot of the two-way style.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3046,
+      "file:checksum": "1220326820e37117d508c4d81b9136940b15a16b802555aa8b691e815f210b86da79"
+    },
+    "style-change-vs-2019": {
+      "href": "./styles/change-vs-2019.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Change from 2019 to the latest year",
+      "description": "Percentage change of a series' latest year against its own 2019 value (same source and metric), red for falls and blue for rises: below -75%, -75 to -50, -50 to -25, -25 to -5, within 5% (white), +5 to +25, +25 to +50, +50% or more. A ratio inside one series, so it can sit on one legend across sources, but the latest year differs by source and airport.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2259,
+      "file:checksum": "12209ec01746edab6a8130b94678bc8347f3379a1142469f0627d4860dd02c04fa03"
+    },
+    "style-source": {
+      "href": "./styles/source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Source",
+      "description": "Colour by publisher: Eurostat (indigo), FAA (orange), Statistics Canada (red), BITRE (teal). Coverage map: UK and most of Africa, Asia and South America are missing from these four sources.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1927,
+      "file:checksum": "1220bd901b37527bf088be2160d73d1cd68182605c4ff56c11be51564c9ad6296a3a"
+    },
+    "style-latest-year": {
+      "href": "./styles/latest-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Year of the latest figure",
+      "description": "Grey: latest figure from before 2019. Blue shades: 2019, 2020 to 2021, 2022, 2023, 2024, 2025 or later. Airports whose series ended years ago are still on the other maps with their last figure.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2047,
+      "file:checksum": "12206648d8841f0c7e1eb829b9a9454755c6bc6a9ec1c726c25803de8712862df9d2"
+    },
+    "style-count-basis": {
+      "href": "./styles/count-basis.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Counting basis",
+      "description": "Orange: the figure counts arrivals plus departures. Blue: the figure counts boardings only (departures). Shows which airports can be read on which of the two maps.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1820,
+      "file:checksum": "1220ea3e478600a5e6db94f0268130d00724e5ca5e147d486d9fe036a7f6507979ff"
+    },
+    "style-labelled": {
+      "href": "./styles/labelled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Busiest airports, labelled",
+      "description": "Two-way figures coloured as in the default style; airports with 10 million or more are labelled with the IATA code (or the source's code or name) from zoom 3 and with the OurAirports name from zoom 6.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4507,
+      "file:checksum": "12207f9a247aa3d594c518f8d83a27ac40315ba6a684c44cf1abef83ced43dc4e6d4"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 120348,
+      "file:checksum": "1220123ea7f24e8d2a9fcf875ea033809f2578e81529e1e0b700c157c56c7195f4c6"
+    },
+    "source-eurostat": {
+      "href": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/avia_paoa/?format=TSV&compressed=true",
+      "type": "application/gzip",
+      "title": "Eurostat avia_paoa bulk TSV (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-faa": {
+      "href": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger",
+      "type": "text/html",
+      "title": "FAA passenger boarding (enplanement) data page (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-statcan": {
+      "href": "https://www150.statcan.gc.ca/n1/tbl/csv/23100253-eng.zip",
+      "type": "application/zip",
+      "title": "Statistics Canada 23-10-0253-01 full table CSV (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-bitre": {
+      "href": "https://data.gov.au/data/dataset/airport-traffic-data",
+      "type": "text/html",
+      "title": "BITRE airport traffic data on data.gov.au (original)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Reference and traffic"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/collection.json",
+      "type": "application/json",
+      "title": "Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/passenger-traffic.png",
+      "type": "image/png",
+      "title": "Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table",
+      "type": "text/html",
+      "title": "Eurostat avia_paoa; FAA CY enplanements; Statistics Canada 23-10-0253-01; BITRE Australia airport traffic data (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/blob/main/catalog/reference/passenger-traffic/README.md#source-and-license",
+      "type": "text/html",
+      "title": "Mixed: per-row `source_license` (CC BY 4.0, US public domain, Open Government Licence - Canada, CC BY 3.0 AU)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./passenger-traffic.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Passenger traffic, PMTiles (latest-year rows with a geometry; layer: passenger-traffic)",
+      "pmtiles:layers": [
+        "passenger-traffic"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/collection.json",
+      "type": "text/html",
+      "title": "Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "BITRE to 2024; Eurostat to 2025; FAA to 2025; Statistics Canada to 2025",
+  "airports:assessed_pending": [
+    "ANAC Brazil",
+    "UK CAA"
+  ]
+}

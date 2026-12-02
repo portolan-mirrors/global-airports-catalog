@@ -82,8 +82,8 @@ SOURCES = {
         label="Natural Earth", key="CAST(ne_id AS VARCHAR)", name="name", icao="gps_code", iata="iata_code",
         lon="ST_X(geometry)", lat="ST_Y(geometry)", kind="type", extra={"wikidata": "wikidataid"}),
     "wikidata-airports": dict(
-        label="Wikidata", key="qid", name="label", icao="icao", iata="iata",
-        lon="ST_X(geometry)", lat="ST_Y(geometry)", kind="instance_of_label", extra={"wikidata": "qid"}),
+        label="Wikidata", key="qid", name="label_en", icao="icao", iata="iata",
+        lon="ST_X(geometry)", lat="ST_Y(geometry)", kind="class_group", extra={"wikidata": "qid"}),
 }
 
 

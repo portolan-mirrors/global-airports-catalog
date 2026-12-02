@@ -19,7 +19,7 @@ file for maps, and several map styles. Open one in the
 
 - [OurAirports](../ourairports/README.md), 4 collections
 - [National aviation authorities](../national/README.md), 10 collections
-- [Reference and traffic](../reference/README.md), 1 collection
+- [Reference and traffic](../reference/README.md), 3 collections
 - [Derived: cross-source products](../derived/README.md), 3 collections
 
 See the [catalog README](../README.md) for the licenses across the catalog.

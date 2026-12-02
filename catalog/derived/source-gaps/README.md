@@ -2,35 +2,37 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
 
-Where the open sources disagree: 14,753 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.
+Where the open sources disagree: 17,513 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.
 
 ## The two kinds of gap
 
 | Gap | Rows |
 |---|---:|
 | not in OpenStreetMap | 34,609 |
-| not in OurAirports | 14,753 |
+| not in OurAirports | 17,513 |
 
 **Not in OurAirports.** Candidate airports from the crosswalk. How many independent sources have each one:
 
 | Sources that have it | Rows |
 |---|---:|
-| 1 | 14,553 |
-| 2 | 200 |
+| 1 | 16,913 |
+| 2 | 563 |
+| 3 | 37 |
 
 By source (a candidate found in several sources counts once per source):
 
 | Source collection | Rows |
 |---|---:|
 | osm-aerodromes | 12,712 |
+| wikidata-airports | 3,197 |
 | humanitarian-airstrips | 1,360 |
 | fr-ign-aerodromes | 389 |
 | us-faa-airports | 353 |
 | ca-bc-airports | 79 |
 | au-wa-airstrips | 35 |
 | ar-anac-airports | 11 |
-| ch-foca-aerodromes | 7 |
 | natural-earth-airports | 7 |
+| ch-foca-aerodromes | 7 |
 
 **Not in OpenStreetMap.** Open OurAirports airports (large, medium, small, seaplane base, heliport) that
 no OSM aerodrome links to and no OSM runway, taxiway or apron lies inside. By type:
@@ -58,7 +60,7 @@ Top countries:
 | VE | 553 |
 | PH | 488 |
 
-Gaps that carry an ICAO or IATA code: not in OpenStreetMap 916, not in OurAirports 647.
+Gaps that carry an ICAO or IATA code: not in OurAirports 3,142, not in OpenStreetMap 2,344.
 
 ## Using it to improve the sources
 
@@ -85,10 +87,10 @@ Wikidata (CC0) and Natural Earth (public domain) where those collections are bui
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`source-gaps.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet) | 2.7 MB |
-| PMTiles | [`source-gaps.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.pmtiles) | 12.7 MB |
+| GeoParquet | [`source-gaps.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet) | 3.0 MB |
+| PMTiles | [`source-gaps.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.pmtiles) | 13.5 MB |
 
-Row count: 49,362 (`table:row_count` in [collection.json](collection.json)).
+Row count: 52,122 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
 
@@ -97,7 +99,7 @@ Column meanings: `table:columns` in the same file, and the
 | Style | What it shows |
 |---|---|
 | Which source is missing the airport (default) | Orange points are airports other sources know but OurAirports does not; purple points are open OurAirports airports with no OpenStreetMap aerodrome linked. |
-| Missing from OurAirports: how many sources agree | Only the airports missing from OurAirports, light to dark by how many independent sources have them: 1, 2, 3, 4 or more. Several sources agreeing makes a real gap likely. |
+| Missing from OurAirports: how many sources agree | Only the airports missing from OurAirports, light to dark by how many independent sources have them: 1, 2, 3 or more. Several sources agreeing makes a real gap likely. |
 | Missing from OpenStreetMap, by OurAirports type | Only the OurAirports airports with no OpenStreetMap aerodrome, coloured by OurAirports type: red large, orange medium, blue small, green seaplane base, purple heliport. |
 | Missing from OurAirports, by first source | Only the airports missing from OurAirports, coloured by the first source (alphabetically) that has them. |
 | Gaps that carry an ICAO or IATA code | Gaps whose record carries an ICAO or IATA code, by gap type; coded airports missing from a source are the most surprising gaps. Others are grey context. |

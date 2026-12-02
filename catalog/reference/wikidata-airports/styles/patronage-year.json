@@ -1,0 +1,190 @@
+{
+  "version": 8,
+  "name": "Wikidata airports by year of patronage figure",
+  "metadata": {
+    "portolan:collection": "reference/wikidata-airports"
+  },
+  "sources": {
+    "wikidata-airports": {
+      "type": "vector",
+      "url": "pmtiles://../wikidata-airports.pmtiles",
+      "attribution": "Wikidata (CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-patronage",
+      "type": "circle",
+      "source": "wikidata-airports",
+      "source-layer": "wikidata-airports",
+      "paint": {
+        "circle-color": "#9e9e9e",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.6,
+          5,
+          1.4,
+          9,
+          3,
+          13,
+          5
+        ],
+        "circle-opacity": 0.3
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "patronage_year"
+        ]
+      ]
+    },
+    {
+      "id": "year",
+      "type": "circle",
+      "source": "wikidata-airports",
+      "source-layer": "wikidata-airports",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "patronage_year"
+          ],
+          "#d0d0d0",
+          2019,
+          "#9ecae1",
+          2020,
+          "#6baed6",
+          2022,
+          "#4292c6",
+          2023,
+          "#2171b5",
+          2024,
+          "#08519c",
+          2025,
+          "#08306b"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "patronage"
+            ],
+            1.6,
+            1000000,
+            2.6,
+            10000000,
+            4.2,
+            50000000,
+            5.5
+          ],
+          5,
+          [
+            "step",
+            [
+              "get",
+              "patronage"
+            ],
+            3.0,
+            1000000,
+            4.6,
+            10000000,
+            7.0,
+            50000000,
+            9.0
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "patronage"
+            ],
+            5.0,
+            1000000,
+            7.0,
+            10000000,
+            10.0,
+            50000000,
+            13.0
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "patronage_year"
+          ],
+          "rgba(20,20,20,0.6)",
+          2019,
+          "rgba(20,20,20,0.6)",
+          2020,
+          "rgba(20,20,20,0.6)",
+          2022,
+          "rgba(20,20,20,0.6)",
+          2023,
+          "rgba(255,255,255,0.85)",
+          2024,
+          "rgba(255,255,255,0.85)",
+          2025,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "patronage"
+          ],
+          0
+        ]
+      },
+      "filter": [
+        "has",
+        "patronage_year"
+      ]
+    }
+  ]
+}

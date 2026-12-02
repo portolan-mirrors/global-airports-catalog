@@ -51,9 +51,11 @@ def run_query(name: str, query: str, outdir: Path, manifest: dict, force: bool =
         code, extra = _curl(query, dest)
         part = Path(str(dest) + ".part")
         if code == 200 and part.exists() and part.stat().st_size > 0:
-            first = part.read_text(errors="replace")[:200]
-            if first.lstrip().startswith("<") or first.lstrip().startswith("{"):
-                code = 599  # an HTML or JSON error page, not CSV
+            first = part.read_text(errors="replace").split("\n", 1)[0].strip()
+            m = re.match(r"(?is)\s*select\s+(?:distinct\s+)?((?:\?\w+\s*)+)\s*where", query)
+            want = re.findall(r"\?(\w+)", m.group(1)) if m else None
+            if want is not None and first.split(",") != want:
+                code = 599  # not the CSV we asked for (an error body such as 'upstream request timeout')
             else:
                 part.rename(dest)
                 rows = sum(1 for _ in dest.open("rb")) - 1

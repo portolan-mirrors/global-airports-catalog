@@ -28,9 +28,7 @@
           2,
           "#fd8d3c",
           3,
-          "#d94701",
-          4,
-          "#8c2d04"
+          "#d94701"
         ],
         "circle-radius": [
           "interpolate",
@@ -60,9 +58,7 @@
           2,
           "rgba(20,20,20,0.6)",
           3,
-          "rgba(20,20,20,0.6)",
-          4,
-          "rgba(255,255,255,0.85)"
+          "rgba(20,20,20,0.6)"
         ],
         "circle-stroke-width": [
           "interpolate",

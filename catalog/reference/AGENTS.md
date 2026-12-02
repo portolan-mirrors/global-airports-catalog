@@ -9,6 +9,8 @@ Self: `https://data.source.coop/portolan-mirrors/global-airports-catalog/referen
 | id | Collection | License | Rows | GeoParquet |
 |---|---|---|---:|---|
 | `reference/natural-earth-airports` | Natural Earth airports (1:10m) | other | 893 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/natural-earth-airports/natural-earth-airports.parquet` |
+| `reference/wikidata-airports` | Wikidata airports | CC0-1.0 | 38,735 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/wikidata-airports.parquet` |
+| `reference/passenger-traffic` | Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE) | other | 44,110 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.parquet` |
 
 A collection id is its path from the catalog root, as the Portolan spec requires for a
 nested collection: `reference/natural-earth-airports`, not `natural-earth-airports`.

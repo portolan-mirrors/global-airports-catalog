@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Passenger traffic by source",
+  "metadata": {
+    "portolan:collection": "reference/passenger-traffic"
+  },
+  "sources": {
+    "passenger-traffic": {
+      "type": "vector",
+      "url": "pmtiles://../passenger-traffic.pmtiles",
+      "attribution": "Eurostat (CC BY 4.0); FAA; Statistics Canada (Open Government Licence - Canada); BITRE (CC BY 3.0 AU)"
+    }
+  },
+  "layers": [
+    {
+      "id": "source",
+      "type": "circle",
+      "source": "passenger-traffic",
+      "source-layer": "passenger-traffic",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "source_short"
+          ],
+          "Eurostat",
+          "#3949ab",
+          "FAA",
+          "#e65100",
+          "Statistics Canada",
+          "#c62828",
+          "BITRE",
+          "#00897b",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          3.4,
+          9,
+          5.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "source_short"
+          ],
+          "Eurostat",
+          "rgba(255,255,255,0.85)",
+          "FAA",
+          "rgba(20,20,20,0.6)",
+          "Statistics Canada",
+          "rgba(255,255,255,0.85)",
+          "BITRE",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "value"
+        ]
+      }
+    }
+  ]
+}

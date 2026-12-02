@@ -13,7 +13,7 @@ Data: `https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairp
 | `id` | Stable OurAirports key. Join runways and frequencies on `airport_ref = id`. |
 | `ident` | URL key; navaids join on `associated_airport = ident`. Can change when codes change. |
 | `icao_code` | ICAO location indicator. Unique where present in this snapshot. Join to Wikidata P239, OSM `icao`, national registers. |
-| `iata_code` | IATA code. Unique where present. Note IATA codes exist on 5,786+ airports without scheduled service. |
+| `iata_code` | IATA code. Unique where present. 4,921 airports have an IATA code but no scheduled service, so an IATA code is not a proxy for airline traffic. |
 | `gps_code` | Usually equals `icao_code`; for many small fields it is the only code (for example US FAA LIDs with a K prefix dropped). Not guaranteed unique. |
 | `local_code` | US: the FAA location identifier (NASR `ARPT_ID`). |
 
@@ -49,15 +49,15 @@ ORDER BY longest_runway_ft DESC
 LIMIT 10;
 ```
 
-Airports within 50 km of a point (DuckDB spatial; filter on the bbox first so only nearby row groups are read):
+Airports within 50 km of a point. DuckDB spatial's `ST_Distance_Sphere` takes points in (latitude, longitude) order, so flip the stored (longitude, latitude) geometry; filter on the bbox first so only nearby row groups are read:
 
 ```sql
 INSTALL spatial; LOAD spatial;
 SELECT ident, name, type,
-       round(ST_Distance_Sphere(geometry, ST_Point(4.76, 52.31)) / 1000, 1) AS km
+       round(ST_Distance_Sphere(ST_FlipCoordinates(geometry), ST_Point(52.31, 4.76)) / 1000, 1) AS km
 FROM read_parquet('https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/airports.parquet')
 WHERE bbox.xmin BETWEEN 4.0 AND 5.5 AND bbox.ymin BETWEEN 51.8 AND 52.8
-  AND ST_Distance_Sphere(geometry, ST_Point(4.76, 52.31)) < 50000
+  AND ST_Distance_Sphere(ST_FlipCoordinates(geometry), ST_Point(52.31, 4.76)) < 50000
 ORDER BY km;
 ```
 

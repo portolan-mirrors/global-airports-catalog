@@ -45,7 +45,7 @@ COLUMNS = [
     ("osm_version", "int32", "Derived. The OpenStreetMap element version Overture read, from the `@` suffix of `sources[1].record_id`."),
     ("osm_url", "string", "Derived. `https://www.openstreetmap.org/<osm_type>/<osm_id>`: the element's history and the place to fix it."),
     ("osm_updated", "timestamp", "When the OpenStreetMap element was last edited, as Overture records it in `sources[1].update_time`."),
-    ("class", "string", f"Overture's classification, derived by Overture from OSM tags (aeroway plus aerodrome:type and related tags): international_airport, regional_airport, municipal_airport, airport, private_airport, military_airport, seaplane_airport, airstrip, heliport. Overture assigns it, not the mapper; see the [infrastructure class list](https://docs.overturemaps.org/schema/reference/base/types/infrastructure_class/) and this catalog's research dossier for the mapping."),
+    ("class", "string", f"Overture's classification: international_airport, regional_airport, municipal_airport, airport, private_airport, military_airport, seaplane_airport, airstrip, heliport. Overture says only that the class is derived from OSM tags and publishes no mapping table ([infrastructure class list](https://docs.overturemaps.org/schema/reference/base/types/infrastructure_class/)). This catalog's research dossier has a cross-tabulation of class against the aeroway, aerodrome:type, aerodrome and military tags; it is not a simple function of aerodrome:type."),
     ("aeroway", "string", f"The OSM `aeroway` tag: aerodrome, airstrip or heliport. See [Key:aeroway]({WIKI}/Key:aeroway)."),
     ("name", "string", "Overture `names.primary`, normally the OSM `name` tag."),
     ("name_en", "string", "Overture `names.common['en']`, normally the OSM `name:en` tag."),
@@ -309,8 +309,10 @@ The [source gaps](../../derived/source-gaps/README.md) collection follows this u
 
 ## Quirks
 
-- Overture's `class` is a mapping of OSM tags, not a mapper's statement. `airport` is the catch-all
-  for aerodromes with no further role tag.
+- Overture's `class` is derived from OSM tags by Overture, not stated by a mapper, and Overture publishes
+  no mapping table. `airport` is by far the largest class ({f['by_class'].get('airport', 0):,} rows); the
+  [research dossier](https://github.com/portolan-mirrors/global-airports-catalog/blob/main/docs/research/overture-osm.md)
+  cross-tabulates class against the OSM tags.
 - `aerodrome_type` and `aerodrome` are free text in practice; values such as `military/public` and
   `international;public` occur.
 - `ele` is text. Cast with `try_cast(ele AS DOUBLE)`; units are metres by OSM convention, not enforced.

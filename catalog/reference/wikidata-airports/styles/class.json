@@ -1,0 +1,125 @@
+{
+  "version": 8,
+  "name": "Wikidata airports by class",
+  "metadata": {
+    "portolan:collection": "reference/wikidata-airports"
+  },
+  "sources": {
+    "wikidata-airports": {
+      "type": "vector",
+      "url": "pmtiles://../wikidata-airports.pmtiles",
+      "attribution": "Wikidata (CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "class",
+      "type": "circle",
+      "source": "wikidata-airports",
+      "source-layer": "wikidata-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "class_group"
+          ],
+          "airport",
+          "#1f78b4",
+          "aerodrome",
+          "#a6cee3",
+          "heliport",
+          "#e31a1c",
+          "commercial traffic aerodrome",
+          "#33a02c",
+          "international airport",
+          "#6a3d9a",
+          "airbase",
+          "#8c510a",
+          "other aerodrome subclass",
+          "#ff7f00",
+          "seaplane base",
+          "#00acc1",
+          "airstrip",
+          "#b2df8a",
+          "glider airfield",
+          "#f48fb1",
+          "not an aerodrome class",
+          "#555555",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.0,
+          5,
+          2.2,
+          9,
+          4.0,
+          13,
+          6.0
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "class_group"
+          ],
+          "airport",
+          "rgba(255,255,255,0.85)",
+          "aerodrome",
+          "rgba(20,20,20,0.6)",
+          "heliport",
+          "rgba(255,255,255,0.85)",
+          "commercial traffic aerodrome",
+          "rgba(20,20,20,0.6)",
+          "international airport",
+          "rgba(255,255,255,0.85)",
+          "airbase",
+          "rgba(255,255,255,0.85)",
+          "other aerodrome subclass",
+          "rgba(20,20,20,0.6)",
+          "seaplane base",
+          "rgba(20,20,20,0.6)",
+          "airstrip",
+          "rgba(20,20,20,0.6)",
+          "glider airfield",
+          "rgba(20,20,20,0.6)",
+          "not an aerodrome class",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      }
+    }
+  ]
+}

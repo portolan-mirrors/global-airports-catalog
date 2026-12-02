@@ -1,6 +1,6 @@
 # Agent guide: source gaps
 
-49,362 rows (Point geometry, CRS84). ODbL. Built from the crosswalk.
+52,122 rows (Point geometry, CRS84). ODbL. Built from the crosswalk.
 
 Data: `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet`
 

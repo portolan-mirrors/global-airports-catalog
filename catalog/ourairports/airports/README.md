@@ -66,7 +66,7 @@ this catalog on its next rebuild. Do not file data corrections against this mirr
 - [OurAirports data repository on GitHub](https://github.com/davidmegginson/ourairports-data)
 - [About OurAirports and its credits](https://ourairports.com/about.html)
 - Chen et al., [Assessing completeness of global airport data in OSM](https://ica-adv.copernicus.org/articles/4/3/2023/) (2023), which uses OurAirports as the reference
-- This catalog's [research dossier on OurAirports](https://source.coop/portolan-mirrors/global-airports-catalog/docs/research/ourairports.md) is in the [source repository](https://github.com/portolan-mirrors/global-airports-catalog/blob/main/docs/research/ourairports.md)
+- This catalog's [research dossier on OurAirports](https://github.com/portolan-mirrors/global-airports-catalog/blob/main/docs/research/ourairports.md), with the profiling queries behind every number here
 
 ## Files
 

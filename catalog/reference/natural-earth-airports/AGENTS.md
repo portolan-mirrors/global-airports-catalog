@@ -71,7 +71,7 @@ with `tools/refmatch.py`, writes points with `ST_Point(lon, lat)`, then runs
 `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles natural-earth-airports.parquet natural-earth-airports.pmtiles --layer-name natural-earth-airports --max-zoom 8 --name "Natural Earth airports" --description "Natural Earth 1:10m airports: 893 curated points for small-scale maps" --attribution "Made with Natural Earth (public domain)" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --feature-order scalerank:desc --include-property ne_id --include-property scalerank --include-property draw_priority --include-property type --include-property name --include-property name_en --include-property abbrev --include-property location --include-property gps_code --include-property iata_code --include-property natlscale --include-property wikidataid --include-property ourairports_id --include-property ourairports_ident --include-property match_class --include-property military_class
 ```
 
-Tiles cover z0-z8; the largest z0 tile is 0 bytes.
+Tiles cover z0-z8; the largest z0 tile is 17,980 bytes.

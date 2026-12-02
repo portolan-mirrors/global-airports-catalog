@@ -69,7 +69,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:45:35Z",
+  "updated": "2026-12-02T17:26:16Z",
   "table:row_count": 52487,
   "table:columns": [
     {
@@ -105,7 +105,7 @@
     {
       "name": "class",
       "type": "string",
-      "description": "Overture's classification, derived by Overture from OSM tags (aeroway plus aerodrome:type and related tags): international_airport, regional_airport, municipal_airport, airport, private_airport, military_airport, seaplane_airport, airstrip, heliport. Overture assigns it, not the mapper; see the [infrastructure class list](https://docs.overturemaps.org/schema/reference/base/types/infrastructure_class/) and this catalog's research dossier for the mapping."
+      "description": "Overture's classification: international_airport, regional_airport, municipal_airport, airport, private_airport, military_airport, seaplane_airport, airstrip, heliport. Overture says only that the class is derived from OSM tags and publishes no mapping table ([infrastructure class list](https://docs.overturemaps.org/schema/reference/base/types/infrastructure_class/)). This catalog's research dossier has a cross-tabulation of class against the aeroway, aerodrome:type, aerodrome and military tags; it is not a simple function of aerodrome:type."
     },
     {
       "name": "aeroway",

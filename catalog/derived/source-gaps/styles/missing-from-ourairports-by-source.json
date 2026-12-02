@@ -42,6 +42,8 @@
           "#e41a1c",
           "natural-earth-airports",
           "#377eb8",
+          "wikidata-airports",
+          "#984ea3",
           "#d9d9d9"
         ],
         "circle-radius": [
@@ -86,6 +88,8 @@
           "rgba(255,255,255,0.85)",
           "natural-earth-airports",
           "rgba(20,20,20,0.6)",
+          "wikidata-airports",
+          "rgba(255,255,255,0.85)",
           "rgba(20,20,20,0.6)"
         ],
         "circle-stroke-width": [

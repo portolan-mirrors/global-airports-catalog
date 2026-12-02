@@ -9,8 +9,8 @@ Self: `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived
 | id | Collection | License | Rows | GeoParquet |
 |---|---|---|---:|---|
 | `derived/airport-access` | Distance to the nearest airport (H3 grid) | other | 590,432 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/airport-access.parquet` |
-| `derived/airport-crosswalk` | Airport crosswalk across all sources | ODbL-1.0 | 101,169 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet` |
-| `derived/source-gaps` | Source gaps: airports missing from OurAirports or OpenStreetMap | ODbL-1.0 | 49,362 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet` |
+| `derived/airport-crosswalk` | Airport crosswalk across all sources | ODbL-1.0 | 103,929 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet` |
+| `derived/source-gaps` | Source gaps: airports missing from OurAirports or OpenStreetMap | ODbL-1.0 | 52,122 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet` |
 
 A collection id is its path from the catalog root, as the Portolan spec requires for a
 nested collection: `derived/airport-access`, not `airport-access`.

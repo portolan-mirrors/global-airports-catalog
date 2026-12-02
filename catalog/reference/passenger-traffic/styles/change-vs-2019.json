@@ -1,0 +1,114 @@
+{
+  "version": 8,
+  "name": "Passenger traffic: change from 2019",
+  "metadata": {
+    "portolan:collection": "reference/passenger-traffic"
+  },
+  "sources": {
+    "passenger-traffic": {
+      "type": "vector",
+      "url": "pmtiles://../passenger-traffic.pmtiles",
+      "attribution": "Eurostat (CC BY 4.0); FAA; Statistics Canada (Open Government Licence - Canada); BITRE (CC BY 3.0 AU)"
+    }
+  },
+  "layers": [
+    {
+      "id": "change",
+      "type": "circle",
+      "source": "passenger-traffic",
+      "source-layer": "passenger-traffic",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "change_vs_2019_pct"
+          ],
+          "#67001f",
+          -75,
+          "#b2182b",
+          -50,
+          "#d6604d",
+          -25,
+          "#f4a582",
+          -5,
+          "#f7f7f7",
+          5,
+          "#92c5de",
+          25,
+          "#4393c3",
+          50,
+          "#2166ac"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.0,
+          5,
+          3.4,
+          9,
+          5.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "change_vs_2019_pct"
+          ],
+          "rgba(255,255,255,0.85)",
+          -75,
+          "rgba(255,255,255,0.85)",
+          -50,
+          "rgba(20,20,20,0.6)",
+          -25,
+          "rgba(20,20,20,0.6)",
+          -5,
+          "rgba(20,20,20,0.6)",
+          5,
+          "rgba(20,20,20,0.6)",
+          25,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "abs",
+          [
+            "get",
+            "change_vs_2019_pct"
+          ]
+        ]
+      },
+      "filter": [
+        "has",
+        "change_vs_2019_pct"
+      ]
+    }
+  ]
+}

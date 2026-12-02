@@ -1,0 +1,156 @@
+{
+  "version": 8,
+  "name": "Passenger traffic: latest year, boardings",
+  "metadata": {
+    "portolan:collection": "reference/passenger-traffic"
+  },
+  "sources": {
+    "passenger-traffic": {
+      "type": "vector",
+      "url": "pmtiles://../passenger-traffic.pmtiles",
+      "attribution": "Eurostat (CC BY 4.0); FAA; Statistics Canada (Open Government Licence - Canada); BITRE (CC BY 3.0 AU)"
+    }
+  },
+  "layers": [
+    {
+      "id": "boardings",
+      "type": "circle",
+      "source": "passenger-traffic",
+      "source-layer": "passenger-traffic",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "value"
+          ],
+          "#eff3ff",
+          50000,
+          "#c6dbef",
+          250000,
+          "#9ecae1",
+          500000,
+          "#6baed6",
+          2500000,
+          "#4292c6",
+          5000000,
+          "#2171b5",
+          12500000,
+          "#08519c",
+          25000000,
+          "#08306b"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "value"
+            ],
+            1.8,
+            500000,
+            2.8,
+            5000000,
+            4.4,
+            25000000,
+            6.0
+          ],
+          5,
+          [
+            "step",
+            [
+              "get",
+              "value"
+            ],
+            3.0,
+            500000,
+            4.6,
+            5000000,
+            7.0,
+            25000000,
+            9.5
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "value"
+            ],
+            5.0,
+            500000,
+            7.0,
+            5000000,
+            10.0,
+            25000000,
+            14.0
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "value"
+          ],
+          "rgba(20,20,20,0.6)",
+          50000,
+          "rgba(20,20,20,0.6)",
+          250000,
+          "rgba(20,20,20,0.6)",
+          500000,
+          "rgba(20,20,20,0.6)",
+          2500000,
+          "rgba(20,20,20,0.6)",
+          5000000,
+          "rgba(255,255,255,0.85)",
+          12500000,
+          "rgba(255,255,255,0.85)",
+          25000000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "value"
+        ]
+      },
+      "filter": [
+        "match",
+        [
+          "get",
+          "basis_class"
+        ],
+        "boardings (departures only)",
+        true,
+        false
+      ]
+    }
+  ]
+}

@@ -75,8 +75,10 @@ The [source gaps](../../derived/source-gaps/README.md) collection follows this u
 
 ## Quirks
 
-- Overture's `class` is a mapping of OSM tags, not a mapper's statement. `airport` is the catch-all
-  for aerodromes with no further role tag.
+- Overture's `class` is derived from OSM tags by Overture, not stated by a mapper, and Overture publishes
+  no mapping table. `airport` is by far the largest class (38,119 rows); the
+  [research dossier](https://github.com/portolan-mirrors/global-airports-catalog/blob/main/docs/research/overture-osm.md)
+  cross-tabulates class against the OSM tags.
 - `aerodrome_type` and `aerodrome` are free text in practice; values such as `military/public` and
   `international;public` occur.
 - `ele` is text. Cast with `try_cast(ele AS DOUBLE)`; units are metres by OSM convention, not enforced.

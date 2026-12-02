@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:19:17Z",
+  "updated": "2026-12-02T17:26:06Z",
   "table:row_count": 86416,
   "table:columns": [
     {
@@ -371,8 +371,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 262783,
-      "file:checksum": "1220289e9191b8a4e4613ca4e3f3589c1a4277f4ceade31ac6fbfa044c8418f31fbf"
+      "file:size": 259641,
+      "file:checksum": "1220af67f88d84b2dba0ff27ceb8b8ed4751494604077ab1de1d172212623a5ab52a"
     },
     "source-airports-csv": {
       "href": "https://davidmegginson.github.io/ourairports-data/airports.csv",

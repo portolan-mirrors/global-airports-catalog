@@ -88,7 +88,7 @@ then the nearest point wins.
 
 **19,098 of 19,451 facilities (98.2%) have an `ourairports_id`**, pointing at 19,095 different OurAirports rows.
 Among operational public-use airports the rate is 4,846 of 4,854 (99.8%). 315 operational facilities have no match.
-79 matches are more than 5 km apart (`ourairports_dist_km`); check those before trusting a link.
+98 matches are more than 5 km apart (`ourairports_dist_km`); check those before trusting a link.
 76 US `local_code` values occur in more than one OurAirports row, so `local_code` is not a unique key there.
 
 ## Coverage and limits

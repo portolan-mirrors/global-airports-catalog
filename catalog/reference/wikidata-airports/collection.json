@@ -1,0 +1,488 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "reference/wikidata-airports",
+  "title": "Wikidata airports",
+  "description": "Every item on Wikidata that carries an ICAO (P239), FAA (P240) or, for items that are aerodromes, IATA (P238) airport code: 38,735 items, queried on 2026-12-02 with flat SPARQL queries against the Wikidata Query Service. Each row has the item's coordinates (kept as a null geometry where Wikidata has none), instance-of class, country, operator, state of use, opening dates, English label and its most recent annual patronage figure (P3872) with the year it refers to, plus this catalog's link to the matching [OurAirports](../../ourairports/airports/README.md) row. Wikidata is crowd-sourced: the patronage figures mix sources and counting bases, so treat them as leads, not as a statistical series; [passenger-traffic](../passenger-traffic/README.md) holds figures from named statistical offices.",
+  "license": "CC0-1.0",
+  "keywords": [
+    "airports",
+    "Wikidata",
+    "patronage",
+    "passengers",
+    "IATA",
+    "ICAO",
+    "FAA",
+    "reference",
+    "CC0"
+  ],
+  "providers": [
+    {
+      "name": "Wikidata",
+      "description": "Free collaborative knowledge base of the Wikimedia Foundation, edited by volunteers. Producer and publisher of the structured data.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.wikidata.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Wikidata (CC0, no attribution required)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.876944,
+          -89.9975,
+          179.97537,
+          82.517778
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T17:19:37Z",
+  "table:row_count": 38735,
+  "table:columns": [
+    {
+      "name": "qid",
+      "type": "string",
+      "description": "Wikidata item id, e.g. Q8678. The key of this collection (one row per item)."
+    },
+    {
+      "name": "wikidata_url",
+      "type": "string",
+      "description": "Derived. https://www.wikidata.org/wiki/<qid>."
+    },
+    {
+      "name": "label_en",
+      "type": "string",
+      "description": "The item's English label (rdfs:label with language 'en'). Null on items without one."
+    },
+    {
+      "name": "icao",
+      "type": "string",
+      "description": "Value of ICAO airport code (P239): \"four-character alphanumeric identifier for designating airports (for airlines, see P230)\". Where an item has several, the alphabetically first; the rest are in `other_codes`. Null on 18,143 rows."
+    },
+    {
+      "name": "iata",
+      "type": "string",
+      "description": "Value of IATA airport code (P238): \"three-letter identifier for designating airports, railway stations or cities (for airlines, see P229)\". First alphabetically when several. Null on 29,532 rows. Items that carry only a P238 and are not an aerodrome class (stations, cities) are excluded from this collection (143 such items were dropped)."
+    },
+    {
+      "name": "faa",
+      "type": "string",
+      "description": "Value of FAA airport code (P240): \"three-letter or four-letter alphanumeric code identifying United States airports\". Null on 18,183 rows."
+    },
+    {
+      "name": "other_codes",
+      "type": "string",
+      "description": "Derived. Further codes where an item has more than one value for a code property, written `P239:XXXX|P238:XXX`. Non-null on 38,735 rows."
+    },
+    {
+      "name": "country_qid",
+      "type": "string",
+      "description": "Value of country (P17): \"sovereign state that this subject item is in (not to be used for human beings)\". The QID; where an item has several countries, the one with an ISO code first."
+    },
+    {
+      "name": "country_iso2",
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 code (P297) of that country item. Null on 72 rows (no country, or a country item without P297)."
+    },
+    {
+      "name": "country_name",
+      "type": "string",
+      "description": "English label of the country item."
+    },
+    {
+      "name": "class_qids",
+      "type": "list<string>",
+      "description": "Every `instance of` (P31) value of the item, as QIDs. P31 is \"type to which this subject corresponds/belongs\"."
+    },
+    {
+      "name": "class_labels",
+      "type": "string",
+      "description": "English labels of those classes, joined with ' | '."
+    },
+    {
+      "name": "class_group",
+      "type": "string",
+      "description": "Derived. The most specific aerodrome class among the item's P31 values, taken in this order: heliport (Q502074), seaplane base (Q3143713), glider airfield (Q2265915), airstrip (Q3631092), airbase (Q695850), international airport (Q644371), commercial traffic aerodrome (Q94993988), airport (Q1248784), aerodrome (Q62447). `other aerodrome subclass` means a P31 value that is a subclass of aerodrome (found with `wdt:P279*`) but none of the above; `not an aerodrome class` means no P31 value is an aerodrome class (68 rows, kept because they carry a P239 or P240 code). The order is this catalog's choice: an item with two classes gets the first listed."
+    },
+    {
+      "name": "is_aerodrome_class",
+      "type": "boolean",
+      "description": "Derived. True where at least one P31 value is aerodrome (Q62447) or one of its subclasses."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "Value(s) of operator (P137): \"person, profession, organization or entity that operates the equipment, facility, or service\". English labels joined with ' | ' (a QID where there is no label). Non-null on 3,686 rows."
+    },
+    {
+      "name": "operational_status",
+      "type": "string",
+      "description": "English label of the value of state of use (P5817), described by Wikidata as \"to indicate state of use of a building, monument, etc. ... Ex.: abandoned, in use, temporarily closed, etc.\". Non-null on 3,863 rows. Values: in use (3,589); decommissioned (175); not in operation (43); abandoned (13); proposed building or structure (8); in partial operation (8); building or structure under construction (6); temporarily closed (4); out of service (4); permanently closed (4); closed to the public (4); active (1); built but not yet in use (1); demolished or destroyed (1); mothballing (1); structure under reconstruction (1)."
+    },
+    {
+      "name": "status_class",
+      "type": "string",
+      "description": "Derived. `operational_status` grouped by this catalog: in use = in use, active, open to the public, in partial operation; closed or out of use = decommissioned, permanently closed, not in operation, abandoned, out of service, demolished or destroyed, closed to the public, mothballing, temporarily closed; planned or under construction = proposed building or structure, building or structure under construction, built but not yet in use, structure under reconstruction; `no status stated` where P5817 is empty. Grouping is this catalog's reading of the labels."
+    },
+    {
+      "name": "opening_date",
+      "type": "string",
+      "description": "Earliest value of date of official opening (P1619): \"date or point in time a place, organization, or event officially opened\". ISO text (YYYY-MM-DD; Wikidata dates of lower precision appear with -01 for the missing parts, because the query returns the stored date). Non-null on 2,391 rows."
+    },
+    {
+      "name": "inception_date",
+      "type": "string",
+      "description": "Earliest value of inception (P571): \"time when an entity begins to exist; for date of official opening use P1619\". Same format caveat. Non-null on 1,492 rows."
+    },
+    {
+      "name": "closed_date",
+      "type": "string",
+      "description": "Latest value of dissolved, abolished or demolished (P576). Same format caveat. Non-null on 273 rows."
+    },
+    {
+      "name": "patronage",
+      "type": "int64",
+      "description": "Value of patronage (P3872): \"number of passengers, patrons or visitors in specified time period\". The most recent statement with year precision that is not deprecated and has no `applies to part` (P518) qualifier. Which passengers (arrivals plus departures, boardings, with or without transit) is not stated by the property and varies by item and source; the statement's references are not carried here. Non-null on 5,197 rows (300 of them 0). See the README."
+    },
+    {
+      "name": "patronage_year",
+      "type": "int32",
+      "description": "Derived. Year of the point in time (P585) qualifier of the chosen patronage statement."
+    },
+    {
+      "name": "patronage_date",
+      "type": "string",
+      "description": "The point in time (P585) of the chosen statement, YYYY-MM-DD; a year-precision value is stored as 1 January."
+    },
+    {
+      "name": "patronage_annual_statements",
+      "type": "int32",
+      "description": "Derived. How many annual-precision, non-deprecated, whole-airport patronage statements the item has; only the latest is in this row. More than one on 4,878 rows. The full series is in the cached query result `patronage.csv`, listed in AGENTS.md."
+    },
+    {
+      "name": "wikipedia_en",
+      "type": "string",
+      "description": "URL of the item's English Wikipedia article (sitelink), where there is one (13,291 rows)."
+    },
+    {
+      "name": "n_coords",
+      "type": "int32",
+      "description": "Derived. Number of distinct coordinate (P625) values among non-deprecated statements; 0 means no coordinates and a null geometry. More than one on 6,259 rows; the geometry uses the preferred-rank value, else the first by text."
+    },
+    {
+      "name": "code_class",
+      "type": "string",
+      "description": "Derived. 'ICAO and IATA', 'ICAO, no IATA', 'IATA, no ICAO' or 'FAA LID only' from which of `icao`, `iata` are present."
+    },
+    {
+      "name": "tile_rank",
+      "type": "int32",
+      "description": "Derived. Importance used by the tiles to decide which points survive at low zoom: 6 = patronage of 10 million or more, 5 = 1 million or more, 4 = any other figure, 3 = ICAO and IATA, 2 = one of them, 1 = neither."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matching row in the [OurAirports airports collection](../../ourairports/airports/README.md), or null. Rules under `ourairports_match_rule`."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matched OurAirports row."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "Derived. `type` of the matched OurAirports row."
+    },
+    {
+      "name": "ourairports_match_rule",
+      "type": "string",
+      "description": "Derived. The best rule that agreed on the match. Candidates come from code equality (ICAO, FAA LID, IATA) and from equality of the English Wikipedia URL, in this order: `icao_code` (source ICAO = OurAirports icao_code); `ident` (source ICAO = OurAirports ident); `gps_code` (source ICAO = OurAirports gps_code); `local_code` (source FAA LID = OurAirports local_code); `faa_ident` (source FAA LID = OurAirports ident); `faa_k_gps_code` ('K' + source FAA LID = OurAirports gps_code); `faa_k_icao` ('K' + source FAA LID = OurAirports icao_code or ident); `iata_code` (source IATA = OurAirports iata_code); `wikipedia_link` (source English Wikipedia URL = OurAirports wikipedia_link). A candidate is accepted when the two points are within 5 km (`high`), or within 20 km with a normalised-name Jaro-Winkler similarity of at least 0.70 (`medium`); where the source has no coordinate the candidate is accepted unchecked (`unchecked`). Where several OurAirports rows are accepted, the one on which most rules agree wins, then the best confidence, then the best rule, then the nearest, then a row that is not closed. A record with no accepted candidate falls back to the nearest OurAirports row of a compatible family (airport, heliport, seaplane base) within 500 m with similarity at least 0.85, or within 1 km with similarity at least 0.90 (`spatial_name`, `medium`). Names are lower-cased, stripped of accents and of words such as international, airport, airfield, regional and municipal before comparing. The thresholds are the research dossier's proposals from one snapshot and are not validated against labelled pairs."
+    },
+    {
+      "name": "ourairports_match_rules",
+      "type": "string",
+      "description": "Derived. Every rule that pointed at the same OurAirports row, joined with '+'."
+    },
+    {
+      "name": "ourairports_match_confidence",
+      "type": "string",
+      "description": "Derived. 'high' (within 5 km), 'medium' (5 to 20 km with similar names, or the spatial and name fallback), 'unchecked' (matched by code but the item has no coordinates to check). Null where unmatched."
+    },
+    {
+      "name": "ourairports_match_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in kilometres between the item and the matched OurAirports point (haversine, not ST_Distance_Sphere)."
+    },
+    {
+      "name": "ourairports_match_name_similarity",
+      "type": "float64",
+      "description": "Derived. Jaro-Winkler similarity of the normalised names (0 to 1)."
+    },
+    {
+      "name": "match_class",
+      "type": "string",
+      "description": "Derived. 'high', 'medium', 'unchecked' or 'no OurAirports match', for the map style."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Value of coordinate location (P625): \"geocoordinates of the subject\", as a point (WKB, OGC:CRS84, longitude and latitude). Null on 314 rows that have no coordinates; they stay in the table."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); null where the geometry is null."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./wikidata-airports.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Wikidata airports, GeoParquet (points; null geometry where Wikidata has no coordinates)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2538666,
+      "file:checksum": "12205425d95e3dd15166055faf9b1f2c8ba3c13c203e5dd7f5e24f35781c7d9c4972",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 38735
+    },
+    "pmtiles": {
+      "href": "./wikidata-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Wikidata airports, PMTiles (layer: wikidata-airports)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 15158293,
+      "file:checksum": "1220636a6496b2aa3bc69edddcb963d1a832a4d0eb505bfc14cf89e7bd293a19f5df",
+      "pmtiles:layers": [
+        "wikidata-airports"
+      ]
+    },
+    "style-patronage": {
+      "href": "./styles/patronage.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Latest annual patronage (passengers)",
+      "description": "Items with a stated annual patronage (P3872), stepped from pale yellow (under 100,000) through orange and red to dark maroon (50 million or more); bigger dots for bigger figures. Items without a figure are a faint grey context layer. The figure is Wikidata's most recent year-precision statement, whatever its source or counting basis; see the README before comparing airports.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3651,
+      "file:checksum": "122044dc9da4d34d1e21fa9fae76fd1c8a56236c728900f8cbea21d985a7a0187c94"
+    },
+    "style-class": {
+      "href": "./styles/class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Instance-of class (class_group)",
+      "description": "Colour by the most specific aerodrome class among the item's `instance of` (P31) values, in this catalog's precedence order: heliport, seaplane base, glider airfield, airstrip, airbase, international airport, commercial traffic aerodrome, airport, aerodrome; other subclasses of aerodrome, and items with no aerodrome class, are separate classes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2706,
+      "file:checksum": "1220676749dc38aa6b1a77e213910221ff155442a0b47008ba243166eed16ddbaed5"
+    },
+    "style-codes": {
+      "href": "./styles/codes.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Which airport codes the item has",
+      "description": "Teal: both ICAO (P239) and IATA (P238). Blue: ICAO only. Orange: IATA only. Brown: only an FAA identifier (P240). Shows how far each code system reaches.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1913,
+      "file:checksum": "1220bc9e18884291bea3f37bf1393b8dc46925cc89c7e87967f7648c3958cce90142"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Operational status (P5817)",
+      "description": "Green: state of use is an in-use value. Red: decommissioned, abandoned, closed or similar. Blue: proposed, under construction or built but not yet in use. Grey: no state of use stated, which is most items.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2830,
+      "file:checksum": "12209ab5b24bdf29e13b37b730719905f003b95da4ed9d3d0d5f04f2bac90efd8b8a"
+    },
+    "style-patronage-year": {
+      "href": "./styles/patronage-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Year of the patronage figure",
+      "description": "Items with a patronage figure, coloured by the year it refers to: grey is before 2019; light to dark blue is 2019, 2020 to 2021, 2022, 2023, 2024 and 2025 or later. A figure from 2019 and one from 2024 are not comparable for traffic recovery after the pandemic.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3537,
+      "file:checksum": "12203546716ae0702471e3a5626e0e3b9e2a537651ed90eb298a2b46e59417d444b1"
+    },
+    "style-ourairports-match": {
+      "href": "./styles/ourairports-match.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Match to OurAirports",
+      "description": "Teal: matched to an OurAirports row within 5 km. Amber: matched with a looser test (5 to 20 km with similar names, or by position and name). Purple: matched by code but the item has no coordinates to check against. Red: no match.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2057,
+      "file:checksum": "1220411aa451fde523c53742a67ba0dde377f2fef9967fd14cf01dd9030c490c06f7"
+    },
+    "style-labelled": {
+      "href": "./styles/labelled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Airports over a million passengers, labelled",
+      "description": "Items with a patronage of one million or more, coloured as in the default style, labelled with the IATA code (ICAO where there is none) from zoom 3 and with the English label from zoom 6.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4573,
+      "file:checksum": "1220e61ad1d8c02a6cee6677c227e46bfc0b2f4846b10ab32fc4f918c66e57e53bfd"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 194095,
+      "file:checksum": "1220b757891e5fcc82c75bcbaf2f2b2b30442be94246982ed5124e7fc827cc35bdb4"
+    },
+    "source-wdqs": {
+      "href": "https://query.wikidata.org/sparql",
+      "type": "text/csv",
+      "title": "Wikidata Query Service SPARQL endpoint (queries are listed in AGENTS.md)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-wd-licensing": {
+      "href": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "type": "text/html",
+      "title": "Wikidata licensing",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Reference and traffic"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/collection.json",
+      "type": "application/json",
+      "title": "Wikidata airports"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/wikidata-airports.png",
+      "type": "image/png",
+      "title": "Wikidata airports icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.wikidata.org/wiki/Q1248784",
+      "type": "text/html",
+      "title": "Wikidata Query Service (items with an ICAO, IATA or FAA airport code) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "type": "text/html",
+      "title": "Creative Commons CC0 1.0 Universal (Wikidata licensing)"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.wikidata.org/wiki/Wikidata:WikiProject_Airports",
+      "type": "text/html",
+      "title": "WikiProject Airports on Wikidata"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./wikidata-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Wikidata airports, PMTiles (layer: wikidata-airports)",
+      "pmtiles:layers": [
+        "wikidata-airports"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/collection.json",
+      "type": "text/html",
+      "title": "Wikidata airports in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "2026-12-02",
+  "airports:wikidata_query_date": "2026-12-02"
+}

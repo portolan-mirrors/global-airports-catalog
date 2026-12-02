@@ -32,6 +32,7 @@ RULES = [
     ("local_code", "source FAA LID = OurAirports local_code"),
     ("faa_ident", "source FAA LID = OurAirports ident"),
     ("faa_k_gps_code", "'K' + source FAA LID = OurAirports gps_code"),
+    ("faa_k_icao", "'K' + source FAA LID = OurAirports icao_code or ident"),
     ("iata_code", "source IATA = OurAirports iata_code"),
     ("wikipedia_link", "source English Wikipedia URL = OurAirports wikipedia_link"),
 ]
@@ -68,7 +69,8 @@ def prepare(con) -> None:
                      WHEN 'balloonport' THEN 'other' ELSE 'airport' END AS family,
            CASE type WHEN 'large_airport' THEN 7 WHEN 'medium_airport' THEN 6 WHEN 'small_airport' THEN 5
                      WHEN 'seaplane_base' THEN 4 WHEN 'heliport' THEN 3 WHEN 'balloonport' THEN 2 ELSE 1 END AS type_rank,
-           norm_name(name) AS nname
+           norm_name(name) AS nname,
+           CAST(floor(longitude_deg / 0.02) AS BIGINT) AS bx, CAST(floor(latitude_deg / 0.02) AS BIGINT) AS by
     FROM airports_raw
     WHERE latitude_deg BETWEEN -90 AND 90 AND longitude_deg BETWEEN -180 AND 180""")
 
@@ -89,6 +91,7 @@ def match(con, src: str = "src", out: str = "src_match") -> dict:
         "SELECT s.sid, o.id, 'local_code' FROM {s} s JOIN oa o ON s.faa = o.local_code",
         "SELECT s.sid, o.id, 'faa_ident' FROM {s} s JOIN oa o ON s.faa = o.ident",
         "SELECT s.sid, o.id, 'faa_k_gps_code' FROM {s} s JOIN oa o ON 'K' || s.faa = o.gps_code",
+        "SELECT s.sid, o.id, 'faa_k_icao' FROM {s} s JOIN oa o ON 'K' || s.faa IN (o.icao_code, o.ident)",
         "SELECT s.sid, o.id, 'iata_code' FROM {s} s JOIN oa o ON s.iata = o.iata_code",
         "SELECT s.sid, o.id, 'wikipedia_link' FROM {s} s JOIN oa o ON s.wiki = o.wiki",
     ]).replace("{s}", src)
@@ -120,23 +123,25 @@ def match(con, src: str = "src", out: str = "src_match") -> dict:
             len(rules) DESC, best_rank, km NULLS LAST, type_rank DESC, id) AS rn
           FROM _acc WHERE conf IS NOT NULL) WHERE rn = 1""")
     # Fallback: nearest compatible OurAirports row, for records with no accepted candidate.
+    # A 0.02-degree grid with the 3x3 neighbouring cells keeps the join to nearby rows only.
+    con.execute(f"""
+    CREATE OR REPLACE TEMP TABLE _fb_in AS
+    SELECT s.sid, s.name, s.lon, s.lat, s.family, norm_name(s.name) AS sn,
+           CAST(floor(s.lon / 0.02) AS BIGINT) + dx.v AS bx, CAST(floor(s.lat / 0.02) AS BIGINT) + dy.v AS by
+    FROM {src} s, (SELECT unnest([-1, 0, 1]) AS v) dx, (SELECT unnest([-1, 0, 1]) AS v) dy
+    WHERE s.lat IS NOT NULL AND s.lon IS NOT NULL AND norm_name(s.name) <> ''
+      AND NOT EXISTS (SELECT 1 FROM _best b WHERE b.sid = s.sid)""")
     con.execute(f"""
     CREATE OR REPLACE TEMP TABLE _fb AS
     SELECT sid, ourairports_id, 'spatial_name' AS match_rule, 'spatial_name' AS match_rules,
            'medium' AS match_confidence, round(km, 3) AS match_km, round(sim, 3) AS match_name_similarity
-    FROM (SELECT s.sid, o.id AS ourairports_id,
-                 hav_km(s.lat, s.lon, o.lat, o.lon) AS km,
-                 jaro_winkler_similarity(norm_name(s.name), o.nname) AS sim,
-                 row_number() OVER (PARTITION BY s.sid ORDER BY
-                     hav_km(s.lat, s.lon, o.lat, o.lon), o.type_rank DESC, o.id) AS rn
-          FROM {src} s JOIN oa o
-            ON abs(o.lon - s.lon) < 0.02 AND abs(o.lat - s.lat) < 0.02
-           AND (s.family IS NULL OR s.family = o.family)
-          WHERE s.lat IS NOT NULL AND s.lon IS NOT NULL
-            AND s.sid NOT IN (SELECT sid FROM _best)
-            AND norm_name(s.name) <> '' AND o.nname <> ''
-            AND ((hav_km(s.lat, s.lon, o.lat, o.lon) <= 0.5 AND jaro_winkler_similarity(norm_name(s.name), o.nname) >= 0.85)
-              OR (hav_km(s.lat, s.lon, o.lat, o.lon) <= 1.0 AND jaro_winkler_similarity(norm_name(s.name), o.nname) >= 0.90)))
+    FROM (SELECT f.sid, o.id AS ourairports_id, hav_km(f.lat, f.lon, o.lat, o.lon) AS km,
+                 jaro_winkler_similarity(f.sn, o.nname) AS sim,
+                 row_number() OVER (PARTITION BY f.sid ORDER BY hav_km(f.lat, f.lon, o.lat, o.lon), o.type_rank DESC, o.id) AS rn
+          FROM _fb_in f JOIN oa o ON o.bx = f.bx AND o.by = f.by AND (f.family IS NULL OR f.family = o.family)
+          WHERE o.nname <> ''
+            AND ((hav_km(f.lat, f.lon, o.lat, o.lon) <= 0.5 AND jaro_winkler_similarity(f.sn, o.nname) >= 0.85)
+              OR (hav_km(f.lat, f.lon, o.lat, o.lon) <= 1.0 AND jaro_winkler_similarity(f.sn, o.nname) >= 0.90)))
     WHERE rn = 1""")
     con.execute(f"""
     CREATE OR REPLACE TEMP TABLE {out} AS
@@ -148,7 +153,7 @@ def match(con, src: str = "src", out: str = "src_match") -> dict:
         "by_rule": dict(con.execute(f"SELECT match_rule, count(*) FROM {out} GROUP BY 1 ORDER BY 2 DESC").fetchall()),
         "by_confidence": dict(con.execute(f"SELECT match_confidence, count(*) FROM {out} GROUP BY 1 ORDER BY 2 DESC").fetchall()),
         "code_candidates_all_rejected": con.execute(
-            f"SELECT count(DISTINCT sid) FROM _cand WHERE sid NOT IN (SELECT sid FROM _best)").fetchone()[0],
+            "SELECT count(DISTINCT sid) FROM _cand c WHERE NOT EXISTS (SELECT 1 FROM _best b WHERE b.sid = c.sid)").fetchone()[0],
     }
     return stats
 
@@ -167,3 +172,64 @@ RULE_TEXT = (
     "airfield, regional and municipal before comparing. The thresholds are the research dossier's proposals from one snapshot "
     "and are not validated against labelled pairs."
 )
+
+
+def thumbnail(cid: str, *, where=None, context=None, sort_by=None, window: str = "-170,-58,190,78", size: float = 1.2,
+              context_size: float = 0.25, context_color: str = "#b8b8b8") -> None:
+    """Render a collection's thumbnail like tools/thumbnail.py, with a row filter.
+
+    tools/thumbnail.py colours every row by the default style's first colour expression and ignores layer
+    filters. Collections whose default style shows a subset (wikidata-airports: only items with a patronage figure;
+    passenger-traffic: latest-year two-way totals) need the same filter, or the image would show every other
+    row in the lowest class colour. `where(df)` returns a boolean mask of rows to colour; `context(df)`, if given,
+    returns rows to draw first as faint grey dots. Everything else is tools/thumbnail.py's code.
+    """
+    import json
+    import sys as _sys
+    from pathlib import Path
+
+    import geopandas as gpd
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from aircommon import CATALOG, PUBLISH
+    import thumbnail as T
+
+    coll = json.loads((CATALOG / cid / "collection.json").read_text())
+    default = next(a for a in coll["assets"].values() if "default" in a.get("roles", []))
+    style = json.loads((CATALOG / cid / default["href"]).read_text())
+    layer = next(lyr for lyr in style["layers"] if lyr["type"] == "circle" and isinstance(lyr["paint"]["circle-color"], list))
+    expr = layer["paint"]["circle-color"]
+    data = PUBLISH / cid / Path(coll["assets"]["data"]["href"]).name
+    gdf = gpd.read_parquet(data)
+    gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty]
+    ctx = gdf[context(gdf)] if context is not None else None
+    if where is not None:
+        gdf = gdf[where(gdf)]
+    if sort_by is not None:
+        gdf = gdf.sort_values(sort_by, na_position="first")
+    cols = [c for c in gdf.columns if c != "geometry"]
+    gdf = gdf.copy()
+    gdf["_c"] = [T.colour_for(expr, dict(zip(cols, row))) for row in gdf[cols].itertuples(index=False)]
+    minx, miny, maxx, maxy = map(float, window.split(","))
+    fig = plt.figure(figsize=(6, 4), dpi=150, facecolor="#dfe6ec")
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_facecolor("#dfe6ec")
+    T.land().plot(ax=ax, color="#f6f4ef", edgecolor="#c9c4b8", linewidth=0.2)
+    if ctx is not None and len(ctx):
+        ctx.plot(ax=ax, color=context_color, markersize=context_size, linewidth=0, alpha=0.6)
+    gdf.plot(ax=ax, color=gdf["_c"], markersize=size, linewidth=0)
+    w, h = maxx - minx, maxy - miny
+    if w / h > 1.5:
+        cy = (miny + maxy) / 2
+        miny, maxy = cy - w / 3, cy + w / 3
+    else:
+        cx = (minx + maxx) / 2
+        minx, maxx = cx - h * 0.75, cx + h * 0.75
+    ax.set_xlim(minx, maxx)
+    ax.set_ylim(miny, maxy)
+    ax.set_axis_off()
+    out = CATALOG / cid / "thumbnail.png"
+    fig.savefig(out, dpi=150, facecolor=fig.get_facecolor())
+    print(f"wrote {out} ({out.stat().st_size // 1024} KB) from {default['href']} ({len(gdf)} coloured rows)")

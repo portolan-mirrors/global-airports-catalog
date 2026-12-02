@@ -116,7 +116,8 @@
           "type": "text/html",
           "title": "WikiProject Airports on Wikidata"
         }
-      ]
+      ],
+      "release": "2026-12-02"
     },
     {
       "id": "passenger-traffic",
@@ -195,7 +196,8 @@
           "title": "BITRE airport traffic data on data.gov.au (original)"
         }
       ],
-      "links": []
+      "links": [],
+      "release": "BITRE to 2024; Eurostat to 2025; FAA to 2025; Statistics Canada to 2025"
     }
   ],
   "assessed_sources": [
@@ -227,7 +229,7 @@
       "name": "ACI World airport traffic reports",
       "url": "https://aci.aero/data-centre/",
       "verdict": "rejected",
-      "reason": "Not open: ACI's airport traffic statistics are sold or member-only, with no open licence."
+      "reason": "Not assessed in depth: no openly licensed bulk download was found; ACI presents its data centre as a commercial product. Unverified."
     }
   ]
 }
