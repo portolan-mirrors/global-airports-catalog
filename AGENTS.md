@@ -31,10 +31,9 @@ One canonical home per fact. If a value like a color, URL, or policy line exists
 ## This Repository
 
 The git-backed Portolan catalog of the world's airports, airstrips, heliports
-and seaplane bases, assembled from several open sources. It will publish to
-`s3://portolan-mirrors/global-airports-catalog` and be served at
-https://data.source.coop/portolan-mirrors/global-airports-catalog. Neither
-the bucket prefix nor the GitHub repository exists yet; see
+and seaplane bases, assembled from several open sources. It publishes to
+`s3://portolan-mirrors/global-airports-catalog` and is served at
+https://data.source.coop/portolan-mirrors/global-airports-catalog. See
 [docs/HANDOFF.md](docs/HANDOFF.md) for the state of the work and what is next.
 
 The layout and tooling copy `global-energy-monitor-catalog` (same
@@ -103,13 +102,19 @@ Every file under `catalog/` is generated:
 ### Publishing
 
 Same flow as the sibling catalogs: `tools/upload_data.py --confirm` for
-data, `tools/publish.py --confirm` for metadata (CI does the latter on merge
-once the repository and the `source-coop` environment exist). Both never
-delete; `tools/prune_bucket.py` is the only tool that does. Nothing has been
-published yet. Ask the maintainer before the first push.
+data, `tools/publish.py --confirm` for metadata (CI does the latter on merge,
+through the `source-coop` environment and the `SOURCE_SA_ID` variable). Both
+never delete; `tools/prune_bucket.py` is the only tool that does. Upload the
+data before you merge a change to `catalog/`: the publish workflow refuses
+metadata that points at data the bucket does not hold.
 
 ### Environment notes
 
 The maintainer's Mac is short of disk. The data was first built in a cloud
 workspace; the builders re-download everything, so a fresh checkout can
 rebuild with `tools/build_all.sh`.
+
+One credential is needed: `LINZ_API_KEY`, a free key from the
+[LINZ Data Service](https://data.linz.govt.nz/), which the two `nz-linz-*`
+builders use. Pass it in the environment. Never write a key into this
+repository, into `catalog/`, or into a URL the metadata records.

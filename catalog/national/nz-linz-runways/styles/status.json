@@ -1,0 +1,72 @@
+{
+  "version": 8,
+  "name": "New Zealand runways by status",
+  "metadata": {
+    "portolan:collection": "national/nz-linz-runways"
+  },
+  "sources": {
+    "nz-linz-runways": {
+      "type": "vector",
+      "url": "pmtiles://../nz-linz-runways.pmtiles",
+      "attribution": "Land Information New Zealand (LINZ), NZ Topo data. CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "status",
+      "type": "fill",
+      "source": "nz-linz-runways",
+      "source-layer": "nz-linz-runways",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "status_class"
+          ],
+          "in use",
+          "#1a9850",
+          "disused",
+          "#d73027",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.9
+      }
+    },
+    {
+      "id": "status-outline",
+      "type": "line",
+      "source": "nz-linz-runways",
+      "source-layer": "nz-linz-runways",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "status_class"
+          ],
+          "in use",
+          "#1a9850",
+          "disused",
+          "#d73027",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.8,
+          10,
+          1.6,
+          14,
+          2.4
+        ]
+      }
+    }
+  ]
+}

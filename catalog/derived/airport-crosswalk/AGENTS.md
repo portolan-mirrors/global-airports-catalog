@@ -1,6 +1,6 @@
 # Agent guide: global airport crosswalk
 
-103,929 rows (Point geometry, CRS84; GeoParquet 1.1 with bbox). ODbL.
+103,950 rows (Point geometry, CRS84; GeoParquet 1.1 with bbox). ODbL.
 
 Data: `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet`
 

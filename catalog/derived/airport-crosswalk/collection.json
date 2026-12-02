@@ -9,7 +9,7 @@
   ],
   "id": "derived/airport-crosswalk",
   "title": "Airport crosswalk across all sources",
-  "description": "One row per real-world airport across every source in this catalog: 86,416 OurAirports airports, each with the records that other sources hold for it, plus 17,513 candidate airports that other sources have and OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA codes, and every linked source record, so you can move from any source to any other. Links come from each source collection's own documented `ourairports_id` match; unlinked records within 1 km of each other are grouped into one candidate. ODbL, because OpenStreetMap is an input. Read the [AGENTS.md](AGENTS.md) guide.",
+  "description": "One row per real-world airport across every source in this catalog: 86,416 OurAirports airports, each with the records that other sources hold for it, plus 17,534 candidate airports that other sources have and OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA codes, and every linked source record, so you can move from any source to any other. Links come from each source collection's own documented `ourairports_id` match; unlinked records within 1 km of each other are grouped into one candidate. ODbL, because OpenStreetMap is an input. Read the [AGENTS.md](AGENTS.md) guide.",
   "license": "ODbL-1.0",
   "keywords": [
     "airports",
@@ -86,8 +86,8 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:42:57Z",
-  "table:row_count": 103929,
+  "updated": "2026-12-02T20:37:57Z",
+  "table:row_count": 103950,
   "table:columns": [
     {
       "name": "entity_id",
@@ -213,10 +213,10 @@
       "roles": [
         "data"
       ],
-      "file:size": 7364043,
-      "file:checksum": "12202035e223b517aadead53c78274ac7d4e4cc3f936f308ccbc57181ca8fc9138f5",
+      "file:size": 7370743,
+      "file:checksum": "1220a4af9c4bfc48641e6238e31731106f9a08de656c39eb962f643f2a9e46d54cc3",
       "table:primary_geometry": "geometry",
-      "table:row_count": 103929
+      "table:row_count": 103950
     },
     "pmtiles": {
       "href": "./airport-crosswalk.pmtiles",
@@ -225,8 +225,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 23546240,
-      "file:checksum": "122060f9a0a9395676446d860b61c12cfcc2290032a7ddd689dbe7ab1318b79339bd",
+      "file:size": 23557550,
+      "file:checksum": "1220afe54a2c396604897c5cabcf5b25cfb4539341c19f60a3565598699952c8967d",
       "pmtiles:layers": [
         "airport-crosswalk"
       ]
@@ -294,8 +294,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 246925,
-      "file:checksum": "12207c04f43ce7b75568244b53a25fe5a74e578cd39c6b807a3b2046bc700560f6d3"
+      "file:size": 245677,
+      "file:checksum": "12208eeefbcec35d97265ce912eb788aa75066bc7de43a94c066a986e094ef2a3e43"
     }
   },
   "links": [

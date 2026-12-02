@@ -20,7 +20,7 @@ OurAirports snapshot used for join tests: `sources/national/oa_airports.csv` (fr
 | 4 | BC Airports (GSR_AIRPORTS_SVW) | Province of British Columbia | 451 [D] | point | OGL-BC [A] | TC_LID -> `local_code`; ICAO -> `gps_code` | **include** (provenance caveat: partly derived from CFS) |
 | 5 | Western Australia community aerodromes (DOT-039) | WA Dept of Transport | 176 [D] | point | CC BY 3.0 AU [A] | none; spatial join only | **include** (state scope) |
 | 6 | GA Major Aviation Terminals | Geoscience Australia | 113 [D] | point | CC BY 4.0 on ecat [A]; "notspecified" on data.gov.au [A] | IATA `AIRPORTCODE` -> `iata_code` (108/113) | **maybe** (small, 2012-2016 vintage) |
-| 7 | NZ Topo50 runway / airport / helipad layers | LINZ | 3,039 / 83 / 46 [A] | polygon / polygon / point | CC BY 4.0 [A] | none (name only) | **include**, but download needs a free LINZ API key |
+| 7 | NZ Topo50 runway / airport / helipad layers | LINZ | 3,057 / 87 / 49 [D] | polygon / polygon / point | CC BY 4.0 [A] | none (name only); matched by position | **include**, built; download needs a free LINZ API key |
 | 8 | Canada CanVec runway / aerodrome | NRCan | tiled by region | point + polygon | OGL-Canada [A] | none (no name, no code) | **maybe** (geometry only) |
 | 9 | Canada TC "Airports" (ANS airports) | Transport Canada | 93 [D] | point (minute-rounded) | OGL-Canada [A] | ICAO -> `gps_code` (91/93) | **exclude** (tiny subset, includes closed airports) |
 | 10 | Mexico INEGI Red Nacional de Caminos (airport points) | INEGI | [U] | point | INEGI free-use terms [A] | none known | **maybe** (not downloaded) |
@@ -215,22 +215,56 @@ https://www.airservicesaustralia.com/aip/aip.asp?pg=40 [A], as returned by WebFe
 
 ## 5. New Zealand: LINZ Data Service (Topo50)
 
-- License on every layer I queried, from the LDS public API (`https://data.linz.govt.nz/services/api/v1/layers/<id>/`) [A]: `Creative Commons Attribution 4.0 International`, https://data.linz.govt.nz/license/attribution-4-0-international/.
-- Layers [A] (feature counts and fields from the same API):
+**Built, 2026-12-02, as `national/nz-linz-aerodromes` and `national/nz-linz-runways`.** The first
+pass could not download the data; this section now records what the downloaded rows show. Counts
+marked [D] were read from the GeoJSON this catalog fetched over WFS 2.0.
 
-| Layer id | Title | Features | Geometry | Fields |
+- License on every layer read, from the LDS public API (`https://data.linz.govt.nz/services/api/v1/layers/<id>/`) [A]: licence 171, `Creative Commons Attribution 4.0 International`, type `cc-by`, version 4.0. The page LINZ gives, https://data.linz.govt.nz/license/attribution-4-0-international/, redirects (HTTP 302) to https://creativecommons.org/licenses/by/4.0/ [D], so the terms are the plain CC BY 4.0 deed.
+- The LDS metadata API is open: `https://data.linz.govt.nz/services/api/v1/layers/<id>/` answers HTTP 200 with no key [D]. Only the data services need one.
+- **Downloads need a free LINZ API key.** The key goes in the request path, `https://data.linz.govt.nz/services;key=<key>/wfs` [D]. The header form `Authorization: key <key>` returned HTTP 401 on the metadata API [D]. `SRSNAME=EPSG:4326` returns longitude, latitude in that order [D].
+
+### Layers built
+
+| Layer id | Title | Features [D] | Geometry | Attributes |
 |---|---|---|---|---|
-| 50333 | NZ Runway Polygons (Topo, 1:50k) | 3,039 | polygon, EPSG:2193 | `t50_fid, status, surface, runway_use` |
+| 50333 | NZ Runway Polygons (Topo, 1:50k) | 3,039 | polygon | `t50_fid, status, surface, runway_use` |
+| 50103 | NZ Chatham Island Runway Polygons | 3 | polygon | same |
+| 50914 | NZ Kermadec Is Runway Polygons (1:25k) | 1 | polygon | same |
+| 51168 | NZ Ross Dependency Runway Polygons (ANT) | 3 | polygon | `status, surface, runway_use` (no `t50_fid`) |
+| 52190 | Niue Runway Polygons | 1 | polygon | `status, surface, runway_use` |
+| 52211/52268/52302 | Cook Islands Runway Polygons | 1 / 8 / 1 | polygon | as above, `t50_fid` on the 1:25k layers |
 | 50237 | NZ Airport Polygons (Topo, 1:50k) | 83 | polygon | `t50_fid, name, name_ascii, macronated` |
-| 50285 | NZ Helipad Points (Topo, 1:50k) | 46 | point | `t50_fid` |
-| 50149 | NZ Airport Points (Topo, 1:250k) | 86 | point | `t250_fid, airprt_use` |
-| 50063/50103 | Chatham Island airport/runway polygons | n/a | polygon | |
-| 52168/52190, 52211/52231/52268/52302, 50914, 51164/51168 | Niue, Cook Islands, Kermadec, Ross Dependency airport/runway/helipad layers | n/a | | |
+| 50063 | NZ Chatham Island Airport Polygons | 1 | polygon | same |
+| 52168 | Niue Airport Polygons | 1 | polygon | `name, name_ascii, macronated` (no `t50_fid`) |
+| 52231 | Cook Islands Airport Polygons (1:25k) | 2 | polygon | same as 50237 |
+| 50285 | NZ Helipad Points (Topo, 1:50k) | 46 | point | `t50_fid` only |
+| 51164 | NZ Ross Dependency Helipad Points (ANT) | 3 | point | none at all |
 
-- Pages: https://data.linz.govt.nz/layer/50333-nz-runway-polygons-topo-150k/ and siblings [A]. Data dictionaries: https://docs.topo.linz.govt.nz/data-dictionary/tdd-class-runway_poly.html and `tdd-class-airport_poly.html` [A]. Dictionary meanings [A]: `runway_use` allowed values "airstrip" (grass or limestone runway in a remote location), "aerodrome" (other licensed airfields, including military), "airport" (used for scheduled air services); `status`: "disused" or empty; `surface`: "sealed" or empty (empty means any non-sealed surface). The dictionary says "Runways within airports are currently unnamed." The dictionary's latest change entries are dated 2015 [A]; the layers were republished 2026-09-30 [A].
-- **Downloads need a LINZ API key.** Anonymous WFS GetCapabilities returned HTTP 401 [D]; catalog metadata is public but data export requires a free LINZ account. So I could not download or count rows myself; counts above are the publisher's [A]. Values of `runway_use` etc. are from the dictionary, not observed.
-- There are no ICAO/IATA codes; the airport polygon has only a name. Join by spatial intersection of runway polygons to OurAirports points, then by name.
-- Verdict: **include** (geometry-rich: runway polygons for ~3,000 strips incl. farm airstrips, polygons for airports). The CAA NZ aerodrome register and NZ AIP (Airways) were not found as open data [U].
+Every count matched the `feature_count` the LDS API reports [D], which the builder checks on each run.
+Totals: 3,057 runway polygons, 87 airport polygons, 49 helipad points.
+
+### Values observed
+
+- `runway_use` [D]: `airstrip` 2,929, `aerodrome` 71, `airport` 54, null 3 (the Ross Dependency rows). The dictionary's definitions [A]: airstrip "an area that consists only of a grass (sometimes limestone) runway in a remote location"; aerodrome "other airfields licensed by the Civil Aviation Authority of New Zealand, and also military airfields"; airport "those used for scheduled air services".
+- `status` [D]: `disused` on 5 rows, empty on 3,052. `surface` [D]: `sealed` on 72 rows, empty on 2,985; the dictionary defines empty as "Any other surface other than sealed" [A], so it is not a claim of grass.
+- `macronated` is 'N' on all 87 airport polygons [D]; no macronated name occurs in this release.
+- The dictionary documents a `name` attribute on `runway_poly` and says "Runwaus [sic] within airports are, currently, not named" [A]. The published runway layers carry **no** `name` column at all [D].
+- `t50_fid` is absent on 5 runway rows and 4 aerodrome rows [D], so the builder derives `record_key` as `<layer id>:<t50_fid or row>`.
+
+### Layers assessed and excluded
+
+- **NZ Airport Points, Topo 1:250k (50149, 86 features) and Chatham (50119, 1)** [A]: a coarser generalisation of the 1:50k polygons. Its one extra attribute, `airprt_use`, repeats `runway_use`. Excluded to avoid a duplicate row per airport in the crosswalk.
+- **NZ Airport Points, Topo 1:500k (50201, 32)** [A]: LINZ marks it "(Deprecated)" in the layer title.
+- **Hydrographic airport/airfield/runway layers (50056, 50057, 50494, 50525, 50601, 50638, 50639, 50732, 51594, 104758, 110470)** [A]: 1 to 35 features each, banded by chart scale, derived from Electronic Navigational Charts with IHO S-57 attribute codes. LINZ's own Q&A says this data "should not be used for navigation" and is "not corrected for Notices to Mariners" [A]. All are coastal airfields already in the Topo layers. Excluded.
+
+### Matching
+
+There are no ICAO or IATA codes; the airport polygon has only a name. The builders match by position: an
+OurAirports point inside the polygon, else the nearest within 5 km for aerodromes, 2 km for runways.
+Result [D]: 113 of 136 aerodrome rows and 259 of 3,057 runway rows match. The low runway rate is the
+point of the collection, not a defect: 2,929 rows are farm airstrips that no aviation register lists.
+
+- Verdict: **include**, built. The CAA NZ aerodrome register and NZ AIP (Airways) were not found as open data [U].
 
 ---
 
@@ -268,10 +302,10 @@ Nothing found in this pass; I did not run country-by-country searches beyond the
 
 1. **Brazil private aerodromes (ANAC V2)**, 3,963 pts. Biggest new coverage; runway surface/length attributes. Confirm the license by email first.
 2. **Brazil public aerodromes (ANAC V2)**, 496 pts, with `Situacao` and IFR categories.
-3. **Argentina Lista de Aeropuertos**, 693 pts, CC-BY-4.0, 25 rows not in OurAirports.
-4. **NZ Topo50 runway + airport polygons + helipads (LINZ)**, CC BY 4.0, polygons. Needs an API key to fetch.
-5. **BC Airports**, 451 pts, OGL-BC; carry the CFS-provenance caveat in the description.
-6. **Western Australia community aerodromes**, 176 pts, CC BY 3.0 AU.
+3. **Argentina Lista de Aeropuertos**, 693 pts, CC-BY-4.0, 25 rows not in OurAirports. Built.
+4. **NZ Topo50 runway + airport polygons + helipads (LINZ)**, CC BY 4.0, polygons. Built, 2026-12-02: 3,057 runways, 87 airport outlines, 49 helipads. See section 5.
+5. **BC Airports**, 451 pts, OGL-BC; carry the CFS-provenance caveat in the description. Built.
+6. **Western Australia community aerodromes**, 176 pts, CC BY 3.0 AU. Built.
 7. Maybe: CanVec runway polygons (OGL-Canada, no names), GA Major Aviation Terminals (113 pts), Quebec Airport/Runway (CC-BY, not downloaded).
 
 ### Parse recipes (lon/lat points)

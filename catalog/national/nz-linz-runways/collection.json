@@ -1,0 +1,508 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/nz-linz-runways",
+  "title": "Runways and airstrips of New Zealand (LINZ NZ Topo)",
+  "description": "3,057 runway and airstrip polygons from the New Zealand topographic database (NZTopo), published by Land Information New Zealand. 2,929 of them are airstrips: grass or limestone strips in remote country that no aviation register lists. Covers New Zealand and the five territories LINZ maps, including the Ross Dependency in Antarctica. The polygon is the usable landing surface, so it carries a length and a width, not only a point. CC BY 4.0.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "runways",
+    "airstrips",
+    "aerodromes",
+    "New Zealand",
+    "Cook Islands",
+    "Niue",
+    "Chatham Islands",
+    "Kermadec Islands",
+    "Ross Dependency",
+    "Antarctica",
+    "LINZ",
+    "NZTopo",
+    "polygons"
+  ],
+  "providers": [
+    {
+      "name": "Land Information New Zealand (Toitū Te Whenua)",
+      "description": "New Zealand's national mapping and land information agency. Producer of the NZTopo topographic database and publisher of the LINZ Data Service, which serves the runway polygon layers over WFS.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.linz.govt.nz/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Sourced from the LINZ Data Service, NZ Topo. Land Information New Zealand (Toitū Te Whenua). CC BY 4.0",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -177.939362,
+          -77.982486,
+          178.452986,
+          -9.005746
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-06-28T00:00:00Z",
+          "2026-10-22T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T20:35:39Z",
+  "table:row_count": 3057,
+  "table:columns": [
+    {
+      "name": "record_key",
+      "type": "string",
+      "description": "Derived. `<LINZ layer id>:<t50_fid>`, or `<layer id>:r<row>` for the territory layers that publish no identifier. Unique in this file and the key the catalog's crosswalk uses."
+    },
+    {
+      "name": "t50_fid",
+      "type": "int64",
+      "description": "Source column `t50_fid`. LINZ's identifier of the feature in the NZTopo database. Null on the 5 rows whose layer does not publish it (Niue, Cook Islands 1:50k, Ross Dependency)."
+    },
+    {
+      "name": "runway_use",
+      "type": "string",
+      "description": "Source column `runway_use`. The dictionary's three values and their definitions: `airstrip` an area that consists only of a grass (sometimes limestone) runway in a remote location; `aerodrome` other airfields licensed by the Civil Aviation Authority of New Zealand, and also military airfields; `airport` those used for scheduled air services. Null on 3 rows."
+    },
+    {
+      "name": "runway_use_desc",
+      "type": "string",
+      "description": "Derived. The dictionary's definition of `runway_use`, as a sentence."
+    },
+    {
+      "name": "runway_use_class",
+      "type": "string",
+      "description": "Derived. `runway_use`, with null written as 'not stated', so a map legend has a class for every row."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Source column `status`. The dictionary allows 'disused' or empty. 5 of 3,057 rows are 'disused'; an empty value is served as null and means the runway is not recorded as disused."
+    },
+    {
+      "name": "status_class",
+      "type": "string",
+      "description": "Derived. 'disused' or 'in use', reading the dictionary's empty value as in use."
+    },
+    {
+      "name": "surface",
+      "type": "string",
+      "description": "Source column `surface`. The dictionary allows 'sealed' or empty, and defines empty as 'Any other surface other than sealed'. 72 of 3,057 rows are 'sealed'."
+    },
+    {
+      "name": "surface_class",
+      "type": "string",
+      "description": "Derived. 'sealed' or 'not sealed', reading the dictionary's empty value as any surface other than sealed. It is not a claim that the surface is grass: LINZ records only the one distinction."
+    },
+    {
+      "name": "territory",
+      "type": "string",
+      "description": "Derived. Which LINZ map series the row came from: Chatham Islands, Cook Islands, Kermadec Islands, New Zealand, Niue, Ross Dependency. LINZ publishes one layer per territory."
+    },
+    {
+      "name": "map_scale",
+      "type": "string",
+      "description": "Derived. The map scale the layer title states, 1:25k and 1:50k."
+    },
+    {
+      "name": "source_layer_id",
+      "type": "int32",
+      "description": "Derived. The LINZ Data Service layer id the row was read from. Its page is `https://data.linz.govt.nz/layer/<id>`."
+    },
+    {
+      "name": "source_layer_title",
+      "type": "string",
+      "description": "Derived. The layer title as LINZ states it."
+    },
+    {
+      "name": "layer_published",
+      "type": "string",
+      "description": "Derived. The `published_at` date of the layer's catalogue record on the day of the build (ISO date). LINZ republishes each layer on its own cycle."
+    },
+    {
+      "name": "length_m",
+      "type": "float64",
+      "description": "Derived. Longer side of the polygon's minimum rotated rectangle, in metres, on a local equirectangular projection. A good length for a straight runway; a curved or branched polygon overstates it."
+    },
+    {
+      "name": "width_m",
+      "type": "float64",
+      "description": "Derived. Shorter side of the same rectangle, in metres."
+    },
+    {
+      "name": "area_ha",
+      "type": "float64",
+      "description": "Derived. Polygon area in hectares on the same projection."
+    },
+    {
+      "name": "point_lon",
+      "type": "float64",
+      "description": "Derived. Longitude of a point guaranteed to lie on the polygon (shapely `representative_point`)."
+    },
+    {
+      "name": "point_lat",
+      "type": "float64",
+      "description": "Derived. Latitude of the same point."
+    },
+    {
+      "name": "aerodrome_record_key",
+      "type": "string",
+      "description": "Derived. `record_key` of the airport outline in nz-linz-aerodromes this runway lies in or beside, or null. 120 of 3,057 runways have one: LINZ holds only 87 airport outlines, and the rest of the runways stand alone in open country."
+    },
+    {
+      "name": "aerodrome_name",
+      "type": "string",
+      "description": "Derived. `name` of that airport outline."
+    },
+    {
+      "name": "aerodrome_link",
+      "type": "string",
+      "description": "Derived. How the outline was found: 'inside outline' or 'nearest within 1 km'. Null where there is none."
+    },
+    {
+      "name": "aerodrome_distance_m",
+      "type": "float64",
+      "description": "Derived. Distance in metres from the runway polygon to that outline (0 when the runway is inside it)."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matched OurAirports airport, or null. The source has no code, so the match is positional: the match of the linked airport outline, else an OurAirports point inside the runway polygon, else the nearest within 2 km. Unlike the aerodrome collection, one OurAirports airport can match several runways, because an airport has several."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matched OurAirports airport."
+    },
+    {
+      "name": "ourairports_name",
+      "type": "string",
+      "description": "Derived. `name` of the matched OurAirports airport, so the match can be checked by eye."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "Derived. OurAirports `type` of the matched airport."
+    },
+    {
+      "name": "ourairports_match",
+      "type": "string",
+      "description": "Derived. Which rule matched: 'inside runway polygon', 'nearest within 2 km', 'via airport outline'. Null where nothing matched."
+    },
+    {
+      "name": "ourairports_match_class",
+      "type": "string",
+      "description": "Derived. `ourairports_match`, with null written as 'no match', so a map legend has a class for every row."
+    },
+    {
+      "name": "ourairports_distance_m",
+      "type": "float64",
+      "description": "Derived. Distance in metres from the matched OurAirports point to the runway polygon (0 when the point is inside it)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Polygon of the landing surface (WKB, OGC:CRS84), as LINZ served it in EPSG:4326."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./nz-linz-runways.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "LINZ runway polygons, GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "file:size": 511930,
+      "file:checksum": "1220e486606ca5340b1ec543da70e1682db6f019587ff75671a605c738cb0d4f01d2",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 3057
+    },
+    "pmtiles": {
+      "href": "./nz-linz-runways.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "LINZ runway polygons, PMTiles (layer: nz-linz-runways)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 611999,
+      "file:checksum": "12200545522a3f271d2fc16980c20763187920f034c58050e7f18e1f3dbf91b2e472",
+      "pmtiles:layers": [
+        "nz-linz-runways"
+      ]
+    },
+    "style-runway-use": {
+      "href": "./styles/runway-use.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "What the runway is used for",
+      "description": "LINZ's `runway_use`: red for an airport (scheduled air services), orange for an aerodrome (other CAA-licensed and military airfields), blue for an airstrip (a grass or limestone runway in a remote location). Grey where the layer states none.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1590,
+      "file:checksum": "1220010d7d6bd8778ea4334a2b31a92357344ff3e9db832a15ae151dbe80eb4afe76"
+    },
+    "style-surface": {
+      "href": "./styles/surface.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sealed or not",
+      "description": "Black where LINZ records the surface as sealed, green where it does not. The dictionary defines the empty value as any surface other than sealed, so green is not a claim that the surface is grass.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1420,
+      "file:checksum": "12201e64327416e2c86218887d2bd0cc12dd8c2b02e01ec5b8809073e3ea82ce7860"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Disused runways",
+      "description": "Red where LINZ records the runway as disused, green otherwise. The dictionary allows only those two states.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1409,
+      "file:checksum": "12209e4cbd183dcb544737b8a7a86e27716622ad91246e97e39a75b7f28e37134f4e"
+    },
+    "style-length": {
+      "href": "./styles/length.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway length (metres)",
+      "description": "Light-to-dark red steps by the longer side of the polygon's minimum rotated rectangle: under 400 m, 400-699, 700-999, 1,000-1,799, 1,800-2,499 and 2,500 m or more.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1599,
+      "file:checksum": "12206907c58bede4b3e94b31a96e40afe4e6ca804c31295474ae6ba69c80376c8fb8"
+    },
+    "style-ourairports-match": {
+      "href": "./styles/ourairports-match.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Match to OurAirports",
+      "description": "Dark green where the runway's airport outline carries the match, light green where an OurAirports point lies inside the runway polygon, orange where the nearest point within 2 km was taken, grey where nothing matched.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1690,
+      "file:checksum": "122068560fa74a2fd6e16576a9e6b2da27f565efed384dd20db1718e95f09d20de03"
+    },
+    "style-territory": {
+      "href": "./styles/territory.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Territory",
+      "description": "One colour per LINZ map series: blue New Zealand, light blue Chatham Islands, orange Cook Islands, pink Kermadec Islands, red Niue, purple Ross Dependency.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1812,
+      "file:checksum": "1220cde87fd955f7552029ecaf17e45f080261dc452358896c38ae65bec1081801f1"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 113521,
+      "file:checksum": "122049090b3acae79a99bfd4b8d0c08dbdf7d6958a6c4c43a5c1e590a3017935b06f"
+    },
+    "source-layer-50333": {
+      "href": "https://data.linz.govt.nz/layer/50333-nz-runway-polygons-topo-150k/",
+      "type": "text/html",
+      "title": "NZ Runway Polygons (Topo, 1:50k), layer 50333",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-50103": {
+      "href": "https://data.linz.govt.nz/layer/50103-nz-chatham-island-runway-polygons-topo-150k/",
+      "type": "text/html",
+      "title": "NZ Chatham Island Runway Polygons (Topo, 1:50k), layer 50103",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-50914": {
+      "href": "https://data.linz.govt.nz/layer/50914-nz-kermadec-is-runway-polygons-topo-125k/",
+      "type": "text/html",
+      "title": "NZ Kermadec Is Runway Polygons (Topo, 1:25k), layer 50914",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-51168": {
+      "href": "https://data.linz.govt.nz/layer/51168-nz-ross-dependency-runway-polygons-ant-150k/",
+      "type": "text/html",
+      "title": "NZ Ross Dependency Runway Polygons (ANT, 1:50k), layer 51168",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-52190": {
+      "href": "https://data.linz.govt.nz/layer/52190-niue-runway-polygons-topo-150k/",
+      "type": "text/html",
+      "title": "Niue Runway Polygons (Topo, 1:50k), layer 52190",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-52211": {
+      "href": "https://data.linz.govt.nz/layer/52211-cook-islands-runway-polygons-topo-150k-zone4/",
+      "type": "text/html",
+      "title": "Cook Islands Runway Polygons (Topo, 1:50k, Zone4), layer 52211",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-52268": {
+      "href": "https://data.linz.govt.nz/layer/52268-cook-islands-runway-polygons-topo-125k-zone4/",
+      "type": "text/html",
+      "title": "Cook Islands Runway Polygons (Topo, 1:25k, Zone4), layer 52268",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-52302": {
+      "href": "https://data.linz.govt.nz/layer/52302-cook-islands-runway-polygons-topo-125k-zone3/",
+      "type": "text/html",
+      "title": "Cook Islands Runway Polygons (Topo, 1:25k, Zone3), layer 52302",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-dictionary-runway": {
+      "href": "https://docs.topo.linz.govt.nz/data-dictionary/tdd-class-runway_poly.html",
+      "type": "text/html",
+      "title": "LINZ Topo data dictionary: object class runway_poly",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-runways/collection.json",
+      "type": "application/json",
+      "title": "Runways and airstrips of New Zealand (LINZ NZ Topo)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/nz-linz-runways.png",
+      "type": "image/png",
+      "title": "Runways and airstrips of New Zealand (LINZ NZ Topo) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.linz.govt.nz/data/category/aviation/",
+      "type": "text/html",
+      "title": "LINZ Data Service, NZ Topo runway polygon layers (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.linz.govt.nz/",
+      "type": "text/html",
+      "title": "LINZ Data Service: sign in to create the free API key the source layers need"
+    },
+    {
+      "rel": "related",
+      "href": "https://docs.topo.linz.govt.nz/data-dictionary/",
+      "type": "text/html",
+      "title": "LINZ Topo data dictionary"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./nz-linz-runways.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "LINZ runway polygons, PMTiles (layer: nz-linz-runways)",
+      "pmtiles:layers": [
+        "nz-linz-runways"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-runways/collection.json",
+      "type": "text/html",
+      "title": "Runways and airstrips of New Zealand (LINZ NZ Topo) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "LINZ Data Service layers, published 2022-06-28 to 2026-10-22; read over WFS 2.0 on 2026-12-02",
+  "airports:source_edition": "LINZ layers published 2022-06-28 to 2026-10-22"
+}

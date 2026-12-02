@@ -9,7 +9,7 @@
   ],
   "id": "derived/source-gaps",
   "title": "Source gaps: airports missing from OurAirports or OpenStreetMap",
-  "description": "Where the open sources disagree: 17,513 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.",
+  "description": "Where the open sources disagree: 17,534 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.",
   "license": "ODbL-1.0",
   "keywords": [
     "airports",
@@ -86,8 +86,8 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:43:00Z",
-  "table:row_count": 52122,
+  "updated": "2026-12-02T20:38:00Z",
+  "table:row_count": 52143,
   "table:columns": [
     {
       "name": "gap",
@@ -183,10 +183,10 @@
       "roles": [
         "data"
       ],
-      "file:size": 3041916,
-      "file:checksum": "1220333d2a3b91d317ab02af636a2e7f56575747694f680e21675fef7b9f49f51b29",
+      "file:size": 3043197,
+      "file:checksum": "122043d66cd4cf9edbf8eb03ff94c6909a033c2c836b8bee13f1e7c706443a3f8311",
       "table:primary_geometry": "geometry",
-      "table:row_count": 52122
+      "table:row_count": 52143
     },
     "pmtiles": {
       "href": "./source-gaps.pmtiles",
@@ -195,8 +195,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 13470444,
-      "file:checksum": "1220a236c7f17f2962e32a0d089b495ae3fd516c315e109301d586ae5a4a40ccb226",
+      "file:size": 13476702,
+      "file:checksum": "1220dfd68c4abf1ed69922bebec4e17cd47704f31877cbcd005de9eeac710dddae0d",
       "pmtiles:layers": [
         "source-gaps"
       ]
@@ -264,8 +264,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 226678,
-      "file:checksum": "1220018f7001103e761c698f4e5b633746859c56fb7ffeae2f3037a05cbcaf8deef1"
+      "file:size": 221892,
+      "file:checksum": "1220eea97af3f236a95c7ae5cdef66676d162ee6b435ac4dcdfd7d10c6cb643bf9e7"
     }
   },
   "links": [

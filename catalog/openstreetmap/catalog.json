@@ -7,7 +7,7 @@
   "id": "openstreetmap",
   "title": "OpenStreetMap",
   "description": "Aviation features mapped in [OpenStreetMap](https://www.openstreetmap.org/), taken from the [Overture Maps](https://overturemaps.org/) base theme, which republishes OSM in GeoParquet. OSM adds what point lists cannot: aerodrome outlines, runway and taxiway geometry, helipads, aprons and terminals, and many remote strips that are in no other open dataset. All of it is under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), which requires attribution and share-alike for derived databases. That is why it is a subcatalog of its own.",
-  "updated": "2026-12-02T17:43:00Z",
+  "updated": "2026-12-02T20:39:39Z",
   "links": [
     {
       "rel": "root",

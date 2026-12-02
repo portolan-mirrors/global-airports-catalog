@@ -1,0 +1,185 @@
+{
+  "version": 8,
+  "name": "LINZ aerodromes by territory",
+  "metadata": {
+    "portolan:collection": "national/nz-linz-aerodromes"
+  },
+  "sources": {
+    "nz-linz-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../nz-linz-aerodromes.pmtiles",
+      "attribution": "Land Information New Zealand (LINZ), NZ Topo data. CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "territory",
+      "type": "fill",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "territory"
+          ],
+          "New Zealand",
+          "#2166ac",
+          "Chatham Islands",
+          "#67a9cf",
+          "Cook Islands",
+          "#ef8a62",
+          "Niue",
+          "#b2182b",
+          "Ross Dependency",
+          "#7b3294",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.85
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "airport"
+      ]
+    },
+    {
+      "id": "territory-outline",
+      "type": "line",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "territory"
+          ],
+          "New Zealand",
+          "#2166ac",
+          "Chatham Islands",
+          "#67a9cf",
+          "Cook Islands",
+          "#ef8a62",
+          "Niue",
+          "#b2182b",
+          "Ross Dependency",
+          "#7b3294",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "airport"
+      ]
+    },
+    {
+      "id": "helipads",
+      "type": "circle",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "territory"
+          ],
+          "New Zealand",
+          "#2166ac",
+          "Chatham Islands",
+          "#67a9cf",
+          "Cook Islands",
+          "#ef8a62",
+          "Niue",
+          "#b2182b",
+          "Ross Dependency",
+          "#7b3294",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.9,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          2.5,
+          9,
+          5,
+          13,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "territory"
+          ],
+          "New Zealand",
+          "rgba(255,255,255,0.85)",
+          "Chatham Islands",
+          "rgba(20,20,20,0.6)",
+          "Cook Islands",
+          "rgba(20,20,20,0.6)",
+          "Niue",
+          "rgba(255,255,255,0.85)",
+          "Ross Dependency",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "helipad"
+      ]
+    }
+  ]
+}

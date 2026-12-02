@@ -36,8 +36,9 @@ BIN = Path(sys.executable).parent
 # --- Where things live -----------------------------------------------------
 # The repository and bucket follow the portolan-mirrors convention used by the
 # sibling catalogs (global-energy-monitor-catalog, geoboundaries-catalog).
-# Neither the GitHub repository nor the bucket prefix exists yet: see
-# docs/HANDOFF.md before the first publish.
+# Both exist and the catalog is published: data goes up with
+# tools/upload_data.py --confirm, metadata with tools/publish.py --confirm or
+# on merge to main.
 REPO = "https://github.com/portolan-mirrors/global-airports-catalog"
 PUBLIC_BASE = "https://data.source.coop/portolan-mirrors/global-airports-catalog"
 HOSTING_PAGE = "https://source.coop/portolan-mirrors/global-airports-catalog"

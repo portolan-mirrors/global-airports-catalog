@@ -16,6 +16,8 @@ Self: `https://data.source.coop/portolan-mirrors/global-airports-catalog/nationa
 | `national/ch-foca-aerodromes` | Aerodromes of Switzerland (FOCA) | other | 87 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ch-foca-aerodromes/ch-foca-aerodromes.parquet` |
 | `national/nl-pdok-aerodromes` | Aerodrome areas of the Netherlands (PDOK / Kadaster) | other | 26 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nl-pdok-aerodromes/nl-pdok-aerodromes.parquet` |
 | `national/humanitarian-airstrips` | Humanitarian airstrips (HDX: MAF, WFP, UNHAS, Logistics Cluster) | other | 3,208 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/humanitarian-airstrips/humanitarian-airstrips.parquet` |
+| `national/nz-linz-aerodromes` | Airports and helipads of New Zealand (LINZ NZ Topo) | CC-BY-4.0 | 136 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-aerodromes/nz-linz-aerodromes.parquet` |
+| `national/nz-linz-runways` | Runways and airstrips of New Zealand (LINZ NZ Topo) | CC-BY-4.0 | 3,057 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-runways/nz-linz-runways.parquet` |
 | `national/us-faa-airports` | Airports and landing facilities (FAA NASR) | other | 19,451 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-airports/us-faa-airports.parquet` |
 | `national/us-faa-runways` | Runways (FAA NASR) | other | 23,215 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-runways/us-faa-runways.parquet` |
 

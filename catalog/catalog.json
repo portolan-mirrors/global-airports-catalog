@@ -7,7 +7,7 @@
   "id": "global-airports-catalog",
   "title": "Global airports and airstrips",
   "description": "Every airport, airstrip, heliport and seaplane base in the world that open data knows of, brought together from the sources that describe them, as cloud-native GeoParquet and PMTiles with map styles. The public-domain [OurAirports](https://ourairports.com/) database is the spine. [OpenStreetMap](https://www.openstreetmap.org/) adds aerodrome outlines, runway geometry and remote strips. National aviation authorities that publish their aerodrome registers openly add the official record for their countries, and [Wikidata](https://www.wikidata.org/) and statistical offices add identifiers and passenger counts. A derived crosswalk links the same airport across every source, and gap layers show where the sources disagree. Collections are grouped by source because their licenses differ: public domain, CC BY, national open licences and the share-alike ODbL. Each collection states its own license and producer. Read the [agent guide](AGENTS.md) before you query.",
-  "updated": "2026-12-02T17:43:00Z",
+  "updated": "2026-12-02T20:39:39Z",
   "links": [
     {
       "rel": "self",

@@ -78,6 +78,9 @@ SOURCES = {
     "humanitarian-airstrips": dict(
         label="HDX humanitarian", key="source_dataset || ':' || source_resource || ':' || source_row", name="name", icao="icao_code",
         iata="iata_code", lon="ST_X(geometry)", lat="ST_Y(geometry)", kind="facility_type"),
+    "nz-linz-aerodromes": dict(
+        label="LINZ NZ Topo", key="record_key", name="name", icao="NULL", iata="NULL",
+        lon="point_lon", lat="point_lat", kind="feature_type"),
     "natural-earth-airports": dict(
         label="Natural Earth", key="CAST(ne_id AS VARCHAR)", name="name", icao="gps_code", iata="iata_code",
         lon="ST_X(geometry)", lat="ST_Y(geometry)", kind="type", extra={"wikidata": "wikidataid"}),
@@ -357,6 +360,7 @@ Swiss FOCA (open use, source must be provided); Kadaster TOP10NL via PDOK (Publi
 Argentina Ministerio de Transporte ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/));
 Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc);
 Western Australia Department of Transport ([CC BY 3.0 AU](https://creativecommons.org/licenses/by/3.0/au/));
+Land Information New Zealand, NZ Topo ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/));
 humanitarian datasets on [HDX](https://data.humdata.org/) (CC BY / CC0, see that collection);
 Wikidata (CC0) and Natural Earth (public domain) where those collections are built."""
 

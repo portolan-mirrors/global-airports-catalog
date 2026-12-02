@@ -1,0 +1,161 @@
+{
+  "version": 8,
+  "name": "LINZ airports and helipads",
+  "metadata": {
+    "portolan:collection": "national/nz-linz-aerodromes"
+  },
+  "sources": {
+    "nz-linz-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../nz-linz-aerodromes.pmtiles",
+      "attribution": "Land Information New Zealand (LINZ), NZ Topo data. CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "kind",
+      "type": "fill",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "feature_type"
+          ],
+          "airport",
+          "#1a6e8e",
+          "helipad",
+          "#d95f02",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.85
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "airport"
+      ]
+    },
+    {
+      "id": "kind-outline",
+      "type": "line",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "feature_type"
+          ],
+          "airport",
+          "#1a6e8e",
+          "helipad",
+          "#d95f02",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "airport"
+      ]
+    },
+    {
+      "id": "helipads",
+      "type": "circle",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "feature_type"
+          ],
+          "airport",
+          "#1a6e8e",
+          "helipad",
+          "#d95f02",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.9,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          2.5,
+          9,
+          5,
+          13,
+          8
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "feature_type"
+          ],
+          "airport",
+          "rgba(255,255,255,0.85)",
+          "helipad",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "helipad"
+      ]
+    }
+  ]
+}

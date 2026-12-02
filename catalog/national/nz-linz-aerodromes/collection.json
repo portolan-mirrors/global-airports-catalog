@@ -1,0 +1,469 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/nz-linz-aerodromes",
+  "title": "Airports and helipads of New Zealand (LINZ NZ Topo)",
+  "description": "87 airport outlines and 49 helipad points from the New Zealand topographic database (NZTopo), published by Land Information New Zealand. Covers New Zealand and the four territories LINZ maps: the Chatham Islands, Niue, the Cook Islands and the Ross Dependency in Antarctica. An airport outline is the perimeter of the facility, not its runways, which LINZ holds separately and this catalog publishes as nz-linz-runways. The source has no ICAO or IATA code, so rows are matched to OurAirports by position. CC BY 4.0.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "airports",
+    "aerodromes",
+    "helipads",
+    "New Zealand",
+    "Cook Islands",
+    "Niue",
+    "Chatham Islands",
+    "Ross Dependency",
+    "Antarctica",
+    "LINZ",
+    "NZTopo",
+    "polygons"
+  ],
+  "providers": [
+    {
+      "name": "Land Information New Zealand (Toitū Te Whenua)",
+      "description": "New Zealand's national mapping and land information agency. Producer of the NZTopo topographic database and publisher of the LINZ Data Service, which serves the airport and helipad layers over WFS.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.linz.govt.nz/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Sourced from the LINZ Data Service, NZ Topo. Land Information New Zealand (Toitū Te Whenua). CC BY 4.0",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -176.483601,
+          -77.715743,
+          177.985181,
+          -18.827015
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-06-28T00:00:00Z",
+          "2026-09-30T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T20:39:39Z",
+  "table:row_count": 136,
+  "table:columns": [
+    {
+      "name": "record_key",
+      "type": "string",
+      "description": "Derived. `<LINZ layer id>:<t50_fid>`, or `<layer id>:r<row>` for the territory layers that publish no identifier. Unique in this file and the key the catalog's crosswalk uses."
+    },
+    {
+      "name": "t50_fid",
+      "type": "int64",
+      "description": "Source column `t50_fid`. LINZ's identifier of the feature in the NZTopo database. Null on the 4 rows whose layer does not publish it (Niue airports, Ross Dependency helipads)."
+    },
+    {
+      "name": "feature_type",
+      "type": "string",
+      "description": "Derived. `airport` for a row from an `airport_poly` layer, `helipad` for a row from a `helipad_pnt` layer. It is also the geometry: airports are polygons, helipads are points."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `name`. The data dictionary says 'The name of the airport, where known', in UTF-8. Helipad rows carry no name: the `helipad_pnt` class has no attributes at all. Null on 50 rows."
+    },
+    {
+      "name": "name_ascii",
+      "type": "string",
+      "description": "Source column `name_ascii`. The same name with macronated vowels removed, for systems that are not UTF-8 clean."
+    },
+    {
+      "name": "macronated",
+      "type": "string",
+      "description": "Source column `macronated`. The dictionary describes it as a boolean that indicates whether `name` differs from `name_ascii`, served here as 'Y' or 'N'. Values in this file: 'N'. Null on the helipad rows."
+    },
+    {
+      "name": "territory",
+      "type": "string",
+      "description": "Derived. Which LINZ map series the row came from: Chatham Islands, Cook Islands, New Zealand, Niue, Ross Dependency. LINZ publishes one layer per territory."
+    },
+    {
+      "name": "map_scale",
+      "type": "string",
+      "description": "Derived. The map scale the layer title states, 1:25k and 1:50k. A 1:25k layer is drawn at a finer scale than a 1:50k one."
+    },
+    {
+      "name": "source_layer_id",
+      "type": "int32",
+      "description": "Derived. The LINZ Data Service layer id the row was read from. Its page is `https://data.linz.govt.nz/layer/<id>`."
+    },
+    {
+      "name": "source_layer_title",
+      "type": "string",
+      "description": "Derived. The layer title as LINZ states it."
+    },
+    {
+      "name": "layer_published",
+      "type": "string",
+      "description": "Derived. The `published_at` date of the layer's catalogue record on the day of the build (ISO date). LINZ republishes each layer on its own cycle, so this differs by territory."
+    },
+    {
+      "name": "area_ha",
+      "type": "float64",
+      "description": "Derived. Polygon area in hectares on a local equirectangular projection (error well under 1 % at this size). Null on the helipad rows, which are points."
+    },
+    {
+      "name": "length_m",
+      "type": "float64",
+      "description": "Derived. Longer side of the polygon's minimum rotated rectangle, in metres. Null for points."
+    },
+    {
+      "name": "width_m",
+      "type": "float64",
+      "description": "Derived. Shorter side of the same rectangle, in metres. Null for points."
+    },
+    {
+      "name": "runway_count",
+      "type": "int32",
+      "description": "Derived by this catalog. How many `runway_poly` features of the same LINZ release fall inside the airport polygon. 0 for every helipad, and 0 for an airport whose runways LINZ holds outside the outline. The dictionary says large airport runways are held as `runway_poly` and the airport perimeter as `airport_poly`, so this links the two."
+    },
+    {
+      "name": "point_lon",
+      "type": "float64",
+      "description": "Derived. Longitude of a point guaranteed to lie on the geometry (shapely `representative_point`; the point itself for a helipad)."
+    },
+    {
+      "name": "point_lat",
+      "type": "float64",
+      "description": "Derived. Latitude of the same point."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matched OurAirports airport, or null. The source has no ICAO, IATA or local code, so the match is positional: an OurAirports point inside the polygon (within 150 m for a helipad), else the nearest within 5 km. The larger OurAirports type wins ties and an OurAirports row is used once."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matched OurAirports airport."
+    },
+    {
+      "name": "ourairports_name",
+      "type": "string",
+      "description": "Derived. `name` of the matched OurAirports airport, so the match can be checked by eye."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "Derived. OurAirports `type` of the matched airport."
+    },
+    {
+      "name": "ourairports_match",
+      "type": "string",
+      "description": "Derived. Which rule matched: 'inside polygon', 'nearest within 5 km', 'within 150 m'. Null where nothing matched."
+    },
+    {
+      "name": "ourairports_match_class",
+      "type": "string",
+      "description": "Derived. `ourairports_match`, with null written as 'no match', so a map legend has a class for every row."
+    },
+    {
+      "name": "ourairports_distance_m",
+      "type": "float64",
+      "description": "Derived. Distance in metres from the matched OurAirports point to this geometry (0 when the point is inside the polygon)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Polygon for an airport, point for a helipad (WKB, OGC:CRS84), as LINZ served it in EPSG:4326."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./nz-linz-aerodromes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "LINZ airports and helipads, GeoParquet (polygons and points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 76007,
+      "file:checksum": "12204bbfad65ede7cad27c32b98ce6106a0ffe87284cda0dc30defc08a9654f1b1c7",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 136
+    },
+    "pmtiles": {
+      "href": "./nz-linz-aerodromes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "LINZ airports and helipads, PMTiles (layer: nz-linz-aerodromes)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 79042,
+      "file:checksum": "122003e37b806110fe4221983b77c0bf0fc47859a55e7e6d8bb916e887566f590444",
+      "pmtiles:layers": [
+        "nz-linz-aerodromes"
+      ]
+    },
+    "style-feature-type": {
+      "href": "./styles/feature-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Airports and helipads",
+      "description": "Teal polygons are airport outlines (`airport_poly`), orange dots are helipads (`helipad_pnt`). The two object classes answer different questions, so this style shows which is which.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3001,
+      "file:checksum": "122056f2534464aef359f9eb689fe58539a2b98ce35c9190cbdb17a9606f1a7a6fd5"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Airport outline area (hectares)",
+      "description": "Light-to-dark red steps by polygon area: under 25 ha, 25-74, 75-149, 150-399 and 400 ha or more. Helipads are points with no area and are drawn grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2363,
+      "file:checksum": "1220294eb29914e12d40f47a27f23db3f574fb000061bfd448af4990e1e222667ba1"
+    },
+    "style-runway-count": {
+      "href": "./styles/runway-count.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runways inside the outline",
+      "description": "Green-to-blue steps by how many LINZ runway polygons fall inside the airport outline: none, one, two, three or more. Helipads always count none.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3097,
+      "file:checksum": "1220838c4f612588371df04a601ff3b7ea5e4bacf92f1c3c487c4c2a60af9b6f1103"
+    },
+    "style-ourairports-type": {
+      "href": "./styles/ourairports-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of the matched OurAirports airport",
+      "description": "Colour is the OurAirports type of the airport the row was matched to by position: red large, orange medium, blue small, purple heliport. Rows with no match are pale grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4928,
+      "file:checksum": "12204cd5f6a59c5ecc4f89c07d8514664cdbe409db9d64022624831872eb6c32c847"
+    },
+    "style-ourairports-match": {
+      "href": "./styles/ourairports-match.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Match to OurAirports",
+      "description": "Dark green where an OurAirports point lies inside the outline, light green where one lies within 150 m of a helipad, orange where the nearest point within 5 km was taken, grey where nothing matched.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3513,
+      "file:checksum": "12201c60cbfd0abe37976880057e3ae58f256887625233b08a169418492b86d20720"
+    },
+    "style-territory": {
+      "href": "./styles/territory.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Territory",
+      "description": "One colour per LINZ map series: blue New Zealand, light blue Chatham Islands, orange Cook Islands, red Niue, purple Ross Dependency. LINZ publishes a separate layer for each.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3634,
+      "file:checksum": "12200e8a64c5485a1541f88eb07400a95af4332baa709c45ec37ed2c8dee7dcfbc99"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 40674,
+      "file:checksum": "122027f660468277d41a9820623a4a7a60c48d1f8322a3770d8e3df17758f01c4a8d"
+    },
+    "source-layer-50237": {
+      "href": "https://data.linz.govt.nz/layer/50237-nz-airport-polygons-topo-150k/",
+      "type": "text/html",
+      "title": "NZ Airport Polygons (Topo, 1:50k), layer 50237",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-50285": {
+      "href": "https://data.linz.govt.nz/layer/50285-nz-helipad-points-topo-150k/",
+      "type": "text/html",
+      "title": "NZ Helipad Points (Topo, 1:50k), layer 50285",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-50063": {
+      "href": "https://data.linz.govt.nz/layer/50063-nz-chatham-island-airport-polygons-topo-150k/",
+      "type": "text/html",
+      "title": "NZ Chatham Island Airport Polygons (Topo, 1:50k), layer 50063",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-51164": {
+      "href": "https://data.linz.govt.nz/layer/51164-nz-ross-dependency-helipad-points-ant-150k/",
+      "type": "text/html",
+      "title": "NZ Ross Dependency Helipad Points (ANT, 1:50k), layer 51164",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-52168": {
+      "href": "https://data.linz.govt.nz/layer/52168-niue-airport-polygons-topo-150k/",
+      "type": "text/html",
+      "title": "Niue Airport Polygons (Topo, 1:50k), layer 52168",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-52231": {
+      "href": "https://data.linz.govt.nz/layer/52231-cook-islands-airport-polygons-topo-125k-zone4/",
+      "type": "text/html",
+      "title": "Cook Islands Airport Polygons (Topo, 1:25k, Zone4), layer 52231",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-dictionary-airport": {
+      "href": "https://docs.topo.linz.govt.nz/data-dictionary/tdd-class-airport_poly.html",
+      "type": "text/html",
+      "title": "LINZ Topo data dictionary: object class airport_poly",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-dictionary-helipad": {
+      "href": "https://docs.topo.linz.govt.nz/data-dictionary/tdd-class-helipad_pnt.html",
+      "type": "text/html",
+      "title": "LINZ Topo data dictionary: object class helipad_pnt",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-aerodromes/collection.json",
+      "type": "application/json",
+      "title": "Airports and helipads of New Zealand (LINZ NZ Topo)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/nz-linz-aerodromes.png",
+      "type": "image/png",
+      "title": "Airports and helipads of New Zealand (LINZ NZ Topo) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.linz.govt.nz/data/category/aviation/",
+      "type": "text/html",
+      "title": "LINZ Data Service, NZ Topo airport and helipad layers (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.linz.govt.nz/",
+      "type": "text/html",
+      "title": "LINZ Data Service: sign in to create the free API key the source layers need"
+    },
+    {
+      "rel": "related",
+      "href": "https://docs.topo.linz.govt.nz/data-dictionary/",
+      "type": "text/html",
+      "title": "LINZ Topo data dictionary"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./nz-linz-aerodromes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "LINZ airports and helipads, PMTiles (layer: nz-linz-aerodromes)",
+      "pmtiles:layers": [
+        "nz-linz-aerodromes"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-aerodromes/collection.json",
+      "type": "text/html",
+      "title": "Airports and helipads of New Zealand (LINZ NZ Topo) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "LINZ Data Service layers, published 2022-06-28 to 2026-09-30; read over WFS 2.0 on 2026-12-02",
+  "airports:source_edition": "LINZ layers published 2022-06-28 to 2026-09-30"
+}

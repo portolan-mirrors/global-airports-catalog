@@ -1,0 +1,129 @@
+{
+  "version": 8,
+  "name": "LINZ airport outlines by area",
+  "metadata": {
+    "portolan:collection": "national/nz-linz-aerodromes"
+  },
+  "sources": {
+    "nz-linz-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../nz-linz-aerodromes.pmtiles",
+      "attribution": "Land Information New Zealand (LINZ), NZ Topo data. CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "area",
+      "type": "fill",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "#fff5eb",
+          25,
+          "#fde0c5",
+          75,
+          "#facba6",
+          150,
+          "#f59e72",
+          400,
+          "#c0303f"
+        ],
+        "fill-opacity": 0.85
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "airport"
+      ]
+    },
+    {
+      "id": "area-outline",
+      "type": "line",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "#fff5eb",
+          25,
+          "#fde0c5",
+          75,
+          "#facba6",
+          150,
+          "#f59e72",
+          400,
+          "#c0303f"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "airport"
+      ]
+    },
+    {
+      "id": "helipads",
+      "type": "circle",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "circle-color": "#bdbdbd",
+        "circle-opacity": 0.9,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          2,
+          9,
+          4,
+          13,
+          6
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "helipad"
+      ]
+    }
+  ]
+}

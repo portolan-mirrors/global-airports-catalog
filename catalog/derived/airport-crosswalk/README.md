@@ -2,14 +2,14 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
 
-One row per real-world airport across every source in this catalog: 86,416 OurAirports airports, each with the records that other sources hold for it, plus 17,513 candidate airports that other sources have and OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA codes, and every linked source record, so you can move from any source to any other. Links come from each source collection's own documented `ourairports_id` match; unlinked records within 1 km of each other are grouped into one candidate. ODbL, because OpenStreetMap is an input. Read the [AGENTS.md](AGENTS.md) guide.
+One row per real-world airport across every source in this catalog: 86,416 OurAirports airports, each with the records that other sources hold for it, plus 17,534 candidate airports that other sources have and OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA codes, and every linked source record, so you can move from any source to any other. Links come from each source collection's own documented `ourairports_id` match; unlinked records within 1 km of each other are grouped into one candidate. ODbL, because OpenStreetMap is an input. Read the [AGENTS.md](AGENTS.md) guide.
 
 ## What a row is
 
 | Entity kind | Rows |
 |---|---:|
 | OurAirports airport | 86,416 |
-| candidate (not in OurAirports) | 17,513 |
+| candidate (not in OurAirports) | 17,534 |
 
 `source_count` counts OurAirports (for OurAirports rows) plus each other source collection with
 at least one linked record:
@@ -17,10 +17,10 @@ at least one linked record:
 | source_count | Rows |
 |---|---:|
 | 1 | 52,775 |
-| 2 | 19,227 |
-| 3 | 18,184 |
-| 4 | 13,470 |
-| 5 | 269 |
+| 2 | 19,240 |
+| 3 | 18,114 |
+| 4 | 13,540 |
+| 5 | 277 |
 | 6 | 4 |
 
 Records linked, by source collection:
@@ -36,6 +36,7 @@ Records linked, by source collection:
 | ar-anac-airports | 693 |
 | ca-bc-airports | 450 |
 | au-wa-airstrips | 176 |
+| nz-linz-aerodromes | 136 |
 | ch-foca-aerodromes | 87 |
 | nl-pdok-aerodromes | 26 |
 
@@ -60,6 +61,7 @@ are put in the same candidate (single linkage, so a chain of near points becomes
 | [humanitarian-airstrips](../../national/humanitarian-airstrips/README.md) | Per dataset: CC BY (7 datasets) and Public Domain / CC0 (1 dataset), as stated on HDX | `source_dataset || ':' || source_resource || ':' || source_row` |
 | [natural-earth-airports](../../reference/natural-earth-airports/README.md) | Public domain (Natural Earth terms of use) | `CAST(ne_id AS VARCHAR)` |
 | [nl-pdok-aerodromes](../../national/nl-pdok-aerodromes/README.md) | Public Domain Mark 1.0 | `local_id` |
+| [nz-linz-aerodromes](../../national/nz-linz-aerodromes/README.md) | Creative Commons Attribution 4.0 International | `record_key` |
 | [osm-aerodromes](../../openstreetmap/osm-aerodromes/README.md) | Open Database License 1.0 | `osm_type || '/' || osm_id` |
 | [us-faa-airports](../../national/us-faa-airports/README.md) | Public domain (work of the US Government, 17 U.S.C. § 105) | `arpt_id` |
 | [wikidata-airports](../../reference/wikidata-airports/README.md) | Creative Commons CC0 1.0 Universal (Wikidata licensing) | `qid` |
@@ -80,6 +82,7 @@ Swiss FOCA (open use, source must be provided); Kadaster TOP10NL via PDOK (Publi
 Argentina Ministerio de Transporte ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/));
 Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc);
 Western Australia Department of Transport ([CC BY 3.0 AU](https://creativecommons.org/licenses/by/3.0/au/));
+Land Information New Zealand, NZ Topo ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/));
 humanitarian datasets on [HDX](https://data.humdata.org/) (CC BY / CC0, see that collection);
 Wikidata (CC0) and Natural Earth (public domain) where those collections are built.
 
@@ -88,9 +91,9 @@ Wikidata (CC0) and Natural Earth (public domain) where those collections are bui
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`airport-crosswalk.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet) | 7.4 MB |
-| PMTiles | [`airport-crosswalk.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.pmtiles) | 23.5 MB |
+| PMTiles | [`airport-crosswalk.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.pmtiles) | 23.6 MB |
 
-Row count: 103,929 (`table:row_count` in [collection.json](collection.json)).
+Row count: 103,950 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
 

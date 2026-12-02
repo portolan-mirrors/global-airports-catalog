@@ -2,21 +2,21 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
 
-Where the open sources disagree: 17,513 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.
+Where the open sources disagree: 17,534 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.
 
 ## The two kinds of gap
 
 | Gap | Rows |
 |---|---:|
 | not in OpenStreetMap | 34,609 |
-| not in OurAirports | 17,513 |
+| not in OurAirports | 17,534 |
 
 **Not in OurAirports.** Candidate airports from the crosswalk. How many independent sources have each one:
 
 | Sources that have it | Rows |
 |---|---:|
-| 1 | 16,913 |
-| 2 | 563 |
+| 1 | 16,932 |
+| 2 | 565 |
 | 3 | 37 |
 
 By source (a candidate found in several sources counts once per source):
@@ -30,9 +30,10 @@ By source (a candidate found in several sources counts once per source):
 | us-faa-airports | 353 |
 | ca-bc-airports | 79 |
 | au-wa-airstrips | 35 |
+| nz-linz-aerodromes | 23 |
 | ar-anac-airports | 11 |
-| natural-earth-airports | 7 |
 | ch-foca-aerodromes | 7 |
+| natural-earth-airports | 7 |
 
 **Not in OpenStreetMap.** Open OurAirports airports (large, medium, small, seaplane base, heliport) that
 no OSM aerodrome links to and no OSM runway, taxiway or apron lies inside. By type:
@@ -80,6 +81,7 @@ Swiss FOCA (open use, source must be provided); Kadaster TOP10NL via PDOK (Publi
 Argentina Ministerio de Transporte ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/));
 Contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc);
 Western Australia Department of Transport ([CC BY 3.0 AU](https://creativecommons.org/licenses/by/3.0/au/));
+Land Information New Zealand, NZ Topo ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/));
 humanitarian datasets on [HDX](https://data.humdata.org/) (CC BY / CC0, see that collection);
 Wikidata (CC0) and Natural Earth (public domain) where those collections are built.
 
@@ -90,7 +92,7 @@ Wikidata (CC0) and Natural Earth (public domain) where those collections are bui
 | GeoParquet | [`source-gaps.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet) | 3.0 MB |
 | PMTiles | [`source-gaps.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.pmtiles) | 13.5 MB |
 
-Row count: 52,122 (`table:row_count` in [collection.json](collection.json)).
+Row count: 52,143 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
 

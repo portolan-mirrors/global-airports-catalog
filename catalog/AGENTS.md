@@ -28,14 +28,16 @@ collection under its group. A collection id is its path from the root, for examp
 | `national/ch-foca-aerodromes` | Aerodromes of Switzerland (FOCA) | other | 87 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ch-foca-aerodromes/ch-foca-aerodromes.parquet` |
 | `national/nl-pdok-aerodromes` | Aerodrome areas of the Netherlands (PDOK / Kadaster) | other | 26 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nl-pdok-aerodromes/nl-pdok-aerodromes.parquet` |
 | `national/humanitarian-airstrips` | Humanitarian airstrips (HDX: MAF, WFP, UNHAS, Logistics Cluster) | other | 3,208 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/humanitarian-airstrips/humanitarian-airstrips.parquet` |
+| `national/nz-linz-aerodromes` | Airports and helipads of New Zealand (LINZ NZ Topo) | CC-BY-4.0 | 136 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-aerodromes/nz-linz-aerodromes.parquet` |
+| `national/nz-linz-runways` | Runways and airstrips of New Zealand (LINZ NZ Topo) | CC-BY-4.0 | 3,057 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-runways/nz-linz-runways.parquet` |
 | `national/us-faa-airports` | Airports and landing facilities (FAA NASR) | other | 19,451 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-airports/us-faa-airports.parquet` |
 | `national/us-faa-runways` | Runways (FAA NASR) | other | 23,215 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-runways/us-faa-runways.parquet` |
 | `reference/natural-earth-airports` | Natural Earth airports (1:10m) | other | 893 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/natural-earth-airports/natural-earth-airports.parquet` |
 | `reference/wikidata-airports` | Wikidata airports | CC0-1.0 | 38,735 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/wikidata-airports.parquet` |
 | `reference/passenger-traffic` | Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE) | other | 44,109 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.parquet` |
 | `derived/airport-access` | Distance to the nearest airport (H3 grid) | other | 590,432 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/airport-access.parquet` |
-| `derived/airport-crosswalk` | Airport crosswalk across all sources | ODbL-1.0 | 103,929 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet` |
-| `derived/source-gaps` | Source gaps: airports missing from OurAirports or OpenStreetMap | ODbL-1.0 | 52,122 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet` |
+| `derived/airport-crosswalk` | Airport crosswalk across all sources | ODbL-1.0 | 103,950 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet` |
+| `derived/source-gaps` | Source gaps: airports missing from OurAirports or OpenStreetMap | ODbL-1.0 | 52,143 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet` |
 
 ## How to read it
 

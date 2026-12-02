@@ -1,4 +1,4 @@
-"""Helpers shared by the European national-authority builders (fr-ign-*, ch-foca-*, nl-pdok-*).
+"""Helpers shared by the national-authority builders (fr-ign-*, ch-foca-*, nl-pdok-*, nz-linz-*).
 
 Kept out of aircommon.py (not ours to edit). Provides:
 
@@ -55,6 +55,9 @@ def wfs_pages(base: str, typename: str, dest: Path, *, count: int = 1000, sortby
 # OurAirports matching
 # ---------------------------------------------------------------------------
 def load_oa() -> pd.DataFrame:
+    """OurAirports points for matching. Downloads the CSVs first if the cache is cold, so a
+    fresh checkout can run a single builder without running the OurAirports ones first."""
+    oa.fetch()
     con = oa.connect()
     return con.execute("""SELECT id AS oa_id, ident AS oa_ident, type AS oa_type, name AS oa_name,
         icao_code, iata_code, gps_code, iso_country, latitude_deg AS lat, longitude_deg AS lon
@@ -237,7 +240,8 @@ def thumbnail(cid: str, window: str, marker: float = 7.0) -> None:
 
     Airfield polygons are a few hundred metres across, so at country scale tools/thumbnail.py
     draws them as specks and the 5 m placeholder squares not at all. This reuses its land layer
-    and colour-expression evaluator, and adds the dots. Point layers get dots only."""
+    and colour-expression evaluator, and adds the dots. A point layer gets dots only, and a
+    collection that mixes polygons and points gets both."""
     import matplotlib
     matplotlib.use("Agg")
     import geopandas as gpd
@@ -260,12 +264,12 @@ def thumbnail(cid: str, window: str, marker: float = 7.0) -> None:
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_facecolor("#dfe6ec")
     th.land().plot(ax=ax, color="#f6f4ef", edgecolor="#c9c4b8", linewidth=0.2)
-    is_poly = "Polygon" in gdf.geometry.geom_type.iloc[0]
-    if is_poly:
-        gdf.plot(ax=ax, color=gdf["_c"], linewidth=0)
-        pts = gdf.geometry.representative_point()
-    else:
-        pts = gdf.geometry
+    # A collection can hold both (nz-linz-aerodromes: airport polygons and helipad points), so
+    # fill the polygons it has and dot every row. representative_point() returns a point as itself.
+    polys = gdf[gdf.geometry.geom_type.isin(("Polygon", "MultiPolygon"))]
+    if not polys.empty:
+        polys.plot(ax=ax, color=polys["_c"], linewidth=0)
+    pts = gdf.geometry.representative_point()
     ax.scatter(pts.x, pts.y, s=marker, c=gdf["_c"], linewidths=0.3, edgecolors="#33333388", zorder=3)
     # Frame to 3:2 on the ground: a degree of longitude is cos(lat) as long as a degree of latitude.
     k = math.cos(math.radians((miny + maxy) / 2))

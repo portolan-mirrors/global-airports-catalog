@@ -1,0 +1,231 @@
+{
+  "collections": [
+    {
+      "id": "nz-linz-aerodromes",
+      "group": "national",
+      "built": true,
+      "source_cache": "nz-linz",
+      "source_name": "LINZ Data Service, NZ Topo airport and helipad layers",
+      "source_page": "https://data.linz.govt.nz/data/category/aviation/",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Every layer this collection reads returns licence 171 from the LINZ Data Service API (https://data.linz.govt.nz/services/api/v1/licenses/171/), with `title` 'Creative Commons Attribution 4.0 International', `type` 'cc-by' and `version` '4.0'. The licence page LINZ gives, https://data.linz.govt.nz/license/attribution-4-0-international/, redirects (HTTP 302) to https://creativecommons.org/licenses/by/4.0/, so the terms are the unmodified CC BY 4.0 deed. LINZ's own guidance page on attributing LINZ data returns HTTP 404 after a website rebuild, so no LINZ-specific attribution wording is quoted here; the attribution below names the producer, the dataset and the licence, which CC BY 4.0 requires.",
+      "attribution": "Sourced from the LINZ Data Service, NZ Topo. Land Information New Zealand (Toitū Te Whenua). CC BY 4.0",
+      "citation": "Land Information New Zealand. NZ Topo airport polygons and helipad points (layers 50237, 50063, 52168, 52231, 50285, 51164). LINZ Data Service. https://data.linz.govt.nz/data/category/aviation/",
+      "release": "LINZ Data Service layers, published 2022-06-28 to 2026-09-30; read over WFS 2.0 on 2026-12-02",
+      "providers": [
+        {
+          "name": "Land Information New Zealand (Toitū Te Whenua)",
+          "description": "New Zealand's national mapping and land information agency. Producer of the NZTopo topographic database and publisher of the LINZ Data Service, which serves the airport and helipad layers over WFS.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.linz.govt.nz/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-layer-50237",
+          "href": "https://data.linz.govt.nz/layer/50237-nz-airport-polygons-topo-150k/",
+          "type": "text/html",
+          "title": "NZ Airport Polygons (Topo, 1:50k), layer 50237"
+        },
+        {
+          "key": "source-layer-50285",
+          "href": "https://data.linz.govt.nz/layer/50285-nz-helipad-points-topo-150k/",
+          "type": "text/html",
+          "title": "NZ Helipad Points (Topo, 1:50k), layer 50285"
+        },
+        {
+          "key": "source-layer-50063",
+          "href": "https://data.linz.govt.nz/layer/50063-nz-chatham-island-airport-polygons-topo-150k/",
+          "type": "text/html",
+          "title": "NZ Chatham Island Airport Polygons (Topo, 1:50k), layer 50063"
+        },
+        {
+          "key": "source-layer-51164",
+          "href": "https://data.linz.govt.nz/layer/51164-nz-ross-dependency-helipad-points-ant-150k/",
+          "type": "text/html",
+          "title": "NZ Ross Dependency Helipad Points (ANT, 1:50k), layer 51164"
+        },
+        {
+          "key": "source-layer-52168",
+          "href": "https://data.linz.govt.nz/layer/52168-niue-airport-polygons-topo-150k/",
+          "type": "text/html",
+          "title": "Niue Airport Polygons (Topo, 1:50k), layer 52168"
+        },
+        {
+          "key": "source-layer-52231",
+          "href": "https://data.linz.govt.nz/layer/52231-cook-islands-airport-polygons-topo-125k-zone4/",
+          "type": "text/html",
+          "title": "Cook Islands Airport Polygons (Topo, 1:25k, Zone4), layer 52231"
+        },
+        {
+          "key": "source-dictionary-airport",
+          "href": "https://docs.topo.linz.govt.nz/data-dictionary/tdd-class-airport_poly.html",
+          "type": "text/html",
+          "title": "LINZ Topo data dictionary: object class airport_poly",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-dictionary-helipad",
+          "href": "https://docs.topo.linz.govt.nz/data-dictionary/tdd-class-helipad_pnt.html",
+          "type": "text/html",
+          "title": "LINZ Topo data dictionary: object class helipad_pnt",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://data.linz.govt.nz/",
+          "type": "text/html",
+          "title": "LINZ Data Service: sign in to create the free API key the source layers need"
+        },
+        {
+          "rel": "related",
+          "href": "https://docs.topo.linz.govt.nz/data-dictionary/",
+          "type": "text/html",
+          "title": "LINZ Topo data dictionary"
+        }
+      ]
+    },
+    {
+      "id": "nz-linz-runways",
+      "group": "national",
+      "built": true,
+      "source_cache": "nz-linz",
+      "source_name": "LINZ Data Service, NZ Topo runway polygon layers",
+      "source_page": "https://data.linz.govt.nz/data/category/aviation/",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "Every layer this collection reads returns licence 171 from the LINZ Data Service API (https://data.linz.govt.nz/services/api/v1/licenses/171/), with `title` 'Creative Commons Attribution 4.0 International', `type` 'cc-by' and `version` '4.0'. The licence page LINZ gives, https://data.linz.govt.nz/license/attribution-4-0-international/, redirects (HTTP 302) to https://creativecommons.org/licenses/by/4.0/, so the terms are the unmodified CC BY 4.0 deed. LINZ's own guidance page on attributing LINZ data returns HTTP 404 after a website rebuild, so no LINZ-specific attribution wording is quoted here; the attribution below names the producer, the dataset and the licence, which CC BY 4.0 requires.",
+      "attribution": "Sourced from the LINZ Data Service, NZ Topo. Land Information New Zealand (Toitū Te Whenua). CC BY 4.0",
+      "citation": "Land Information New Zealand. NZ Topo runway polygons (layers 50333, 50103, 50914, 51168, 52190, 52211, 52268, 52302). LINZ Data Service. https://data.linz.govt.nz/data/category/aviation/",
+      "release": "LINZ Data Service layers, published 2022-06-28 to 2026-10-22; read over WFS 2.0 on 2026-12-02",
+      "providers": [
+        {
+          "name": "Land Information New Zealand (Toitū Te Whenua)",
+          "description": "New Zealand's national mapping and land information agency. Producer of the NZTopo topographic database and publisher of the LINZ Data Service, which serves the runway polygon layers over WFS.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.linz.govt.nz/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-layer-50333",
+          "href": "https://data.linz.govt.nz/layer/50333-nz-runway-polygons-topo-150k/",
+          "type": "text/html",
+          "title": "NZ Runway Polygons (Topo, 1:50k), layer 50333"
+        },
+        {
+          "key": "source-layer-50103",
+          "href": "https://data.linz.govt.nz/layer/50103-nz-chatham-island-runway-polygons-topo-150k/",
+          "type": "text/html",
+          "title": "NZ Chatham Island Runway Polygons (Topo, 1:50k), layer 50103"
+        },
+        {
+          "key": "source-layer-50914",
+          "href": "https://data.linz.govt.nz/layer/50914-nz-kermadec-is-runway-polygons-topo-125k/",
+          "type": "text/html",
+          "title": "NZ Kermadec Is Runway Polygons (Topo, 1:25k), layer 50914"
+        },
+        {
+          "key": "source-layer-51168",
+          "href": "https://data.linz.govt.nz/layer/51168-nz-ross-dependency-runway-polygons-ant-150k/",
+          "type": "text/html",
+          "title": "NZ Ross Dependency Runway Polygons (ANT, 1:50k), layer 51168"
+        },
+        {
+          "key": "source-layer-52190",
+          "href": "https://data.linz.govt.nz/layer/52190-niue-runway-polygons-topo-150k/",
+          "type": "text/html",
+          "title": "Niue Runway Polygons (Topo, 1:50k), layer 52190"
+        },
+        {
+          "key": "source-layer-52211",
+          "href": "https://data.linz.govt.nz/layer/52211-cook-islands-runway-polygons-topo-150k-zone4/",
+          "type": "text/html",
+          "title": "Cook Islands Runway Polygons (Topo, 1:50k, Zone4), layer 52211"
+        },
+        {
+          "key": "source-layer-52268",
+          "href": "https://data.linz.govt.nz/layer/52268-cook-islands-runway-polygons-topo-125k-zone4/",
+          "type": "text/html",
+          "title": "Cook Islands Runway Polygons (Topo, 1:25k, Zone4), layer 52268"
+        },
+        {
+          "key": "source-layer-52302",
+          "href": "https://data.linz.govt.nz/layer/52302-cook-islands-runway-polygons-topo-125k-zone3/",
+          "type": "text/html",
+          "title": "Cook Islands Runway Polygons (Topo, 1:25k, Zone3), layer 52302"
+        },
+        {
+          "key": "source-dictionary-runway",
+          "href": "https://docs.topo.linz.govt.nz/data-dictionary/tdd-class-runway_poly.html",
+          "type": "text/html",
+          "title": "LINZ Topo data dictionary: object class runway_poly",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://data.linz.govt.nz/",
+          "type": "text/html",
+          "title": "LINZ Data Service: sign in to create the free API key the source layers need"
+        },
+        {
+          "rel": "related",
+          "href": "https://docs.topo.linz.govt.nz/data-dictionary/",
+          "type": "text/html",
+          "title": "LINZ Topo data dictionary"
+        }
+      ]
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "LINZ NZ Topo airport_poly, helipad_pnt and runway_poly (New Zealand and territories)",
+      "url": "https://data.linz.govt.nz/data/category/aviation/",
+      "verdict": "include",
+      "reason": "Built as nz-linz-aerodromes and nz-linz-runways. CC BY 4.0, polygon geometry for 3,057 runways including about 2,900 remote airstrips, and the best open national record for New Zealand. Downloads need a free LINZ API key."
+    },
+    {
+      "name": "LINZ NZ Airport Points, Topo 1:250k (layers 50149, 50119)",
+      "url": "https://data.linz.govt.nz/layer/50149-nz-airport-points-topo-1250k/",
+      "verdict": "exclude",
+      "reason": "87 points that generalise the 1:50k polygons this catalog already publishes. The one attribute the polygons lack, `airprt_use`, repeats the `runway_use` of the runway layer. Adding a coarser copy of the same features would duplicate rows in the crosswalk."
+    },
+    {
+      "name": "LINZ NZ Airport Points, Topo 1:500k (layer 50201)",
+      "url": "https://data.linz.govt.nz/layer/50201-nz-airport-points-topo-1500k/",
+      "verdict": "exclude",
+      "reason": "LINZ marks the layer 'Deprecated' in its title. 32 points, all of them in the 1:50k layers."
+    },
+    {
+      "name": "LINZ hydrographic airport, airfield and runway layers (50056, 50057, 50494, 50525, 50601, 50638, 50639, 50732, 51594, 104758, 110470)",
+      "url": "https://data.linz.govt.nz/data/category/hydrographic/",
+      "verdict": "exclude",
+      "reason": "Chart depictions, not a register: LINZ derives them from Electronic Navigational Charts, bands them by chart scale and states that the data 'should not be used for navigation' and is 'not corrected for Notices to Mariners'. Between 1 and 35 features each, all coastal, all also in the Topo layers, with IHO S-57 attribute codes that do not line up with the Topo dictionary."
+    },
+    {
+      "name": "New Zealand CAA aerodrome register and NZ AIP (Airways)",
+      "url": "https://www.aip.net.nz/",
+      "verdict": "exclude",
+      "reason": "No open-data release found. The AIP is published as PDF charts under terms that do not permit redistribution, so the licensed aerodrome list cannot be mirrored."
+    }
+  ]
+}

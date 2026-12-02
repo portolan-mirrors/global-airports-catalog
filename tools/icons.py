@@ -109,6 +109,14 @@ def heli(d):
     d.rectangle([84, 118, 172, 138], fill=W)
 
 
+def outline_heli(d):
+    """An airfield outline with a helipad H inside: this collection holds both classes."""
+    d.polygon([(44, 86), (118, 40), (212, 80), (198, 180), (108, 220), (36, 170)], outline=W, width=12)
+    d.rectangle([92, 94, 106, 166], fill=W)
+    d.rectangle([146, 94, 160, 166], fill=W)
+    d.rectangle([92, 122, 160, 138], fill=W)
+
+
 def globe(d):
     d.ellipse([40, 40, 216, 216], outline=W, width=12)
     d.ellipse([92, 40, 164, 216], outline=W, width=10)
@@ -118,7 +126,8 @@ def globe(d):
 
 GLYPH_FUNCS = {"plane": plane, "runway": runway, "beacon": beacon, "radio": radio,
                "outline": outline, "flag": flag, "book": book, "link": link, "gap": gap,
-               "grid": grid, "chart": chart, "heli": heli, "globe": globe}
+               "grid": grid, "chart": chart, "heli": heli, "outline_heli": outline_heli,
+               "globe": globe}
 
 GROUP_GLYPH = {"catalog": "globe", "ourairports": "plane", "openstreetmap": "outline",
                "national": "flag", "reference": "book", "derived": "link"}
@@ -131,6 +140,7 @@ GLYPHS = {
     "ch-foca-aerodromes": "plane", "ar-anac-airports": "plane", "ca-bc-airports": "plane",
     "au-wa-airstrips": "runway", "humanitarian-airstrips": "heli",
     "natural-earth-airports": "globe", "wikidata-airports": "book",
+    "nz-linz-aerodromes": "outline_heli", "nz-linz-runways": "runway",
 }
 
 
