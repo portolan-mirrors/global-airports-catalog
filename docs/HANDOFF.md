@@ -49,6 +49,30 @@ Builders were written partly by parallel agents. Shared helpers they added besid
 (Argentina/BC/WA), `tools/refmatch.py` and `tools/wdqs.py` (reference group). Consolidating them into
 `aircommon.py` is worthwhile cleanup.
 
+## Open: let CI publish
+
+The Publish workflow passes its gates and then fails at the Source Cooperative sign-in:
+
+    Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity
+
+The service account `portolan-mirrors--cholmes-cli-syncs` does not yet trust this repository.
+It already reaches the product, which is why a local `tools/publish.py --confirm` works.
+Source Cooperative adds the trust in the web interface only, one repository at a time, and does
+not accept a wildcard. On the service account's page, under **Signs in with**, choose
+**Add sign-in** then **GitHub workflow**, and enter:
+
+| Field | Value |
+|---|---|
+| Repository | `portolan-mirrors/global-airports-catalog`, or `portolan-mirrors@326047098/global-airports-catalog@1481242852` if the dialog asks for the numeric form |
+| Allow runs from | **Environment** |
+| Environment name | `source-coop` |
+
+The job declares `environment: source-coop`, so the subject GitHub sends is
+`repo:portolan-mirrors/global-airports-catalog:environment:source-coop`. The dialog shows that
+subject before you confirm; it must match. Then re-run the failed Publish workflow.
+
+Until then, publish metadata by hand with `tools/publish.py --confirm`, as this session did.
+
 ## Decisions waiting on the maintainer
 
 1. ~~**Publish target.**~~ Done. The repository, the bucket prefix, the `source-coop`
