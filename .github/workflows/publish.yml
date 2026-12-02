@@ -4,11 +4,12 @@ name: Publish
 # bucket"). The default branch is the source of truth: after a change to
 # catalog/ merges, the published metadata must match it.
 #
-# Data (GeoParquet, PMTiles) is not in git. GEM downloads are form-gated, so
-# CI cannot fetch or rebuild them: the maintainer builds data locally with
-# tools/refresh.py and uploads it with tools/upload_data.py --confirm before
-# merging the PR. The data-only sync check below refuses to publish metadata
-# that points at data the bucket does not hold yet.
+# Data (GeoParquet, PMTiles) is not in git. A full rebuild downloads tens of
+# gigabytes and takes 30-40 minutes, so CI does not run it: the maintainer
+# builds the data locally with tools/build_all.sh and uploads it with
+# tools/upload_data.py --confirm before merging the pull request. The
+# data-only sync check below refuses to publish metadata that points at data
+# the bucket does not hold yet.
 #
 # Credentials come from Source Cooperative's OIDC exchange: no stored key.
 # Configure repository variable SOURCE_SA_ID and environment "source-coop".
@@ -72,14 +73,14 @@ jobs:
         env:
           PUBLISH_PROFILE: ""
           PUBLISH_ENDPOINT_URL: ""
-          PUBLISH_WRITE_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/global-energy-monitor-catalog
+          PUBLISH_WRITE_PREFIX: s3://us-west-2.opendata.source.coop/portolan-mirrors/global-airports-catalog
         run: |
           python tools/publish.py            # dry run, printed to the log
           python tools/publish.py --confirm
 
       - name: Check the published catalog
         env:
-          GEM_QUERY_REMOTE: "1"
+          AIRPORTS_QUERY_REMOTE: "1"
         run: |
           python tools/check_sync.py
           python tests/test_queries.py

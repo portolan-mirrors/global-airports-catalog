@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from publish import ROOT, load_config  # noqa: E402
 
 DATA_SUFFIXES = (".parquet", ".pmtiles")
-UA = {"User-Agent": "portolan-mirrors-gem-check-sync"}
+UA = {"User-Agent": "portolan-mirrors-airports-check-sync"}
 
 
 def head(url: str) -> int | None:
