@@ -1,0 +1,46 @@
+{
+  "version": 8,
+  "name": "Distance to a large airport",
+  "metadata": {
+    "portolan:collection": "derived/airport-access"
+  },
+  "sources": {
+    "airport-access": {
+      "type": "vector",
+      "url": "pmtiles://../airport-access.pmtiles",
+      "attribution": "Derived from OurAirports and Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "cells",
+      "type": "fill",
+      "source": "airport-access",
+      "source-layer": "airport-access",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "dist_large_km"
+          ],
+          "#fff5eb",
+          25,
+          "#fdd0a2",
+          50,
+          "#fdae6b",
+          100,
+          "#fd8d3c",
+          200,
+          "#e6550d",
+          400,
+          "#a63603",
+          800,
+          "#5a1f00"
+        ],
+        "fill-opacity": 0.78,
+        "fill-outline-color": "rgba(0,0,0,0)"
+      }
+    }
+  ]
+}

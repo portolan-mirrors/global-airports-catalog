@@ -1,0 +1,516 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/fr-ign-aerodromes",
+  "title": "Aerodromes of France (IGN BD TOPO)",
+  "description": "The 1,367 aerodrome, heliport, altiport and seaplane-base polygons of France in the IGN's BD TOPO® topographic database (class `aerodrome`, theme Transport), read from the Géoplateforme WFS. 703 are heliports and 586 aerodromes; 672 rows have no mapped outline, only a 5 m placeholder square. Each row has IGN's `nature`, `categorie` (international, national, other), `usage` and operating state, decoded into English `*_desc` columns from IGN's descriptif de contenu, plus the ICAO and IATA codes where IGN holds them and a join to OurAirports. The runway polygons are in the companion collection [fr-ign-runways](../fr-ign-runways/README.md). Licence Ouverte 2.0: reuse, including commercial, is free if the source and its update date are credited.",
+  "license": "etalab-2.0",
+  "keywords": [
+    "airports",
+    "aerodromes",
+    "heliports",
+    "altiports",
+    "France",
+    "IGN",
+    "BD TOPO",
+    "polygons",
+    "ICAO",
+    "IATA",
+    "Licence Ouverte"
+  ],
+  "providers": [
+    {
+      "name": "Institut national de l'information géographique et forestière (IGN)",
+      "description": "French national mapping agency. Produces and publishes BD TOPO®, the large-scale topographic database of France, through the Géoplateforme and on data.gouv.fr.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.ign.fr/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "IGN – BD TOPO®, WFS Géoplateforme read 2026-12-02 (Licence Ouverte 2.0 / Etalab)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -63.053032,
+          -21.345716,
+          55.708583,
+          51.052527
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2006-05-22T00:00:00Z",
+          "2026-09-17T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:42:47Z",
+  "table:row_count": 1367,
+  "table:columns": [
+    {
+      "name": "cleabs",
+      "type": "string",
+      "description": "IGN's unique object identifier (clé absolue): 24 characters made of an 8-character internal IGN class acronym and a 16-digit sequence number, e.g. `AERODROM0000002489287579`. This is the key of the row. Source column `cleabs`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "categorie",
+      "type": "string",
+      "description": "How far the aerodrome 'radiates': Internationale, Nationale or Autre (decoded in `categorie_desc`). Source column `categorie`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 13.2."
+    },
+    {
+      "name": "categorie_desc",
+      "type": "string",
+      "description": "Derived. English reading of `categorie`, from the definitions in the descriptif de contenu, section 13.2."
+    },
+    {
+      "name": "nature",
+      "type": "string",
+      "description": "Kind of aerodrome: Aérodrome, Altiport, Héliport or Hydrobase (decoded in `nature_desc`). Source column `nature`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 13.2."
+    },
+    {
+      "name": "nature_desc",
+      "type": "string",
+      "description": "Derived. English reading of `nature`, from the definitions in the descriptif de contenu, section 13.2."
+    },
+    {
+      "name": "usage",
+      "type": "string",
+      "description": "Use of the aerodrome: Civil, Militaire, Privé or Civil et militaire (decoded in `usage_desc`). Source column `usage`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 13.2."
+    },
+    {
+      "name": "usage_desc",
+      "type": "string",
+      "description": "Derived. English reading of `usage`, from the definitions in the descriptif de contenu, section 13.2."
+    },
+    {
+      "name": "toponyme",
+      "type": "string",
+      "description": "Name of the aerodrome. One name is kept per object, preferring the one with status 'Validé'. Null when the object has no name. Source column `toponyme`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "statut_du_toponyme",
+      "type": "string",
+      "description": "Reliability status of the spelling of `toponyme` (Validé, Collecté, ...). Mandatory when a name is present. Source column `statut_du_toponyme`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "statut_du_toponyme_desc",
+      "type": "string",
+      "description": "Derived. English reading of `statut_du_toponyme`, from the definitions in the descriptif de contenu, section 5."
+    },
+    {
+      "name": "fictif",
+      "type": "boolean",
+      "description": "Whether the object's geometry is real or not significant. For an Aérodrome the DC says that when the extent is not known, cannot be defined precisely or is not significant, the geometry is an arbitrary 5 m by 5 m square (25 m²). True here means this placeholder square; the position is then only roughly right. Source column `fictif`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "outline_kind",
+      "type": "string",
+      "description": "Derived. 'Placeholder square (5 m)' where `fictif` is true, otherwise 'Mapped outline'."
+    },
+    {
+      "name": "etat_de_l_objet",
+      "type": "string",
+      "description": "State of the object: En service, Non exploité (disused), En construction or En projet. Mandatory. Source column `etat_de_l_objet`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 13, 'Etat de l'objet transport', p. 280."
+    },
+    {
+      "name": "etat_de_l_objet_desc",
+      "type": "string",
+      "description": "Derived. English reading of `etat_de_l_objet`, from the descriptif de contenu."
+    },
+    {
+      "name": "date_creation",
+      "type": "timestamp",
+      "description": "Date and time at which the object was first entered in IGN's production database. Source column `date_creation`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "date_modification",
+      "type": "timestamp",
+      "description": "Date and time of the object's last modification in the production database. The DC calls it a computing date: it can change when internal, undistributed fields are touched. Source column `date_modification`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "date_d_apparition",
+      "type": "date",
+      "description": "Date the object was created, built or appeared, or the earliest date on which its presence on the ground can be attested. Not mandatory. Source column `date_d_apparition`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "date_de_confirmation",
+      "type": "date",
+      "description": "Latest date on which the object's presence on the ground or in external reference data can be attested. Not mandatory. Source column `date_de_confirmation`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "sources",
+      "type": "string",
+      "description": "Organisations, administrations or reference files that attest the object, separated by '/'. In this layer mostly `SIA <year>` (the French aeronautical information service, named in the DC as the update source of `altitude`), `MILI/RGG` and `RGG`; the DC does not expand the codes. Source column `sources`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "identifiants_sources",
+      "type": "string",
+      "description": "The object's identifiers in the sources' own registers, in the form `SOURCE:identifier`, joined by '/'. Source column `identifiants_sources`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "methode_d_acquisition_planimetrique",
+      "type": "string",
+      "description": "Main method by which the planimetric geometry was acquired (decoded in `methode_d_acquisition_planimetrique_desc` for the values present). Source column `methode_d_acquisition_planimetrique`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "methode_d_acquisition_planimetrique_desc",
+      "type": "string",
+      "description": "Derived. English reading of `methode_d_acquisition_planimetrique`, from the DC definitions."
+    },
+    {
+      "name": "precision_planimetrique",
+      "type": "float64",
+      "description": "Planimetric precision of the geometry in metres. Deduced from the acquisition method through a table in the DC. Source column `precision_planimetrique`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 5."
+    },
+    {
+      "name": "altitude",
+      "type": "float64",
+      "description": "Mean reference altitude of the aerodrome according to the SIA (Service de l'Information Aéronautique). The DC gives the type, decimal (7,2), but states no unit; values such as 2,000 for mountain altiports indicate metres. Null for non-SIA objects. Source column `altitude`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 13.2."
+    },
+    {
+      "name": "code_icao",
+      "type": "string",
+      "description": "Four-letter ICAO location indicator. Required by the DC for categories Nationale and Internationale, otherwise optional. Source column `code_icao`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 13.2."
+    },
+    {
+      "name": "code_iata",
+      "type": "string",
+      "description": "Three-letter IATA code. Required for metropolitan aerodromes of category Nationale and Internationale, otherwise optional. Source column `code_iata`; definition from the [BD TOPO® descriptif de contenu v3.5, July 2026](https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf), section 13.2."
+    },
+    {
+      "name": "code_class",
+      "type": "string",
+      "description": "Derived. Which public codes the aerodrome carries: 'ICAO and IATA', 'ICAO only', 'IATA only' or 'No ICAO or IATA code'."
+    },
+    {
+      "name": "area_ha",
+      "type": "float64",
+      "description": "Derived. Area of the polygon in hectares, computed on a local equirectangular projection centred on the polygon (error well under 1 %). Placeholder squares come out at 0.0025 ha."
+    },
+    {
+      "name": "point_lon",
+      "type": "float64",
+      "description": "Derived. Longitude of a point guaranteed to lie on the polygon (shapely `representative_point`)."
+    },
+    {
+      "name": "point_lat",
+      "type": "float64",
+      "description": "Derived. Latitude of the same point."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matched OurAirports airport, or null. Rule: the ICAO code equals the OurAirports ident, icao_code or gps_code; else the IATA code equals iata_code; else an OurAirports point of a compatible type inside the polygon (within 150 m for placeholder squares); else the nearest compatible point within 5 km. Compatible: heliport with heliport, seaplane base with seaplane base, other natures with land airports; 'closed' fits anything. An OurAirports row is used once by the position rules, best pair first."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matched OurAirports airport."
+    },
+    {
+      "name": "ourairports_match",
+      "type": "string",
+      "description": "Derived. Which rule matched: 'icao code', 'iata code', 'inside polygon', 'within 150 m', 'nearest within 5 km', or null."
+    },
+    {
+      "name": "ourairports_distance_m",
+      "type": "float64",
+      "description": "Derived. Distance in metres from the matched OurAirports point to the polygon (0 when inside), measured on a local projection. For code matches it shows how far apart the two sources put the same code."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "Derived. OurAirports `type` of the matched airport."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Polygon or multipolygon (WKB, OGC:CRS84), the source `geometry` with its Z dimension dropped. IGN's WFS delivered it in EPSG:4326 as requested."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./fr-ign-aerodromes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "IGN BD TOPO aerodromes, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 670281,
+      "file:checksum": "122003945db8e9382debfdfed32e755142deabd013cee6f6ba95875642a7f681a703",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 1367
+    },
+    "pmtiles": {
+      "href": "./fr-ign-aerodromes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "IGN BD TOPO aerodromes, PMTiles (layer: fr-ign-aerodromes)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2830615,
+      "file:checksum": "1220511cd250b1671b4a9916a15700e76b0a22bd789364bb0898e0d4f6728ad28137",
+      "pmtiles:layers": [
+        "fr-ign-aerodromes"
+      ]
+    },
+    "style-nature": {
+      "href": "./styles/nature.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Kind of aerodrome",
+      "description": "BD TOPO's `nature`: red aerodromes (airports and airfields), purple heliports, orange altiports (high-mountain strips) and blue seaplane bases.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1569,
+      "file:checksum": "1220cbd55446266a4cb3872dbf9d8b91e91114b8373ee3e799876b2332f941c7f183"
+    },
+    "style-category": {
+      "href": "./styles/category.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Reach (international, national, other)",
+      "description": "BD TOPO's `categorie`: dark red aerodromes with scheduled international links, orange those with scheduled domestic links, slate blue everything else (military, general aviation, heliports, altiports).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1494,
+      "file:checksum": "12203c932d4084cdbb599fe3123f2699a1f309983c8179665f61cf0c1a042a67cd1c"
+    },
+    "style-usage": {
+      "href": "./styles/usage.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Civil, military or private use",
+      "description": "BD TOPO's `usage`: green civil, dark red military, amber mixed civil and military, violet private.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1568,
+      "file:checksum": "1220481ce8c122ee20942cefd2248819e704bd942412d827629904719169aa8452c5"
+    },
+    "style-state": {
+      "href": "./styles/state.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "In service or disused",
+      "description": "Teal aerodromes are in service; brick red ones are flagged 'Non exploité' (not operated).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1433,
+      "file:checksum": "1220778534444c5d38e55fd564be40fd4e1c51a0670dbfb13c59f683600d86891abd"
+    },
+    "style-outline": {
+      "href": "./styles/outline.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Mapped outline or placeholder square",
+      "description": "Green polygons are mapped outlines; amber ones are IGN's 5 m by 5 m placeholder squares, used where the real extent is unknown. Their position is approximate and the polygon says nothing about size.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1470,
+      "file:checksum": "1220b5c963184164bdd77cebc7c59250ace579983ae7ba8edfa9d38c456ae4547917"
+    },
+    "style-codes": {
+      "href": "./styles/codes.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Which codes an aerodrome has",
+      "description": "Dark blue aerodromes carry an ICAO and an IATA code, mid blue an ICAO code only, grey neither.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1517,
+      "file:checksum": "122024fc946b3aeadf1d6d7f3971bf8231957f95b236ff67e09a198f0659a367027c"
+    },
+    "style-altitude": {
+      "href": "./styles/altitude.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Altitude (SIA reference, metres)",
+      "description": "Green-to-brown steps by `altitude`: below 100, 100-249, 250-499, 500-999, 1,000-1,499, 1,500-1,999 and 2,000 or more. Aerodromes with no altitude are a pale grey layer underneath.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2722,
+      "file:checksum": "1220d903758074c8df1bf84fca9bc5d0aa248875b4222fbf007dfee1296b0a328db7"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Polygon area (hectares)",
+      "description": "Light-to-dark red steps by polygon area: under 1 ha, 1-9, 10-49, 50-199, 200-999 and 1,000 ha or more. Placeholder squares fall in the lightest class.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1641,
+      "file:checksum": "122015b387103a8606dcb3c53d6ea9ff5a5a0a2a3b45a7e1d9b85bab25f0b7ce4600"
+    },
+    "style-ourairports-match": {
+      "href": "./styles/ourairports-match.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Match to OurAirports",
+      "description": "How each polygon was joined to an OurAirports airport: green by ICAO code, blue by position inside the polygon or within 150 m, orange nearest within 5 km. Unmatched polygons are pale grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2664,
+      "file:checksum": "12206b08f929373d1260b2cbfa9b63c0d258e9b3c83e31376df780e040db551377c1"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 162880,
+      "file:checksum": "12207e074fc69d7c7761361604b767f4a8f724070c2b13e45a4d89e4a7a14d74efdd"
+    },
+    "source-wfs-aerodrome": {
+      "href": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:aerodrome&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+      "type": "application/geo+json",
+      "title": "BDTOPO_V3:aerodrome, WFS GetFeature (original, paged by this builder)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-descriptif-de-contenu": {
+      "href": "https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf",
+      "type": "application/pdf",
+      "title": "BD TOPO® version 3.5, descriptif de contenu (revision July 2026): code lists and attribute definitions",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-wfs-capabilities": {
+      "href": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "type": "application/xml",
+      "title": "Géoplateforme WFS GetCapabilities",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/fr-ign-aerodromes/collection.json",
+      "type": "application/json",
+      "title": "Aerodromes of France (IGN BD TOPO)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/fr-ign-aerodromes.png",
+      "type": "image/png",
+      "title": "Aerodromes of France (IGN BD TOPO) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.data.gouv.fr/datasets/bd-topo",
+      "type": "text/html",
+      "title": "IGN BD TOPO® V3 (Géoplateforme WFS) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "type": "text/html",
+      "title": "Licence Ouverte / Open Licence version 2.0 (Etalab)"
+    },
+    {
+      "rel": "related",
+      "href": "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO",
+      "type": "text/html",
+      "title": "BD TOPO® on cartes.gouv.fr"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.data.gouv.fr/datasets/bd-topo",
+      "type": "text/html",
+      "title": "BD TOPO® on data.gouv.fr (licence and update dates)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./fr-ign-aerodromes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "IGN BD TOPO aerodromes, PMTiles (layer: fr-ign-aerodromes)",
+      "pmtiles:layers": [
+        "fr-ign-aerodromes"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/fr-ign-aerodromes/collection.json",
+      "type": "text/html",
+      "title": "Aerodromes of France (IGN BD TOPO) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "BD TOPO® V3, current edition from the Géoplateforme WFS, read 2026-12-02",
+  "airports:source_edition": "2026-12-02"
+}

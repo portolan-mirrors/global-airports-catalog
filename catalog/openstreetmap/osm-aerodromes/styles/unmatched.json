@@ -1,0 +1,213 @@
+{
+  "version": 8,
+  "name": "Not in OurAirports",
+  "metadata": {
+    "portolan:collection": "openstreetmap/osm-aerodromes"
+  },
+  "sources": {
+    "osm-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../osm-aerodromes.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL), via Overture Maps"
+    }
+  },
+  "layers": [
+    {
+      "id": "outlines",
+      "type": "fill",
+      "source": "osm-aerodromes",
+      "source-layer": "osm-aerodromes",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Polygon"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "ourairports_match"
+          ],
+          "none"
+        ]
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "international_airport",
+          "#08519c",
+          "regional_airport",
+          "#3182bd",
+          "municipal_airport",
+          "#6baed6",
+          "airport",
+          "#31a354",
+          "private_airport",
+          "#a1d99b",
+          "military_airport",
+          "#636363",
+          "seaplane_airport",
+          "#17becf",
+          "airstrip",
+          "#d95f0e",
+          "heliport",
+          "#c51b8a",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.45,
+        "fill-outline-color": "rgba(30,30,30,0.6)"
+      }
+    },
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "osm-aerodromes",
+      "source-layer": "osm-aerodromes",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "ourairports_match"
+          ],
+          "none"
+        ]
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "international_airport",
+          "#08519c",
+          "regional_airport",
+          "#3182bd",
+          "municipal_airport",
+          "#6baed6",
+          "airport",
+          "#31a354",
+          "private_airport",
+          "#a1d99b",
+          "military_airport",
+          "#636363",
+          "seaplane_airport",
+          "#17becf",
+          "airstrip",
+          "#d95f0e",
+          "heliport",
+          "#c51b8a",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "match",
+            [
+              "get",
+              "class_rank"
+            ],
+            [
+              9,
+              8
+            ],
+            3,
+            1.4
+          ],
+          6,
+          [
+            "match",
+            [
+              "get",
+              "class_rank"
+            ],
+            [
+              9,
+              8
+            ],
+            5,
+            2.6
+          ],
+          9,
+          4.5,
+          13,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "international_airport",
+          "rgba(255,255,255,0.85)",
+          "regional_airport",
+          "rgba(20,20,20,0.6)",
+          "municipal_airport",
+          "rgba(20,20,20,0.6)",
+          "airport",
+          "rgba(20,20,20,0.6)",
+          "private_airport",
+          "rgba(20,20,20,0.6)",
+          "military_airport",
+          "rgba(255,255,255,0.85)",
+          "seaplane_airport",
+          "rgba(20,20,20,0.6)",
+          "airstrip",
+          "rgba(20,20,20,0.6)",
+          "heliport",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "class_rank"
+        ]
+      }
+    }
+  ]
+}

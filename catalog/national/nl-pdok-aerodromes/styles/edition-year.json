@@ -1,0 +1,80 @@
+{
+  "version": 8,
+  "name": "Dutch aerodrome areas by version year",
+  "metadata": {
+    "portolan:collection": "national/nl-pdok-aerodromes"
+  },
+  "sources": {
+    "nl-pdok-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../nl-pdok-aerodromes.pmtiles",
+      "attribution": "Kadaster, BRT TOP10NL via PDOK (Public Domain Mark 1.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "year",
+      "type": "fill",
+      "source": "nl-pdok-aerodromes",
+      "source-layer": "nl-pdok-aerodromes",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "edition_year"
+          ],
+          "2021",
+          "#c7e9b4",
+          "2023",
+          "#7fcdbb",
+          "2024",
+          "#41b6c4",
+          "2025",
+          "#225ea8",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.85
+      }
+    },
+    {
+      "id": "year-outline",
+      "type": "line",
+      "source": "nl-pdok-aerodromes",
+      "source-layer": "nl-pdok-aerodromes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "edition_year"
+          ],
+          "2021",
+          "#c7e9b4",
+          "2023",
+          "#7fcdbb",
+          "2024",
+          "#41b6c4",
+          "2025",
+          "#225ea8",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    }
+  ]
+}

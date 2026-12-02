@@ -1,0 +1,355 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "ourairports/frequencies",
+  "title": "Frequencies (OurAirports)",
+  "description": "The 30,403 radio frequencies in [OurAirports](https://ourairports.com/), at 11,227 airports in 236 countries, as points. A frequency has no position of its own, so each row takes **the point of its airport** (derived), and the rows of one airport are stacked on that point. OurAirports is a community-edited database run by David Megginson and released to the public domain; it is rebuilt every night. Each row has the free-text type (TWR, GND, ATIS, CTAF and hundreds of others), the description a pilot would use to call, and the frequency in MHz. This catalog adds the airport's name, type and country and a `type_group` that sorts the free-text types into tower, ground, approach/departure, clearance delivery, area control, ATIS/weather, CTAF/UNICOM/advisory and other. Join to the [airports](../airports/README.md) collection on `airport_ref = id`. Read the [AGENTS.md](AGENTS.md) guide for quirks and tested queries.",
+  "license": "other",
+  "keywords": [
+    "radio frequencies",
+    "tower",
+    "ATIS",
+    "CTAF",
+    "UNICOM",
+    "airports",
+    "OurAirports",
+    "aviation",
+    "public domain"
+  ],
+  "providers": [
+    {
+      "name": "OurAirports",
+      "description": "Community-edited airport database run by David Megginson since 2007. Producer and publisher of the nightly CSV data dump.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ourairports.com/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "OurAirports (https://ourairports.com/), public domain",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -177.380997,
+          -90.0,
+          179.339996,
+          82.517263
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:35:45Z",
+  "table:row_count": 30403,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "int64",
+      "description": "OurAirports internal integer id of the frequency. It stays the same even if the frequency or its description changes, so it is the key of this table. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "airport_ref",
+      "type": "int64",
+      "description": "Foreign key to the airports collection `id`. Every row matches an airport (0 orphans in this snapshot). Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "airport_ident",
+      "type": "string",
+      "description": "Foreign key to the airports collection `ident`, the text identifier used in the OurAirports URL. `ident` can change when an airport's codes change, so prefer `airport_ref`. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "Frequency type code, as typed by OurAirports contributors. OurAirports says this is 'not yet a controlled vocabulary' and lists TWR, ATF/CTAF, GND, RMP, ATIS, RCO, ARR, DEP, UNICOM and RDO as examples without defining them. This file keeps the raw text: 574 distinct strings, 521 after upper-casing; `type_group` is a grouped reading. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Usually how a pilot would open a call on that frequency, for example `ATLANTA APP/DEP`. Null for 1,114 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "frequency_mhz",
+      "type": "float64",
+      "description": "Voice frequency in megahertz. The same frequency may appear more than once for an airport, serving different functions. In this snapshot 8 rows are 0 or negative and values run to 1795.5; the dictionary says 'voice frequency', but 2,613 rows lie outside 118 to 137 MHz, which this file does not interpret. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "airport_name",
+      "type": "string",
+      "description": "Derived. Joined from the airports collection: the `name` of the airport (airports.id = airport_ref)."
+    },
+    {
+      "name": "airport_type",
+      "type": "string",
+      "description": "Derived. Joined from the airports collection: the OurAirports `type` of the airport (large_airport, medium_airport, small_airport, heliport, seaplane_base, balloonport or closed)."
+    },
+    {
+      "name": "iso_country",
+      "type": "string",
+      "description": "Derived. Joined from the airports collection: the ISO 3166-1 alpha-2 country code of the airport."
+    },
+    {
+      "name": "type_norm",
+      "type": "string",
+      "description": "Derived. upper(trim(type)): the type text with case variants collapsed ('Tower' and 'TWR' stay different strings; 'Info' and 'INFO' become one)."
+    },
+    {
+      "name": "type_group",
+      "type": "string",
+      "description": "Derived. A grouped reading of the free-text `type`. The text is upper-cased and trimmed, then (1) the whole strings A/D, A/G are mapped directly (the slash would split them); (2) otherwise it is split on every character that is not A-Z and the first token that appears below decides, so 'APP/DEP' is approach/departure, 'TWR/APP' is tower and 'CLNC DEL' is clearance delivery; (3) everything else, including MISC, RDO, INFO, FSS, OPS and the descriptions, is 'other'. Tokens: 'tower' = TWR, TOWER; 'ground' = GND, GROUND, GMC, SMC; 'approach/departure' = APP, APPR, APPROACH, DEP, ARR and the whole string A/D; 'clearance delivery' = CLD, DEL, DELIVERY, DLV; 'area control' = CNTR, CENTER, CENTRE, CTR, ACC, ARTC; 'ATIS/weather' = ATIS, AWOS, ASOS, AWIS, VOLMET, WEATHER, WX; 'CTAF/UNICOM/advisory' = CTAF, ATF, UNICOM, UNIC, MULTICOM, AFIS, SAFETYCOM, SAFETY, MF, MBZ, AAS and the whole string A/G. OurAirports defines none of these codes (its data dictionary names TWR, ATF/CTAF, GND, RMP, ATIS, RCO, ARR, DEP, UNICOM and RDO only as examples), so the grouping is this catalog's reading of standard aviation abbreviations. Only `type` is read, not `description`. Values: tower, ground, approach/departure, clearance delivery, area control, ATIS/weather, CTAF/UNICOM/advisory, other."
+    },
+    {
+      "name": "airport_service_class",
+      "type": "string",
+      "description": "Derived. What the airport's frequency rows say about its service, computed over all rows with the same airport_ref: 'has tower' where any row has type_group 'tower'; otherwise 'advisory frequency, no tower' where any row has type_group 'CTAF/UNICOM/advisory'; otherwise 'neither tower nor advisory'. It describes the list of frequencies OurAirports holds, not whether a tower is staffed."
+    },
+    {
+      "name": "airport_frequency_count",
+      "type": "int32",
+      "description": "Derived. Number of rows in this collection with the same airport_ref."
+    },
+    {
+      "name": "group_rank",
+      "type": "int32",
+      "description": "Derived. Drawing priority used to build the tiles: tower 8, ground 7, approach/departure 6, clearance delivery 5, area control 4, ATIS/weather 3, CTAF/UNICOM/advisory 2, other 1. The order is this catalog's choice."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84): the position of the row's airport, `longitude_deg` and `latitude_deg` from the airports table. A frequency has no position of its own, so every row of an airport shares one point. Never null."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./frequencies.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OurAirports frequencies, GeoParquet (points at the airport position)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 904584,
+      "file:checksum": "12205118abb16fe75e0a0a848aaa7cbf38ec7fd52ff278da58ed4cee962e1f69669c",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 30403
+    },
+    "pmtiles": {
+      "href": "./frequencies.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OurAirports frequencies, PMTiles (layer: frequencies)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 9121185,
+      "file:checksum": "1220dd4c68d3033f55f1aaf26e7eae937f35b4f3bfa2ffb440da2d0cbfbf4899b1d5",
+      "pmtiles:layers": [
+        "frequencies"
+      ]
+    },
+    "style-type-group": {
+      "href": "./styles/type-group.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Frequency type group",
+      "description": "Each frequency coloured by its type group: red tower, orange ground, purple approach/departure, pink clearance delivery, blue area control, teal ATIS/weather, green CTAF/UNICOM/advisory and grey other. Rows of one airport sit on one point; the highest-ranked group (tower first) is drawn on top.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2319,
+      "file:checksum": "122039ade23d5035e711d704157020b9f58e885b69d512f25f437014c6f936f1fd59"
+    },
+    "style-frequency-band": {
+      "href": "./styles/frequency-band.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Frequency (MHz)",
+      "description": "Steps of frequency_mhz: under 30, 30-107, 108-117, 118-136, 137-299 and 300 MHz or more. Most rows lie in the 118-137 MHz step; the others are a thin minority worth checking, since OurAirports calls the column a voice frequency.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1965,
+      "file:checksum": "12206363295829d5f0ab79784819961ad2b896766e8c2856e352f1c23fd3af5a8bf1"
+    },
+    "style-airport-service": {
+      "href": "./styles/airport-service.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Tower or advisory frequency only",
+      "description": "Each airport's frequencies summarised: red airports list a tower frequency, green ones list a CTAF, UNICOM or other advisory frequency but no tower, grey ones list neither. It describes the frequencies in OurAirports, not whether a tower is staffed.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2018,
+      "file:checksum": "1220cfe9547bebb0d12c1538f1b22f97d4e09282020a32b4d633b516c601c686a51b"
+    },
+    "style-airport-type": {
+      "href": "./styles/airport-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of the airport",
+      "description": "Each frequency coloured by the OurAirports type of its airport: vermilion large airports, orange medium, blue small, green seaplane bases, pink heliports, sky blue balloonports and grey closed airports.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2337,
+      "file:checksum": "1220e4a867eaa92b2c630f8c466be6a1def0594791dcc871ac8642c946e71b6961f9"
+    },
+    "style-frequency-count": {
+      "href": "./styles/frequency-count.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Frequencies per airport",
+      "description": "Steps of how many frequency rows an airport has: 1, 2, 3-4, 5-9 and 10 or more, from pale yellow to dark red. Busy airports with many frequencies stand out; every row of an airport shares the point.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1811,
+      "file:checksum": "12207c05d8d6aa07dd1aa949b612f52de24ed167bdbd0123afde5931261e003ddda1"
+    },
+    "style-tower-ground-labelled": {
+      "href": "./styles/tower-ground-labelled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Tower and ground with frequencies",
+      "description": "Only tower and ground rows, coloured by group and labelled with the frequency in MHz from zoom 9 and the description from zoom 11. Other groups are hidden.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3347,
+      "file:checksum": "12200b3153a10be48aedb89e75096eeea316ec15801c51290506dcf4e46443b2fba8"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 171197,
+      "file:checksum": "1220e1c7742c044728d1b27ff444d64ef4c9b16b1a82ebf7e60bf01d920988f81346"
+    },
+    "source-frequencies-csv": {
+      "href": "https://davidmegginson.github.io/ourairports-data/airport-frequencies.csv",
+      "type": "text/csv",
+      "title": "airport-frequencies.csv, OurAirports nightly dump (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-data-dictionary": {
+      "href": "https://ourairports.com/help/data-dictionary.html",
+      "type": "text/html",
+      "title": "OurAirports data dictionary",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OurAirports"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/frequencies/collection.json",
+      "type": "application/json",
+      "title": "Frequencies (OurAirports)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/frequencies.png",
+      "type": "image/png",
+      "title": "Frequencies (OurAirports) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "OurAirports open data downloads (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "Public domain (OurAirports terms of use)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./frequencies.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OurAirports frequencies, PMTiles (layer: frequencies)",
+      "pmtiles:layers": [
+        "frequencies"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/frequencies/collection.json",
+      "type": "text/html",
+      "title": "Frequencies (OurAirports) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:snapshot": "2026-12-02"
+}

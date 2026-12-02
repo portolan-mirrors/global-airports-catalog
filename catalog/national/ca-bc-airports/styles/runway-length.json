@@ -1,0 +1,157 @@
+{
+  "version": 8,
+  "name": "BC Airports by longest runway",
+  "metadata": {
+    "portolan:collection": "national/ca-bc-airports"
+  },
+  "sources": {
+    "ca-bc-airports": {
+      "type": "vector",
+      "url": "pmtiles://../ca-bc-airports.pmtiles",
+      "attribution": "Contains information licensed under the Open Government Licence – British Columbia."
+    }
+  },
+  "layers": [
+    {
+      "id": "length-none",
+      "type": "circle",
+      "source": "ca-bc-airports",
+      "source-layer": "ca-bc-airports",
+      "paint": {
+        "circle-color": "#bdbdbd",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.8,
+          5,
+          3.2,
+          9,
+          5,
+          13,
+          7.5
+        ],
+        "circle-opacity": 0.45
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          ">",
+          [
+            "get",
+            "max_runway_length"
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "id": "length",
+      "type": "circle",
+      "source": "ca-bc-airports",
+      "source-layer": "ca-bc-airports",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "max_runway_length"
+          ],
+          "#fff5eb",
+          0,
+          "#fff5eb",
+          500,
+          "#fde0c5",
+          1000,
+          "#facba6",
+          1500,
+          "#f59e72",
+          2000,
+          "#e8604b",
+          2500,
+          "#c0303f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.8,
+          5,
+          3.2,
+          9,
+          5,
+          13,
+          7.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "max_runway_length"
+          ],
+          "rgba(20,20,20,0.6)",
+          0,
+          "rgba(20,20,20,0.6)",
+          500,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(20,20,20,0.6)",
+          1500,
+          "rgba(20,20,20,0.6)",
+          2000,
+          "rgba(20,20,20,0.6)",
+          2500,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "max_runway_length"
+        ]
+      },
+      "filter": [
+        ">",
+        [
+          "get",
+          "max_runway_length"
+        ],
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "version": 8,
+  "name": "Missing from OurAirports by source",
+  "metadata": {
+    "portolan:collection": "derived/source-gaps"
+  },
+  "sources": {
+    "source-gaps": {
+      "type": "vector",
+      "url": "pmtiles://../source-gaps.pmtiles",
+      "attribution": "Portolan Mirrors; contains © OpenStreetMap contributors (ODbL) and others"
+    }
+  },
+  "layers": [
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "source-gaps",
+      "source-layer": "source-gaps",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "first_source"
+          ],
+          "osm-aerodromes",
+          "#1b9e77",
+          "us-faa-airports",
+          "#d95f02",
+          "fr-ign-aerodromes",
+          "#7570b3",
+          "ch-foca-aerodromes",
+          "#e7298a",
+          "ar-anac-airports",
+          "#e6ab02",
+          "ca-bc-airports",
+          "#a6761d",
+          "au-wa-airstrips",
+          "#666666",
+          "humanitarian-airstrips",
+          "#e41a1c",
+          "natural-earth-airports",
+          "#377eb8",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.3,
+          5,
+          2.4,
+          9,
+          4,
+          12,
+          6
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "first_source"
+          ],
+          "osm-aerodromes",
+          "rgba(20,20,20,0.6)",
+          "us-faa-airports",
+          "rgba(20,20,20,0.6)",
+          "fr-ign-aerodromes",
+          "rgba(20,20,20,0.6)",
+          "ch-foca-aerodromes",
+          "rgba(20,20,20,0.6)",
+          "ar-anac-airports",
+          "rgba(20,20,20,0.6)",
+          "ca-bc-airports",
+          "rgba(20,20,20,0.6)",
+          "au-wa-airstrips",
+          "rgba(255,255,255,0.85)",
+          "humanitarian-airstrips",
+          "rgba(255,255,255,0.85)",
+          "natural-earth-airports",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "gap"
+        ],
+        "not in OurAirports"
+      ]
+    }
+  ]
+}

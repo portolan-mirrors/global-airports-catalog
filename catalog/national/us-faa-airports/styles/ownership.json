@@ -1,0 +1,113 @@
+{
+  "version": 8,
+  "name": "Ownership",
+  "metadata": {
+    "portolan:collection": "national/us-faa-airports"
+  },
+  "sources": {
+    "us-faa-airports": {
+      "type": "vector",
+      "url": "pmtiles://../us-faa-airports.pmtiles",
+      "attribution": "FAA NASR (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "ownership",
+      "type": "circle",
+      "source": "us-faa-airports",
+      "source-layer": "us-faa-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "ownership_type_code"
+          ],
+          "PU",
+          "#2b9348",
+          "PR",
+          "#b5838d",
+          "MA",
+          "#3a86ff",
+          "MN",
+          "#023e8a",
+          "MR",
+          "#7f5539",
+          "CG",
+          "#ef233c",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.4,
+          9,
+          3.8,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "ownership_type_code"
+          ],
+          "PU",
+          "rgba(20,20,20,0.6)",
+          "PR",
+          "rgba(20,20,20,0.6)",
+          "MA",
+          "rgba(20,20,20,0.6)",
+          "MN",
+          "rgba(255,255,255,0.85)",
+          "MR",
+          "rgba(255,255,255,0.85)",
+          "CG",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "ownership_type_code"
+          ],
+          "PU",
+          1,
+          "PR",
+          0,
+          2
+        ]
+      }
+    }
+  ]
+}

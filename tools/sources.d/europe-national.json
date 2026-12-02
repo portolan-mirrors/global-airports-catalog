@@ -1,0 +1,457 @@
+{
+  "collections": [
+    {
+      "group": "national",
+      "built": true,
+      "source_cache": "fr-ign",
+      "source_name": "IGN BD TOPO® V3 (Géoplateforme WFS)",
+      "source_page": "https://www.data.gouv.fr/datasets/bd-topo",
+      "license": "etalab-2.0",
+      "license_title": "Licence Ouverte / Open Licence version 2.0 (Etalab)",
+      "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "license_note": "data.gouv.fr gives the licence of BD TOPO® as 'Licence Ouverte / Open Licence version 2.0'. The licence lets anyone copy, adapt, redistribute and exploit the information commercially, 'Sous réserve de : mentionner la paternité de l'« Information » : sa source (a minima le nom du « Concédant ») et la date de la dernière mise à jour de l'« Information » réutilisée' (English text: 'An acknowledgement of the authorship of the “Information”: its source (at least, the name of the “Grantor”) and the date of the most recent update of the reused “Information”'). The acknowledgement must not suggest endorsement by the grantor. Full text: https://www.etalab.gouv.fr/licence-ouverte-open-licence/. IGN's own licence page could not be read in this build (it redirects to a JavaScript application), so the 'IGN – BD TOPO®' wording is the catalog's own application of the Etalab condition, not a string quoted from IGN.",
+      "attribution": "IGN – BD TOPO®, WFS Géoplateforme read 2026-12-02 (Licence Ouverte 2.0 / Etalab)",
+      "cycle": "2026-12-02",
+      "release": "BD TOPO® V3, current edition from the Géoplateforme WFS, read 2026-12-02",
+      "providers": [
+        {
+          "name": "Institut national de l'information géographique et forestière (IGN)",
+          "description": "French national mapping agency. Produces and publishes BD TOPO®, the large-scale topographic database of France, through the Géoplateforme and on data.gouv.fr.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.ign.fr/"
+        }
+      ],
+      "id": "fr-ign-aerodromes",
+      "citation": "Institut national de l'information géographique et forestière (IGN). BD TOPO® V3, classe aerodrome (BDTOPO_V3:aerodrome), Géoplateforme WFS https://data.geopf.fr/wfs/ows, read 2026-12-02. Licence Ouverte 2.0.",
+      "source_assets": [
+        {
+          "key": "source-wfs-aerodrome",
+          "href": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:aerodrome&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "BDTOPO_V3:aerodrome, WFS GetFeature (original, paged by this builder)"
+        },
+        {
+          "key": "source-descriptif-de-contenu",
+          "href": "https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf",
+          "type": "application/pdf",
+          "title": "BD TOPO® version 3.5, descriptif de contenu (revision July 2026): code lists and attribute definitions",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-wfs-capabilities",
+          "href": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+          "type": "application/xml",
+          "title": "Géoplateforme WFS GetCapabilities",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO",
+          "type": "text/html",
+          "title": "BD TOPO® on cartes.gouv.fr"
+        },
+        {
+          "rel": "related",
+          "href": "https://www.data.gouv.fr/datasets/bd-topo",
+          "type": "text/html",
+          "title": "BD TOPO® on data.gouv.fr (licence and update dates)"
+        }
+      ]
+    },
+    {
+      "group": "national",
+      "built": true,
+      "source_cache": "fr-ign",
+      "source_name": "IGN BD TOPO® V3 (Géoplateforme WFS)",
+      "source_page": "https://www.data.gouv.fr/datasets/bd-topo",
+      "license": "etalab-2.0",
+      "license_title": "Licence Ouverte / Open Licence version 2.0 (Etalab)",
+      "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "license_note": "data.gouv.fr gives the licence of BD TOPO® as 'Licence Ouverte / Open Licence version 2.0'. The licence lets anyone copy, adapt, redistribute and exploit the information commercially, 'Sous réserve de : mentionner la paternité de l'« Information » : sa source (a minima le nom du « Concédant ») et la date de la dernière mise à jour de l'« Information » réutilisée' (English text: 'An acknowledgement of the authorship of the “Information”: its source (at least, the name of the “Grantor”) and the date of the most recent update of the reused “Information”'). The acknowledgement must not suggest endorsement by the grantor. Full text: https://www.etalab.gouv.fr/licence-ouverte-open-licence/. IGN's own licence page could not be read in this build (it redirects to a JavaScript application), so the 'IGN – BD TOPO®' wording is the catalog's own application of the Etalab condition, not a string quoted from IGN.",
+      "attribution": "IGN – BD TOPO®, WFS Géoplateforme read 2026-12-02 (Licence Ouverte 2.0 / Etalab)",
+      "cycle": "2026-12-02",
+      "release": "BD TOPO® V3, current edition from the Géoplateforme WFS, read 2026-12-02",
+      "providers": [
+        {
+          "name": "Institut national de l'information géographique et forestière (IGN)",
+          "description": "French national mapping agency. Produces and publishes BD TOPO®, the large-scale topographic database of France, through the Géoplateforme and on data.gouv.fr.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.ign.fr/"
+        }
+      ],
+      "id": "fr-ign-runways",
+      "citation": "Institut national de l'information géographique et forestière (IGN). BD TOPO® V3, classe piste_d_aerodrome (BDTOPO_V3:piste_d_aerodrome), Géoplateforme WFS https://data.geopf.fr/wfs/ows, read 2026-12-02. Licence Ouverte 2.0.",
+      "source_assets": [
+        {
+          "key": "source-wfs-piste",
+          "href": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:piste_d_aerodrome&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "BDTOPO_V3:piste_d_aerodrome, WFS GetFeature (original, paged by this builder)"
+        },
+        {
+          "key": "source-descriptif-de-contenu",
+          "href": "https://data.geopf.fr/annexes/ressources/documentation/DC_BDTOPO_3-5.pdf",
+          "type": "application/pdf",
+          "title": "BD TOPO® version 3.5, descriptif de contenu (revision July 2026): code lists and attribute definitions",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-wfs-capabilities",
+          "href": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+          "type": "application/xml",
+          "title": "Géoplateforme WFS GetCapabilities",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO",
+          "type": "text/html",
+          "title": "BD TOPO® on cartes.gouv.fr"
+        },
+        {
+          "rel": "related",
+          "href": "https://www.data.gouv.fr/datasets/bd-topo",
+          "type": "text/html",
+          "title": "BD TOPO® on data.gouv.fr (licence and update dates)"
+        }
+      ]
+    },
+    {
+      "id": "ch-foca-aerodromes",
+      "group": "national",
+      "built": true,
+      "source_cache": "ch-foca",
+      "source_name": "FOCA (BAZL) Civil and military aerodromes, geo.admin.ch",
+      "source_page": "https://opendata.swiss/en/dataset/zivile-und-militarische-flugplatze",
+      "license": "other",
+      "license_title": "opendata.swiss terms of use: Open use. Must provide the source. (OPEN BY)",
+      "license_url": "https://opendata.swiss/en/terms-of-use/",
+      "license_note": "The geocat.ch metadata record of the dataset (https://www.geocat.ch/geonetwork/srv/eng/catalog.search#/metadata/4fbaa79b-688f-4060-9afd-b1c5b2147ee2) gives the terms as 'Opendata BY: Open use. Must provide the source.', and the STAC collection links to https://opendata.swiss/en/terms-of-use/#terms_by. The terms page says for that category: 'You may use this dataset for non-commercial purposes.', 'You may use this dataset for commercial purposes.' and 'You must provide the source (author, title and link to the dataset).' The opendata.swiss dataset page itself shows no licence field. The FOCA description adds: 'This is not an official aeronautical data publication.' The geo.admin.ch STAC collection lists `license: proprietary`, which is a placeholder, not a separate licence.",
+      "attribution": "Federal Office of Civil Aviation FOCA (BAZL), 'Civil and military aerodromes', https://opendata.swiss/en/dataset/zivile-und-militarische-flugplatze",
+      "cycle": "2026-03-18",
+      "release": "geo.admin.ch item flugplaetze-heliports, updated 2026-03-18 (STAC item datetime 2026-03-19)",
+      "citation": "Federal Office of Civil Aviation FOCA (BAZL). Civil and military aerodromes (ch.bazl.flugplaetze-heliports), geo.admin.ch / opendata.swiss. https://opendata.swiss/en/dataset/zivile-und-militarische-flugplatze",
+      "providers": [
+        {
+          "name": "Federal Office of Civil Aviation FOCA (BAZL)",
+          "description": "Swiss federal civil aviation authority. Publishes the list of civil and military aerodromes and heliports as open government data via geo.admin.ch and opendata.swiss.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.bazl.admin.ch/bazl/en/home.html"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-gpkg",
+          "href": "https://data.geo.admin.ch/ch.bazl.flugplaetze-heliports/flugplaetze-heliports/flugplaetze-heliports_2056.gpkg",
+          "type": "application/geopackage+sqlite3",
+          "title": "flugplaetze-heliports_2056.gpkg (original, EPSG:2056)"
+        },
+        {
+          "key": "source-stac-collection",
+          "href": "https://data.geo.admin.ch/api/stac/v1/collections/ch.bazl.flugplaetze-heliports",
+          "type": "application/json",
+          "title": "geo.admin.ch STAC collection ch.bazl.flugplaetze-heliports",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-geocat-record",
+          "href": "https://www.geocat.ch/geonetwork/srv/eng/catalog.search#/metadata/4fbaa79b-688f-4060-9afd-b1c5b2147ee2",
+          "type": "text/html",
+          "title": "geocat.ch metadata record (terms of use)",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://www.bazl.admin.ch/de/zivile-und-militaerische-flugplaetze",
+          "type": "text/html",
+          "title": "FOCA page on civil and military aerodromes (German)"
+        },
+        {
+          "rel": "related",
+          "href": "https://map.geo.admin.ch/?lang=en&layers=ch.bazl.flugplaetze-heliports",
+          "type": "text/html",
+          "title": "Layer on map.geo.admin.ch"
+        }
+      ]
+    },
+    {
+      "id": "nl-pdok-aerodromes",
+      "group": "national",
+      "built": true,
+      "source_cache": "nl-pdok",
+      "source_name": "PDOK Vervoersnetwerken (INSPIRE geharmoniseerd), collection aerodromearea",
+      "source_page": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/collections/aerodromearea",
+      "license": "other",
+      "license_title": "Public Domain Mark 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "license_note": "The OGC API landing page lists a license link titled 'Public Domain Mark 1.0' (https://creativecommons.org/publicdomain/mark/1.0/deed.nl). A Public Domain Mark labels a work as free of known copyright restrictions; it is not a licence grant and imposes no attribution duty. Kadaster is named as producer and manager in the service description.",
+      "attribution": "Kadaster, BRT TOP10NL via PDOK (INSPIRE Vervoersnetwerken), Public Domain Mark 1.0",
+      "cycle": "2026-11-20",
+      "release": "PDOK brt-vervoersnetwerken aerodromearea, collection updated 2026-11-20",
+      "citation": "Kadaster. INSPIRE Vervoersnetwerken (geharmoniseerd), collection aerodromearea, derived from TOP10NL (Basisregistratie Topografie). PDOK. https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/",
+      "providers": [
+        {
+          "name": "Kadaster",
+          "description": "Dutch land registry and mapping agency. Produces and manages the Basisregistratie Topografie (BRT), including TOP10NL, from which the INSPIRE transport networks service is filled; served through PDOK.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.kadaster.nl/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-ogcapi-items",
+          "href": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/collections/aerodromearea/items?f=json",
+          "type": "application/geo+json",
+          "title": "aerodromearea items, OGC API Features (original)"
+        },
+        {
+          "key": "source-ogcapi-collection",
+          "href": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/collections/aerodromearea?f=json",
+          "type": "application/json",
+          "title": "aerodromearea collection description",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/",
+          "type": "text/html",
+          "title": "PDOK Vervoersnetwerken (INSPIRE geharmoniseerd) landing page"
+        }
+      ]
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "IGN BD TOPO® aerodrome and piste_d_aerodrome (France)",
+      "url": "https://www.data.gouv.fr/datasets/bd-topo",
+      "verdict": "include",
+      "reason": "Built as fr-ign-aerodromes and fr-ign-runways. Best open polygons for France, Licence Ouverte 2.0, WFS with paging."
+    },
+    {
+      "name": "FOCA civil and military aerodromes (Switzerland)",
+      "url": "https://opendata.swiss/en/dataset/zivile-und-militarische-flugplatze",
+      "verdict": "include",
+      "reason": "Built as ch-foca-aerodromes. 87 official points, 'Open use. Must provide the source.'; small but adds public/private and paved/unpaved."
+    },
+    {
+      "name": "PDOK INSPIRE Vervoersnetwerken aerodromearea (Netherlands)",
+      "url": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/collections/aerodromearea",
+      "verdict": "include",
+      "reason": "Built as nl-pdok-aerodromes. 26 Kadaster/TOP10NL polygons, Public Domain Mark 1.0; names only, no ICAO code, so matched to OurAirports by position."
+    },
+    {
+      "name": "Eurostat GISCO Airports 2024",
+      "url": "https://ec.europa.eu/eurostat/en/web/gisco/geodata/transport-networks",
+      "verdict": "maybe",
+      "reason": "13,276 points worldwide, useful for passenger-size class and TEN-T flag in Europe. Held back: Eurostat's reuse policy says some data on countries outside the EU, EFTA and candidate countries 'may not be reused for commercial purposes', and it is unclear whether that reaches these locations; 1,091 rows are placed at a reference airport, 304 are control areas or placeholders. Ask GISCO or use Europe only."
+    },
+    {
+      "name": "Eurostat air passenger transport by main airports (avia_paoa)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table",
+      "verdict": "include",
+      "reason": "Statistics keyed on ICAO, 873 airports, no geometry. Useful as an attribute table; same Eurostat reuse policy (source must be indicated), no dataset-specific licence found."
+    },
+    {
+      "name": "Natural Earth 10m airports",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-airports/",
+      "verdict": "include",
+      "reason": "893 points, public domain, ICAO and IATA codes plus a scalerank; a ranking layer rather than a register. Not built by the national builders."
+    },
+    {
+      "name": "Japan MLIT National Land Numerical Information C28 (airports)",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-C28-v3_0.html",
+      "verdict": "include",
+      "reason": "108 airport polygons, terminal and reference points, 2021 edition; dataset page says commercial use allowed and the terms page requires a credit under Public Data License 1.0 (not checked as equivalent to CC BY). No ICAO or IATA code, so needs a spatial join. Not built yet."
+    },
+    {
+      "name": "Norway Avinor 'Lufthavn-punkt Avinor' (Geonorge)",
+      "url": "https://kartkatalog.geonorge.no/metadata/22485273-dc0c-4484-a8be-357105d65689",
+      "verdict": "maybe",
+      "reason": "Avinor-run airports only; record says 'Åpne data' but names no licence ('Lisens' with no text), so the licence is unverified. Not downloaded."
+    },
+    {
+      "name": "Italy 'Aeroporti certificati' (MIT / ENAC)",
+      "url": "https://dati.mit.gov.it/catalog/dataset/aeroporti-certificati/resource/bbdebc60-a96b-4702-810b-62092f14de0c",
+      "verdict": "maybe",
+      "reason": "Listed as CC-BY-4.0 with IATA, ICAO and lat/lon, certified airports only. The CSV returned HTTP 503 (portal in maintenance) during research, so contents are unverified; retry."
+    },
+    {
+      "name": "South Korea Korea Airports Corporation airport locations",
+      "url": "https://www.data.go.kr/data/15002851/fileData.do",
+      "verdict": "exclude",
+      "reason": "14 rows, no codes; 'no restriction' licence but too small to add anything OurAirports lacks."
+    },
+    {
+      "name": "EUROCONTROL airport traffic and performance data",
+      "url": "https://aiu-portal.netlify.app/data",
+      "verdict": "exclude",
+      "reason": "Traffic and delay statistics with no coordinates. Terms (https://ansperformance.eu/about/disclaimer/): source must be mentioned, no use for financial gain and no modification without written permission, which conflicts with a derived, redistributable catalog."
+    },
+    {
+      "name": "EUROCONTROL Aviation Data Repository for Research",
+      "url": "https://www.eurocontrol.int/dashboard/aviation-data-research",
+      "verdict": "exclude",
+      "reason": "Individually signed terms and vetted access; not open data and no airport geometry."
+    },
+    {
+      "name": "openAIP",
+      "url": "https://openaip.net",
+      "verdict": "exclude",
+      "reason": "Licensed CC BY-NC 4.0; non-commercial terms are incompatible with this catalog, and a maintainer's forum post does not change the written licence."
+    },
+    {
+      "name": "UK CAA airport data (airports database fields)",
+      "url": "https://caa.co.uk/data-and-analysis/uk-aviation-market/airports/airports-database-fields",
+      "verdict": "exclude",
+      "reason": "Traffic statistics only (no coordinates) and no licence text on the page."
+    },
+    {
+      "name": "ICAO API Data Service",
+      "url": "https://applications.icao.int/dataservices/",
+      "verdict": "exclude",
+      "reason": "Paid service. The dossier excluded it on the task brief without opening the terms page."
+    },
+    {
+      "name": "NGA DAFIF",
+      "url": "https://www.nga.mil/",
+      "verdict": "exclude",
+      "reason": "Restricted distribution. The dossier excluded it on the task brief without opening a terms page, and no specific DAFIF page was recorded."
+    },
+    {
+      "name": "HDX Papua New Guinea airstrips (MAF)",
+      "url": "https://data.humdata.org/dataset/papua-new-guinea-airports",
+      "verdict": "include",
+      "reason": "602 points, CC BY, from the UN in PNG and Mission Aviation Fellowship, with an open/closed status per strip; fills the unpaved long tail. Not built yet."
+    },
+    {
+      "name": "HDX WFP-schema airport sets (Nepal, Somalia, Haiti)",
+      "url": "https://data.humdata.org/dataset/nepal-airport-and-humanitarian-staging-area-has",
+      "verdict": "include",
+      "reason": "47, 35 and 23 points, CC BY or CC0, one 30-field logistics template with status, runway and humanitarian-use columns. No field dictionary was found, so meanings are inferred. Not built yet."
+    },
+    {
+      "name": "HDX Ethiopia airdromes (Logistics Cluster)",
+      "url": "https://data.humdata.org/dataset/ethiopian-airdromes",
+      "verdict": "maybe",
+      "reason": "37 points, CC BY, EPSG:32637, no codes. Small; include only in a combined humanitarian layer."
+    },
+    {
+      "name": "HDX South Sudan airstrips (WFP/UNHAS)",
+      "url": "https://data.humdata.org/dataset/south-sudan-airstrips",
+      "verdict": "maybe",
+      "reason": "211 rows, CC BY, coordinates stored as text such as 'N9 23 29' that need DMS parsing."
+    },
+    {
+      "name": "HDX Philippines airport locations (CAAP)",
+      "url": "https://data.humdata.org/dataset/philippines-airport-locations",
+      "verdict": "maybe",
+      "reason": "86 rows, CC BY, from the Civil Aviation Authority of the Philippines, with admin codes; no ICAO column."
+    },
+    {
+      "name": "HDX UNHAS airport locations",
+      "url": "https://data.humdata.org/dataset/unhas-airport-locations",
+      "verdict": "maybe",
+      "reason": "1,979 rows, CC BY, name and coordinates only; where the coordinates come from is not stated."
+    },
+    {
+      "name": "HDX Syrian Arab Republic airports (Logistics Cluster)",
+      "url": "https://data.humdata.org/dataset/syrian-arab-republic-airports",
+      "verdict": "exclude",
+      "reason": "5 points; too small."
+    },
+    {
+      "name": "HDX Ukraine certified airfields",
+      "url": "https://data.humdata.org/dataset/ukraine-certified-airfields",
+      "verdict": "exclude",
+      "reason": "79 rows with no coordinates, as of July 2022."
+    },
+    {
+      "name": "HDX Senegal airports (OCHA)",
+      "url": "https://data.humdata.org/dataset/senegal_airports",
+      "verdict": "exclude",
+      "reason": "An OurAirports export; duplicate."
+    },
+    {
+      "name": "HDX country slices from OurAirports (235 datasets)",
+      "url": "https://data.humdata.org/organization/ourairports",
+      "verdict": "exclude",
+      "reason": "Per-country copies of OurAirports, already mirrored in full under ourairports/."
+    },
+    {
+      "name": "HDX country slices from HOT (248 datasets)",
+      "url": "https://data.humdata.org/organization/hot",
+      "verdict": "exclude",
+      "reason": "OpenStreetMap extracts under ODbL; duplicates the OSM source and brings share-alike."
+    },
+    {
+      "name": "HDX Myanmar airports (MIMU)",
+      "url": "https://data.humdata.org/dataset/myanmar-airport",
+      "verdict": "exclude",
+      "reason": "Licence 'Other': MIMU data cannot be used on an online platform without prior written agreement."
+    },
+    {
+      "name": "HDX Maldives airports",
+      "url": "https://data.humdata.org/dataset/maldives-airports",
+      "verdict": "exclude",
+      "reason": "Licence 'Other': humanitarian use only."
+    },
+    {
+      "name": "HDX Kenya, Mongolia, Bangladesh and Sudan aerodrome sets",
+      "url": "https://data.humdata.org/dataset/bangladesh-aerodromes",
+      "verdict": "exclude",
+      "reason": "Licence 'Other', pointing to a generic legacy HDX terms page that the dossier did not read; small sets."
+    },
+    {
+      "name": "Logistics Capacity Assessment (Logistics Cluster)",
+      "url": "https://lca.logcluster.org/kenya-22-aviation",
+      "verdict": "maybe",
+      "reason": "Aviation capacity pages per country; the site returned HTTP 403 to curl, so content and terms are unread."
+    },
+    {
+      "name": "South Africa SACAA airports page",
+      "url": "https://www.caa.co.za/industry-information/airports/",
+      "verdict": "maybe",
+      "reason": "Listed in search results but not opened; no open airport geodata found for South Africa."
+    },
+    {
+      "name": "INSPIRE 'Transport networks – Air' of other member states (example: Luxembourg)",
+      "url": "https://data.public.lu/en/datasets/transport-networks-air/",
+      "verdict": "maybe",
+      "reason": "Other EU member states publish aerodrome polygons under INSPIRE, each with its own licence; a systematic harvest could add more countries. Luxembourg's page was not opened."
+    }
+  ]
+}

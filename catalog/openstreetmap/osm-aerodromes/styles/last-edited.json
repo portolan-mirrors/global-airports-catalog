@@ -1,0 +1,173 @@
+{
+  "version": 8,
+  "name": "Year last edited",
+  "metadata": {
+    "portolan:collection": "openstreetmap/osm-aerodromes"
+  },
+  "sources": {
+    "osm-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../osm-aerodromes.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL), via Overture Maps"
+    }
+  },
+  "layers": [
+    {
+      "id": "outlines",
+      "type": "fill",
+      "source": "osm-aerodromes",
+      "source-layer": "osm-aerodromes",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "edit_year"
+          ],
+          "#fff7f3",
+          2012,
+          "#fde0dd",
+          2016,
+          "#fcc5c0",
+          2019,
+          "#fa9fb5",
+          2022,
+          "#f768a1",
+          2024,
+          "#c51b8a",
+          2026,
+          "#7a0177"
+        ],
+        "fill-opacity": 0.45,
+        "fill-outline-color": "rgba(30,30,30,0.6)"
+      }
+    },
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "osm-aerodromes",
+      "source-layer": "osm-aerodromes",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Point"
+      ],
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "edit_year"
+          ],
+          "#fff7f3",
+          2012,
+          "#fde0dd",
+          2016,
+          "#fcc5c0",
+          2019,
+          "#fa9fb5",
+          2022,
+          "#f768a1",
+          2024,
+          "#c51b8a",
+          2026,
+          "#7a0177"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "match",
+            [
+              "get",
+              "class_rank"
+            ],
+            [
+              9,
+              8
+            ],
+            3,
+            1.4
+          ],
+          6,
+          [
+            "match",
+            [
+              "get",
+              "class_rank"
+            ],
+            [
+              9,
+              8
+            ],
+            5,
+            2.6
+          ],
+          9,
+          4.5,
+          13,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "edit_year"
+          ],
+          "rgba(20,20,20,0.6)",
+          2012,
+          "rgba(20,20,20,0.6)",
+          2016,
+          "rgba(20,20,20,0.6)",
+          2019,
+          "rgba(20,20,20,0.6)",
+          2022,
+          "rgba(20,20,20,0.6)",
+          2024,
+          "rgba(255,255,255,0.85)",
+          2026,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "class_rank"
+        ]
+      }
+    }
+  ]
+}

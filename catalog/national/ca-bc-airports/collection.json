@@ -1,0 +1,511 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/ca-bc-airports",
+  "title": "British Columbia airports (BC Airports)",
+  "description": "451 airports, aerodromes, water aerodromes, heliports, helipads and airstrips in British Columbia, from the province's BC Airports layer (WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW), as points. Each row has the BC kind of site, the Transport Canada status (certified, registered or neither), codes where known, elevation and runway summary, and the source BC cites for the row. 203 rows (45.0%) cite the Canadian Flight Supplement as their source: read the provenance note in the README before reusing them. Open Government Licence - British Columbia.",
+  "license": "other",
+  "keywords": [
+    "airports",
+    "aerodromes",
+    "water aerodromes",
+    "heliports",
+    "airstrips",
+    "British Columbia",
+    "Canada",
+    "GeoBC",
+    "Open Government Licence - British Columbia"
+  ],
+  "providers": [
+    {
+      "name": "Province of British Columbia (GeoBC)",
+      "description": "Publishes BC Airports in the BC Geographic Warehouse and the BC Data Catalogue. Contact named on the record: GeoBC Inquiries.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://catalogue.data.gov.bc.ca/dataset/bc-airports"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Contains information licensed under the Open Government Licence – British Columbia.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -136.594883,
+          48.298448,
+          -114.881488,
+          59.779813
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2025-08-20T00:00:00Z",
+          "2025-08-20T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:39:06Z",
+  "table:row_count": 451,
+  "table:columns": [
+    {
+      "name": "sequence_id",
+      "type": "int32",
+      "description": "Source column `SEQUENCE_ID`. Unique integer per row; meaning not documented. Used here as the row key."
+    },
+    {
+      "name": "airport_name",
+      "type": "string",
+      "description": "Source column `AIRPORT_NAME`. Name as published; not unique."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Source column `DESCRIPTION`. Kind of site; eight values defined in the BC_Airports_Attribute_Values spreadsheet."
+    },
+    {
+      "name": "description_desc",
+      "type": "string",
+      "description": "Derived. The BC_Airports_Attribute_Values spreadsheet's wording for `description`, verbatim."
+    },
+    {
+      "name": "aerodrome_status",
+      "type": "string",
+      "description": "Source column `AERODROME_STATUS`. Certified or Registered; null otherwise (defined in the dictionary as all aerodromes not certified or registered by Transport Canada)."
+    },
+    {
+      "name": "aerodrome_status_desc",
+      "type": "string",
+      "description": "Derived. The BC_Airports_Attribute_Values spreadsheet's wording for `aerodrome_status`, including its NULL entry."
+    },
+    {
+      "name": "aerodrome_status_class",
+      "type": "string",
+      "description": "Derived. `aerodrome_status` with the NULL spelt out as 'not certified or registered', so styles can colour it."
+    },
+    {
+      "name": "aircraft_access_ind",
+      "type": "string",
+      "description": "Source column `AIRCRAFT_ACCESS_IND`. Not defined in the BC dictionary; published as found. Y or N."
+    },
+    {
+      "name": "data_source",
+      "type": "string",
+      "description": "Source column `DATA_SOURCE`. Where BC took the row from; values defined in the dictionary except DRP_PUBLIC_BUILDINGS."
+    },
+    {
+      "name": "data_source_desc",
+      "type": "string",
+      "description": "Derived. The BC_Airports_Attribute_Values spreadsheet's wording for `data_source`, verbatim; null where the dictionary has no entry or `data_source` is null."
+    },
+    {
+      "name": "data_source_year",
+      "type": "string",
+      "description": "Source column `DATA_SOURCE_YEAR`. Not defined in the BC dictionary; published as found. Text in the source."
+    },
+    {
+      "name": "cfs_sourced",
+      "type": "boolean",
+      "description": "Derived. True where `data_source` is 'Canadian Flight Supplement'; null where `data_source` is null."
+    },
+    {
+      "name": "data_source_group",
+      "type": "string",
+      "description": "Derived. 'Canadian Flight Supplement', 'other named source' or 'source not stated', from `data_source`."
+    },
+    {
+      "name": "elevation",
+      "type": "float64",
+      "description": "Source column `ELEVATION`. Units not stated by the producer; read as metres after comparison with OurAirports (README)."
+    },
+    {
+      "name": "max_runway_length",
+      "type": "float64",
+      "description": "Source column `MAX_RUNWAY_LENGTH`. Units not stated; read as metres (README). 0 where there is no runway."
+    },
+    {
+      "name": "number_of_runways",
+      "type": "int32",
+      "description": "Source column `NUMBER_OF_RUNWAYS`. Not defined in the BC dictionary; published as found."
+    },
+    {
+      "name": "runway_surface",
+      "type": "string",
+      "description": "Source column `RUNWAY_SURFACE`. Free text such as asphalt, gravel/grass, water. Not defined in the BC dictionary; published as found."
+    },
+    {
+      "name": "runway_surface_class",
+      "type": "string",
+      "description": "Derived. `runway_surface` where it is one of water, asphalt, concrete, gravel, turf, grass or wood; 'combination' where it contains a slash; 'other single word' for any other single word; 'no surface stated' where null."
+    },
+    {
+      "name": "fuel_availability_ind",
+      "type": "string",
+      "description": "Source column `FUEL_AVAILABILITY_IND`. Not defined in the BC dictionary; published as found. Y or N."
+    },
+    {
+      "name": "oil_availability_ind",
+      "type": "string",
+      "description": "Source column `OIL_AVAILABILITY_IND`. Not defined in the BC dictionary; published as found. Y or N."
+    },
+    {
+      "name": "helicopter_access_ind",
+      "type": "string",
+      "description": "Source column `HELICOPTER_ACCESS_IND`. Not defined in the BC dictionary; published as found. Y or N."
+    },
+    {
+      "name": "seaplane_access_ind",
+      "type": "string",
+      "description": "Source column `SEAPLANE_ACCESS_IND`. Not defined in the BC dictionary; published as found. Y or N."
+    },
+    {
+      "name": "access_class",
+      "type": "string",
+      "description": "Derived. Combines `helicopter_access_ind` and `seaplane_access_ind`: 'helicopter and seaplane', 'helicopter only', 'seaplane only', 'neither', or 'not stated' where either is null."
+    },
+    {
+      "name": "iata_code",
+      "type": "string",
+      "description": "Source column `IATA_CODE`. IATA code."
+    },
+    {
+      "name": "icao_code",
+      "type": "string",
+      "description": "Source column `ICAO_CODE`. ICAO code."
+    },
+    {
+      "name": "tc_lid_code",
+      "type": "string",
+      "description": "Source column `TC_LID_CODE`. Transport Canada location identifier (the name suggests it; the dictionary does not define it). OurAirports stores the same codes in `local_code`."
+    },
+    {
+      "name": "locality",
+      "type": "string",
+      "description": "Source column `LOCALITY`. Locality name as published."
+    },
+    {
+      "name": "website_url",
+      "type": "string",
+      "description": "Source column `WEBSITE_URL`. Site's own web address; present for few rows."
+    },
+    {
+      "name": "keywords",
+      "type": "string",
+      "description": "Source column `KEYWORDS`. Semicolon-separated search words."
+    },
+    {
+      "name": "date_updated",
+      "type": "date",
+      "description": "Source column `DATE_UPDATED`. Identical in every row."
+    },
+    {
+      "name": "latitude",
+      "type": "float64",
+      "description": "Source column `LATITUDE`. Decimal degrees; equal to the geometry to 1e-7."
+    },
+    {
+      "name": "longitude",
+      "type": "float64",
+      "description": "Source column `LONGITUDE`. Decimal degrees; equal to the geometry to 1e-7."
+    },
+    {
+      "name": "tile_rank",
+      "type": "int32",
+      "description": "Derived. Drawing priority for tiles: 3 certified, 2 registered, 1 neither."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matching row in the OurAirports airports collection, or null. Rule in this collection's README and AGENTS.md; join with `airports.id` in [ourairports/airports](../../ourairports/airports/README.md)."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matching OurAirports row (its URL key), or null."
+    },
+    {
+      "name": "ourairports_match",
+      "type": "string",
+      "description": "Derived. How the OurAirports row was found: the code pair that agreed, or the distance rule. Null where there is no match."
+    },
+    {
+      "name": "ourairports_status",
+      "type": "string",
+      "description": "Derived. 'in OurAirports' where `ourairports_id` is set, otherwise 'not in OurAirports' (no code agreed and no point lay within the distance rule). Used by the OurAirports coverage style."
+    },
+    {
+      "name": "ourairports_distance_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in kilometres between this row's point and the matched OurAirports point. Large values on a code match point to a coordinate error on one side."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84) from the WFS geometry, requested in EPSG:4326 (the layer's own CRS is EPSG:3005, BC Albers, per the record's reference system information)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./ca-bc-airports.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "BC Airports, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 53619,
+      "file:checksum": "1220bef0ecf4f4a54ff4b1777c6f7dc7c3ad6adff560d72d36fb665f2a728e1fbe3b",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 451
+    },
+    "pmtiles": {
+      "href": "./ca-bc-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "BC Airports, PMTiles (layer: ca-bc-airports)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 434778,
+      "file:checksum": "1220b8109a2aa9f9da17b7e176d3da4fd0c38d8d302233ccc0e4e9b4d15fc1b3a719",
+      "pmtiles:layers": [
+        "ca-bc-airports"
+      ]
+    },
+    "style-description": {
+      "href": "./styles/description.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Kind of site (DESCRIPTION)",
+      "description": "BC's own category: navy airports, blue aerodromes, ochre airstrips, red heliports, orange hospital heliports and helipads, teal water aerodromes and pale blue seaplane anchorages. The producer's definitions of each kind are in the README.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2373,
+      "file:checksum": "12204b40da0f67721329f512c4edc03bdd97f7131e6172b4909653b07ff06a842609"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Certified or registered with Transport Canada",
+      "description": "Dark green-black for certified airports, yellow for registered aerodromes, light grey for sites that are neither (the source's NULL status). Certified sites are drawn on top.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1898,
+      "file:checksum": "1220e0f48e6671235bd75c526999d9d3627697aae93a95870dda1235f82f2fbea71f"
+    },
+    "style-provenance": {
+      "href": "./styles/provenance.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Where the row came from (DATA_SOURCE)",
+      "description": "Red rows cite the Canadian Flight Supplement as their data source, green rows another named source, grey rows none. Red is the share the README flags: that source is a publication outside the province's licence.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2031,
+      "file:checksum": "1220d6f7fda24b68208663b15fe74e32ca13f8d876f2f650a834cc5c6c6c6a9f51d6"
+    },
+    "style-runway-surface": {
+      "href": "./styles/runway-surface.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway surface",
+      "description": "The source's `RUNWAY_SURFACE` text: water cyan, asphalt indigo, concrete violet, gravel brown, turf green, grass light green, wood tan, any combination such as asphalt/gravel pink, any other single word (aluminum, metal, paved) orange, and grey where none is stated.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2537,
+      "file:checksum": "122021ba77a36d54a4c5eba04dea3132f276d89036bd0e13b160dfd3131b7c283df7"
+    },
+    "style-runway-length": {
+      "href": "./styles/runway-length.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Longest runway (metres)",
+      "description": "Light-to-dark red steps by `MAX_RUNWAY_LENGTH` in metres (units checked against OurAirports, see the README): under 500 m, 500-999, 1,000-1,499, 1,500-1,999, 2,000-2,499 and 2,500 m or more. Sites with no runway length (0 or none) are a faint grey dot underneath.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2930,
+      "file:checksum": "1220fcc565bcc3a6ef0ac6155a7b691ca6b4bfcfa4103e600933c10a3f28ad77d7d0"
+    },
+    "style-access": {
+      "href": "./styles/access.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Helicopter and seaplane access",
+      "description": "Red where the source flags helicopter access only, teal seaplane only, grey neither, pale where either flag is empty. The source does not define the Y/N flags; they are read by column name.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1964,
+      "file:checksum": "12200c902cc93fabf52b36042d18dc9baeba120498006460062099aed7d244ab70fb"
+    },
+    "style-elevation": {
+      "href": "./styles/elevation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Elevation (metres)",
+      "description": "Green-to-brown steps by `ELEVATION` in metres: below 50 m, 50-199, 200-499, 500-999 and 1,000 m or more. Rows with elevation 0 are in the lowest step, which includes the sea-level water aerodromes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2613,
+      "file:checksum": "1220acd70053031aa2c5e5f548fd966fe8028bf59076c3fe5d70df4d2f4ebd022564"
+    },
+    "style-ourairports": {
+      "href": "./styles/ourairports.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Present in OurAirports",
+      "description": "Teal where the row was matched to an OurAirports airport (by code, or by position within 1 km, or within 3 km with a shared name word), red where it was not.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1892,
+      "file:checksum": "12203472156ec58ffbb149661ff86ea2644d29ddfc684ef2ca0de7f1e753178496b5"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 76413,
+      "file:checksum": "12204c5ad076d52f67a36d0b864d2ba9bdb0954bc9d764a758be4026aea774efd019"
+    },
+    "source-wfs": {
+      "href": "https://openmaps.gov.bc.ca/geo/pub/WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=pub:WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW&outputFormat=application/json&srsName=EPSG:4326",
+      "type": "application/geo+json",
+      "title": "WFS GetFeature, GeoJSON (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-attribute-values": {
+      "href": "https://catalogue.data.gov.bc.ca/dataset/76b1b7a3-2112-4444-857a-afccf7b20da8/resource/fcccba36-b528-4731-8978-940b3cc04f69/download/wilmbvicgeobccriticalinfrastructuredocumentsbcairportsattributevalues.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "BC_Airports_Attribute_Values (code list for DESCRIPTION, AERODROME_STATUS, DATA_SOURCE)",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-catalogue-record": {
+      "href": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=bc-airports",
+      "type": "application/json",
+      "title": "BC Data Catalogue record (data quality and lineage statements)",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ca-bc-airports/collection.json",
+      "type": "application/json",
+      "title": "British Columbia airports (BC Airports)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ca-bc-airports.png",
+      "type": "image/png",
+      "title": "British Columbia airports (BC Airports) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://catalogue.data.gov.bc.ca/dataset/bc-airports",
+      "type": "text/html",
+      "title": "BC Airports (WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW), Province of British Columbia (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+      "type": "text/html",
+      "title": "Open Government Licence - British Columbia"
+    },
+    {
+      "rel": "related",
+      "href": "https://open.canada.ca/data/en/dataset/76b1b7a3-2112-4444-857a-afccf7b20da8",
+      "type": "text/html",
+      "title": "Copy of the record on open.canada.ca"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ca-bc-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "BC Airports, PMTiles (layer: ca-bc-airports)",
+      "pmtiles:layers": [
+        "ca-bc-airports"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/ca-bc-airports/collection.json",
+      "type": "text/html",
+      "title": "British Columbia airports (BC Airports) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "WFS download; catalogue record modified 2025-08-21 (BC) / 2026-01-28 (open.canada.ca copy)"
+}

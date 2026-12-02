@@ -1,0 +1,385 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "derived/airport-crosswalk",
+  "title": "Airport crosswalk across all sources",
+  "description": "One row per real-world airport across every source in this catalog: 86,416 OurAirports airports, each with the records that other sources hold for it, plus 14,753 candidate airports that other sources have and OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA codes, and every linked source record, so you can move from any source to any other. Links come from each source collection's own documented `ourairports_id` match; unlinked records within 1 km of each other are grouped into one candidate. ODbL, because OpenStreetMap is an input. Read the [AGENTS.md](AGENTS.md) guide.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "airports",
+    "crosswalk",
+    "conflation",
+    "data quality",
+    "OurAirports",
+    "OpenStreetMap",
+    "derived"
+  ],
+  "providers": [
+    {
+      "name": "OurAirports",
+      "description": "Producer of the spine every record is matched to.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ourairports.com/"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "description": "Producers of the OpenStreetMap aerodromes linked here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "name": "Federal Aviation Administration",
+      "description": "Producer of the NASR airport register linked here.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
+    },
+    {
+      "name": "National and humanitarian producers listed in the README",
+      "description": "IGN, FOCA, Kadaster, Argentina Ministerio de Transporte, GeoBC, WA Department of Transport, WFP/UNHAS, MAF and others: see each source collection.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog/tree/main/docs/research"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Portolan Mirrors global airports crosswalk; contains OurAirports (public domain), FAA NASR (public domain), © OpenStreetMap contributors (ODbL), IGN BD TOPO (Licence Ouverte), FOCA, Kadaster, Argentina Ministerio de Transporte (CC BY 4.0), Open Government Licence – British Columbia, WA Department of Transport (CC BY 3.0 AU), HDX contributors (CC BY), Wikidata (CC0), Natural Earth",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.876999,
+          -90.0,
+          179.9757,
+          83.091029
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:53:14Z",
+  "table:row_count": 101169,
+  "table:columns": [
+    {
+      "name": "entity_id",
+      "type": "string",
+      "description": "Derived. `oa:<OurAirports id>` or `cand:<n>` (candidate numbers change between builds)."
+    },
+    {
+      "name": "entity_kind",
+      "type": "string",
+      "description": "Derived. 'OurAirports airport' or 'candidate (not in OurAirports)'."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "OurAirports `id`; null for candidates."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "OurAirports `ident`."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "OurAirports name, else the most frequent name among the candidate's records."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "OurAirports `type`, or 'not in OurAirports'."
+    },
+    {
+      "name": "iso_country",
+      "type": "string",
+      "description": "OurAirports `iso_country` (null for candidates)."
+    },
+    {
+      "name": "icao_code",
+      "type": "string",
+      "description": "OurAirports icao_code, else the first ICAO code among linked records."
+    },
+    {
+      "name": "iata_code",
+      "type": "string",
+      "description": "OurAirports iata_code, else the first IATA code among linked records."
+    },
+    {
+      "name": "faa_lid",
+      "type": "string",
+      "description": "FAA location identifier: FAA NASR arpt_id where linked, else OurAirports local_code for US airports."
+    },
+    {
+      "name": "wikidata_qids",
+      "type": "list<string>",
+      "description": "Derived. Distinct Wikidata QIDs from linked OSM wikidata tags, Natural Earth and the Wikidata collection."
+    },
+    {
+      "name": "osm_elements",
+      "type": "list<string>",
+      "description": "Derived. Linked OpenStreetMap elements as `type/id`."
+    },
+    {
+      "name": "linked_sources",
+      "type": "list<string>",
+      "description": "Derived. Source collections with at least one linked record (OurAirports itself not listed)."
+    },
+    {
+      "name": "linked_source_count",
+      "type": "int64",
+      "description": "Derived. len(linked_sources)."
+    },
+    {
+      "name": "source_count",
+      "type": "int64",
+      "description": "Derived. Number of sources that have this airport, counting OurAirports for OurAirports rows."
+    },
+    {
+      "name": "records",
+      "type": "list<struct>",
+      "description": "Derived. Every linked source record: struct(source collection id, record_key, name)."
+    },
+    {
+      "name": "record_count",
+      "type": "int64",
+      "description": "Derived. len(records)."
+    },
+    {
+      "name": "candidate_kind",
+      "type": "string",
+      "description": "For candidates, the most frequent type/class value among the records, in the source's own vocabulary."
+    },
+    {
+      "name": "entity_kind_short",
+      "type": "string",
+      "description": "Derived. 'ourairports' or 'candidate' (for map styles)."
+    },
+    {
+      "name": "osm_linked",
+      "type": "string",
+      "description": "Derived. 'linked' or 'not linked' to an OSM aerodrome (for map styles)."
+    },
+    {
+      "name": "wikidata_linked",
+      "type": "string",
+      "description": "Derived. 'linked' or 'not linked' to a Wikidata QID (for map styles)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "OurAirports point, or for a candidate the mean position of its records."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./airport-crosswalk.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Airport crosswalk across all sources, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 6754429,
+      "file:checksum": "1220c613c98321389e0fe7e39900d58112232c7f4eab4ee65aee11d74acd145082ac",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 101169
+    },
+    "pmtiles": {
+      "href": "./airport-crosswalk.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Airport crosswalk across all sources, PMTiles (layer: airport-crosswalk)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 23035222,
+      "file:checksum": "122040ae711b5fa46fbc3fa4a8693cfc2ad4a9b0d80d8cbe1b666a17752139ebe080",
+      "pmtiles:layers": [
+        "airport-crosswalk"
+      ]
+    },
+    "style-source-count": {
+      "href": "./styles/source-count.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "How many sources know this airport",
+      "description": "Pale to dark blue by the number of sources that have a record for this airport, OurAirports included: 1 (grey), 2, 3, 4, 5 or more. Candidate airports missing from OurAirports count only the sources that have them.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1846,
+      "file:checksum": "12209ad7cbf7b3eb21183a5bfcc60c4c0253892def0d627a4cf9eed36469eb19a798"
+    },
+    "style-entity-kind": {
+      "href": "./styles/entity-kind.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "OurAirports airport or candidate",
+      "description": "Blue points are OurAirports airports; orange points are candidate airports that one or more other sources have and OurAirports does not.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1903,
+      "file:checksum": "122079145f3bd15df5f1a086e11503d055808a094da3268a4e6b1b02f59e5043d8bf"
+    },
+    "style-osm-linked": {
+      "href": "./styles/osm-linked.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Linked to an OpenStreetMap aerodrome",
+      "description": "Green points have at least one OpenStreetMap aerodrome linked; grey points have none.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1604,
+      "file:checksum": "1220c6af1dfb961812b38e893d1ca8a5197c227e3422a0a1ba1726adf272d528921c"
+    },
+    "style-wikidata-linked": {
+      "href": "./styles/wikidata-linked.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Linked to a Wikidata item",
+      "description": "Purple points carry at least one Wikidata QID, from an OSM wikidata tag, Natural Earth or the Wikidata collection; grey points carry none.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1823,
+      "file:checksum": "122063ef174eec69e7736c5e34d09952dd02b06a4c11a1d58bcce4bedb8c3e033b52"
+    },
+    "style-ourairports-type": {
+      "href": "./styles/ourairports-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "OurAirports type",
+      "description": "OurAirports airports coloured by OurAirports type (large, medium, small, seaplane base, heliport); closed airports and candidates are grey context.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2978,
+      "file:checksum": "1220bf24f3a6993700a76c74dcd65693cb7674c8caf03d1d263ab1cee28f79611ca2"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 221327,
+      "file:checksum": "1220d467384125b07ccf3569d1e10648aeb555ab9d7749d147be879a8882d93ca611"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Derived: cross-source products"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json",
+      "type": "application/json",
+      "title": "Airport crosswalk across all sources"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/airport-crosswalk.png",
+      "type": "image/png",
+      "title": "Airport crosswalk across all sources icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Computed from every source collection in this catalog (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Database License 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./airport-crosswalk.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Airport crosswalk across all sources, PMTiles (layer: airport-crosswalk)",
+      "pmtiles:layers": [
+        "airport-crosswalk"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json",
+      "type": "text/html",
+      "title": "Airport crosswalk across all sources in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry"
+}

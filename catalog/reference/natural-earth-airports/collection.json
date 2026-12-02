@@ -1,0 +1,584 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "reference/natural-earth-airports",
+  "title": "Natural Earth airports (1:10m)",
+  "description": "Natural Earth's airports layer for small-scale maps: 893 points, a fixed selection of airports drawn from the Mile High Club compilation, from the public-domain Natural Earth 1:10m cultural vectors (version 5.0.0). Each row carries Natural Earth's own rank, size and position-accuracy columns, ICAO-style and IATA codes, a Wikidata item, names in 26 languages, and this catalog's link to the matching [OurAirports](../../ourairports/airports/README.md) row. Use it as a ready-made set of major airports for labelling and as a key table (Wikidata QID to OurAirports id); it is not a complete list of airports.",
+  "license": "other",
+  "keywords": [
+    "airports",
+    "Natural Earth",
+    "small-scale",
+    "scalerank",
+    "Wikidata",
+    "IATA",
+    "ICAO",
+    "reference",
+    "public domain"
+  ],
+  "providers": [
+    {
+      "name": "Natural Earth",
+      "description": "Public-domain map dataset by Tom Patterson, Nathaniel Vaughn Kelso and contributors, supported by NACIS. Producer and publisher of ne_10m_airports.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.naturalearthdata.com/"
+    },
+    {
+      "name": "Mile High Club",
+      "description": "Public-domain compilation of worldwide airports that Natural Earth's airports layer derives from.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://github.com/nvkelso/mile-high-club"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com (suggested wording; crediting is optional)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -175.135635,
+          -53.781475,
+          179.195442,
+          78.246717
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2021-12-07T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:49:09Z",
+  "table:row_count": 893,
+  "table:columns": [
+    {
+      "name": "ne_id",
+      "type": "int64",
+      "description": "Source column `ne_id`. Natural Earth's changelog for 4.1.0 says a 'unique and stable \"ne_id\"' was added 'for any feature with a name translation &/or a Wikidata ID concordance' ([changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG)). Use it as this collection's key."
+    },
+    {
+      "name": "scalerank",
+      "type": "int32",
+      "description": "Source column `scalerank`. Natural Earth documents no meaning for it on the [dataset page](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/airports/) or in the [changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG). In `ne_10m_airports` it holds the integers 2, 3, 4, 5, 6, 7, 8, 9, and it behaves as a rank in which a smaller number goes with larger airports: of the rows matched to OurAirports, 260 of 284 at ranks 2 to 4 are OurAirports `large_airport`, against 123 of 274 at ranks 8 and 9. Rows per value: 2 = 65; 3 = 25; 4 = 194; 5 = 46; 6 = 151; 7 = 132; 8 = 247; 9 = 33. This collection describes only the values that occur."
+    },
+    {
+      "name": "featurecla",
+      "type": "string",
+      "description": "Source column `featurecla`. Not documented by Natural Earth for this layer. It holds the single value `Airport` on every row."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "Source column `type`. Not documented by Natural Earth for this layer. Values that occur: `mid` (475), `major` (369), `mid and military` (14), `major and military` (14), `military mid` (10), `military major` (4), `spaceport` (3), `military` (2), `small` (2). The words are Natural Earth's; this collection does not interpret them beyond the derived `type_is_military`."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `name`. The airport's short name as Natural Earth gives it; not documented further. Not always the official name (examples in the data: 'Rostov N.', 'Sahnewal')."
+    },
+    {
+      "name": "abbrev",
+      "type": "string",
+      "description": "Source column `abbrev`. Not documented by Natural Earth. It equals `iata_code` on 876 rows and differs on 14; where it differs it holds an ICAO-style or ad hoc abbreviation."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "description": "Source column `location`. Where the point sits, ordered best to worst on the [dataset page](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/airports/): 'Terminal' (passenger terminal; the international or largest terminal where there are several; the centroid between dispersed terminals), 'Parking' (centroid of spread-out terminals, most often a parking lot), 'Ramp' (pavement outside the terminal area, used where the terminal is unclear on aerial imagery), 'Runway' (centre of the runway, or the centroid of several), 'Approximate' ('could be up to 20 miles away from the actual airport location; more often it's within a mile'). Values in the data are lower case, and one more occurs that the page does not define: `freight` (1 row)."
+    },
+    {
+      "name": "gps_code",
+      "type": "string",
+      "description": "Source column `gps_code`. A four-letter ICAO-style airport code. The [5.0.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG) says the column was renamed `icao_code`, but the 5.0.0 files this collection reads still carry `gps_code`, so the name is kept. Null on 7 rows. Not an OurAirports `gps_code`: for the join use `ourairports_id`."
+    },
+    {
+      "name": "iata_code",
+      "type": "string",
+      "description": "Source column `iata_code`. Three-letter IATA code. Null on 13 rows."
+    },
+    {
+      "name": "wikipedia",
+      "type": "string",
+      "description": "Source column `wikipedia`. URL of the airport's English Wikipedia article (the data uses http://). Null on 6 rows. On 1 row(s) it is a list article rather than the airport's own page."
+    },
+    {
+      "name": "natlscale",
+      "type": "double",
+      "description": "Source column `natlscale`. Not documented by Natural Earth. Values that occur: 8, 10, 15, 20, 30, 50, 75, 150; each `scalerank` has one value except rank 3, which has two. It looks like a cartographic scale hint but this is not stated by Natural Earth."
+    },
+    {
+      "name": "comments",
+      "type": "string",
+      "description": "Source column `comments`. Not documented by Natural Earth. Free-text notes left by the data's editors on 36 rows, such as 'ok', '???' or 'fixed name'. Treat as an editing trace, not as data."
+    },
+    {
+      "name": "wikidataid",
+      "type": "string",
+      "description": "Source column `wikidataid`. The Wikidata item (QID) of the airport. Added in Natural Earth 4.1.0 ('Add wikidataid and name translations to airports', [changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG)). Null on 1 rows."
+    },
+    {
+      "name": "wdid_score",
+      "type": "int32",
+      "description": "Source column `wdid_score`. Not documented by Natural Earth. The changelog lists it only as a column removed from populated places. Values that occur: 0 (1), 2 (40), 4 (832), 5 (18), null (2). Do not use it as a join filter."
+    },
+    {
+      "name": "name_ar",
+      "type": "string",
+      "description": "Source column `name_ar`. The airport's name in the language with code `ar`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 418 rows."
+    },
+    {
+      "name": "name_bn",
+      "type": "string",
+      "description": "Source column `name_bn`. The airport's name in the language with code `bn`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 734 rows."
+    },
+    {
+      "name": "name_de",
+      "type": "string",
+      "description": "Source column `name_de`. The airport's name in the language with code `de`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 138 rows."
+    },
+    {
+      "name": "name_el",
+      "type": "string",
+      "description": "Source column `name_el`. The airport's name in the language with code `el`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 781 rows."
+    },
+    {
+      "name": "name_en",
+      "type": "string",
+      "description": "Source column `name_en`. The airport's name in the language with code `en`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 1 rows."
+    },
+    {
+      "name": "name_es",
+      "type": "string",
+      "description": "Source column `name_es`. The airport's name in the language with code `es`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 128 rows."
+    },
+    {
+      "name": "name_fr",
+      "type": "string",
+      "description": "Source column `name_fr`. The airport's name in the language with code `fr`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 13 rows."
+    },
+    {
+      "name": "name_hi",
+      "type": "string",
+      "description": "Source column `name_hi`. The airport's name in the language with code `hi`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 741 rows."
+    },
+    {
+      "name": "name_hu",
+      "type": "string",
+      "description": "Source column `name_hu`. The airport's name in the language with code `hu`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 584 rows."
+    },
+    {
+      "name": "name_id",
+      "type": "string",
+      "description": "Source column `name_id`. The airport's name in the language with code `id`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 260 rows."
+    },
+    {
+      "name": "name_it",
+      "type": "string",
+      "description": "Source column `name_it`. The airport's name in the language with code `it`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 280 rows."
+    },
+    {
+      "name": "name_ja",
+      "type": "string",
+      "description": "Source column `name_ja`. The airport's name in the language with code `ja`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 17 rows."
+    },
+    {
+      "name": "name_ko",
+      "type": "string",
+      "description": "Source column `name_ko`. The airport's name in the language with code `ko`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 464 rows."
+    },
+    {
+      "name": "name_nl",
+      "type": "string",
+      "description": "Source column `name_nl`. The airport's name in the language with code `nl`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 248 rows."
+    },
+    {
+      "name": "name_pl",
+      "type": "string",
+      "description": "Source column `name_pl`. The airport's name in the language with code `pl`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 114 rows."
+    },
+    {
+      "name": "name_pt",
+      "type": "string",
+      "description": "Source column `name_pt`. The airport's name in the language with code `pt`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 355 rows."
+    },
+    {
+      "name": "name_ru",
+      "type": "string",
+      "description": "Source column `name_ru`. The airport's name in the language with code `ru`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 336 rows."
+    },
+    {
+      "name": "name_sv",
+      "type": "string",
+      "description": "Source column `name_sv`. The airport's name in the language with code `sv`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 261 rows."
+    },
+    {
+      "name": "name_tr",
+      "type": "string",
+      "description": "Source column `name_tr`. The airport's name in the language with code `tr`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 616 rows."
+    },
+    {
+      "name": "name_vi",
+      "type": "string",
+      "description": "Source column `name_vi`. The airport's name in the language with code `vi`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 225 rows."
+    },
+    {
+      "name": "name_zh",
+      "type": "string",
+      "description": "Source column `name_zh`. The airport's name in the language with code `zh`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 51 rows."
+    },
+    {
+      "name": "name_fa",
+      "type": "string",
+      "description": "Source column `name_fa`. The airport's name in the language with code `fa`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 10 rows."
+    },
+    {
+      "name": "name_he",
+      "type": "string",
+      "description": "Source column `name_he`. The airport's name in the language with code `he`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 555 rows."
+    },
+    {
+      "name": "name_uk",
+      "type": "string",
+      "description": "Source column `name_uk`. The airport's name in the language with code `uk`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 564 rows."
+    },
+    {
+      "name": "name_ur",
+      "type": "string",
+      "description": "Source column `name_ur`. The airport's name in the language with code `ur`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 656 rows."
+    },
+    {
+      "name": "name_zht",
+      "type": "string",
+      "description": "Source column `name_zht`. The airport's name in the language with code `zht`, from Wikipedia and other contributions per the [4.1.0 changelog](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG), which points to the ISO 639-2 list for the codes (`zht` is the data's own label for traditional Chinese; `fa`, `he`, `uk`, `ur` and `zht` are not in the changelog's list of languages). Null on 51 rows."
+    },
+    {
+      "name": "draw_priority",
+      "type": "int32",
+      "description": "Derived. 10 minus `scalerank`, so a larger value means a more important airport. The map styles sort on it so important airports are drawn on top."
+    },
+    {
+      "name": "wikidata_url",
+      "type": "string",
+      "description": "Derived. https://www.wikidata.org/wiki/<wikidataid>; null where there is no QID."
+    },
+    {
+      "name": "type_is_military",
+      "type": "boolean",
+      "description": "Derived. True where the `type` text contains the word `military`. This reads a word in an undocumented column; Natural Earth does not say what it means."
+    },
+    {
+      "name": "military_class",
+      "type": "string",
+      "description": "Derived. 'military in type' or 'no military in type', from type_is_military. Used by one map style."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matching row in the [OurAirports airports collection](../../ourairports/airports/README.md), or null. Rule below under `ourairports_match_rule`."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matched OurAirports row."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "Derived. `type` of the matched OurAirports row (large_airport, medium_airport and so on)."
+    },
+    {
+      "name": "ourairports_match_rule",
+      "type": "string",
+      "description": "Derived. The best rule that agreed on the match: icao_code, ident, gps_code (this layer's `gps_code` against the OurAirports column of that name), iata_code, wikipedia_link, or spatial_name. Candidates come from code equality (ICAO, FAA LID, IATA) and from equality of the English Wikipedia URL, in this order: `icao_code` (source ICAO = OurAirports icao_code); `ident` (source ICAO = OurAirports ident); `gps_code` (source ICAO = OurAirports gps_code); `local_code` (source FAA LID = OurAirports local_code); `faa_ident` (source FAA LID = OurAirports ident); `faa_k_gps_code` ('K' + source FAA LID = OurAirports gps_code); `iata_code` (source IATA = OurAirports iata_code); `wikipedia_link` (source English Wikipedia URL = OurAirports wikipedia_link). A candidate is accepted when the two points are within 5 km (`high`), or within 20 km with a normalised-name Jaro-Winkler similarity of at least 0.70 (`medium`); where the source has no coordinate the candidate is accepted unchecked (`unchecked`). Where several OurAirports rows are accepted, the one on which most rules agree wins, then the best confidence, then the best rule, then the nearest, then a row that is not closed. A record with no accepted candidate falls back to the nearest OurAirports row of a compatible family (airport, heliport, seaplane base) within 500 m with similarity at least 0.85, or within 1 km with similarity at least 0.90 (`spatial_name`, `medium`). Names are lower-cased, stripped of accents and of words such as international, airport, airfield, regional and municipal before comparing. The thresholds are the research dossier's proposals from one snapshot and are not validated against labelled pairs."
+    },
+    {
+      "name": "ourairports_match_rules",
+      "type": "string",
+      "description": "Derived. Every rule that pointed at the same OurAirports row, joined with '+'."
+    },
+    {
+      "name": "ourairports_match_confidence",
+      "type": "string",
+      "description": "Derived. 'high' (within 5 km), 'medium' (5 to 20 km with similar names, or the spatial and name fallback). Null where unmatched."
+    },
+    {
+      "name": "ourairports_match_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in kilometres between this point and the matched OurAirports point (haversine, not ST_Distance_Sphere)."
+    },
+    {
+      "name": "ourairports_match_name_similarity",
+      "type": "float64",
+      "description": "Derived. Jaro-Winkler similarity of the normalised names (0 to 1)."
+    },
+    {
+      "name": "match_class",
+      "type": "string",
+      "description": "Derived. 'high', 'medium' or 'no OurAirports match', for the map style."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84) built from the shapefile's own point coordinates (EPSG:4326, longitude and latitude)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./natural-earth-airports.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Natural Earth airports, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 251257,
+      "file:checksum": "1220ac6d119ea6f793d937d728d7a20354cf604736914ef6d988c2ce35c8ca66893f",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 893
+    },
+    "pmtiles": {
+      "href": "./natural-earth-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Natural Earth airports, PMTiles (layer: natural-earth-airports)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 972897,
+      "file:checksum": "1220eeba958f2dcbad156fb5f71541f464009e16d6c74d6435741d67f165fd7f1805",
+      "pmtiles:layers": [
+        "natural-earth-airports"
+      ]
+    },
+    "style-scalerank": {
+      "href": "./styles/scalerank.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Importance rank (scalerank)",
+      "description": "Dark to pale purple by Natural Earth's `scalerank`: darkest and biggest dots are rank 2, palest and smallest are rank 9. Natural Earth does not define the rank; it behaves as an importance order for small-scale maps.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2802,
+      "file:checksum": "1220a3ea465ac29381f8b2cf556ea7c2c08f268491a460d1bd7a5dff4b1d4dfcc693"
+    },
+    "style-type": {
+      "href": "./styles/type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Natural Earth type",
+      "description": "Colour by the `type` text: green major, blue mid, pink small, purple spaceport, brown and tan the military variants. Natural Earth does not define these words.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2403,
+      "file:checksum": "122076a220ebcec5dc7381c3ff8ba3b342eb0db3e1cf6dcf0080bd6ee462c31ce70d"
+    },
+    "style-location": {
+      "href": "./styles/location.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Where the point sits (location)",
+      "description": "Teal points sit on a terminal or parking area, amber on a ramp, orange on a runway, slate grey on `freight` (a value the page does not define), and purple points are approximate (the dataset page says they can be up to 20 miles from the airport). Use this to judge how far to trust a point.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2282,
+      "file:checksum": "12200ab2b0c32624e6d98d60820232fe8d3ab3488425f93126a8d6eb49fa67cbce26"
+    },
+    "style-natlscale": {
+      "href": "./styles/natlscale.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "natlscale",
+      "description": "Light to dark blue steps by the undocumented `natlscale` value: under 10, 10 to 14, 15 to 19, 20 to 29, 30 to 49, 50 to 99 and 100 or more. Values go with the rank (one per rank, two for rank 3), so this is the rank map in a different palette.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2734,
+      "file:checksum": "1220ecaba508440554ed178e90cc18a731aaa844b645ac73ec61949a4ab74a95ede5"
+    },
+    "style-ourairports-match": {
+      "href": "./styles/ourairports-match.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Match to OurAirports",
+      "description": "Teal: matched to an OurAirports row within 5 km. Amber: matched with a looser test (5 to 20 km with similar names, or by position and name). Red: no match.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1936,
+      "file:checksum": "1220cc87274bef2c2911fa4085cd0da85d848bb40a1e5a87888283725eb0f3a237c5"
+    },
+    "style-military": {
+      "href": "./styles/military.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Military in type",
+      "description": "Brown points have the word `military` in Natural Earth's `type` text; teal ones do not. Natural Earth does not define the word, so read it as a flag, not a classification.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1841,
+      "file:checksum": "1220d3efe38bfb4c74417cc0b19e0c568285cd5f52bc5b8c5f52c39578f08e140821"
+    },
+    "style-labelled": {
+      "href": "./styles/labelled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Airports with codes and names",
+      "description": "Points coloured by `scalerank` as in the default style, labelled with the IATA code (ICAO where there is none) from zoom 3 for ranks 2 to 4 and from zoom 5 for all, and with the name from zoom 7.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 5320,
+      "file:checksum": "122060b3152cee70ca0a3a6a5ec73a799b126de76c8629eb99dcaaea63a6de444ee7"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 147291,
+      "file:checksum": "12202b3e177141ca6f5f91b68f2eb7082ba030c4d1f1588791a6aebe38668697f844"
+    },
+    "source-ne-zip": {
+      "href": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_airports.zip",
+      "type": "application/zip",
+      "title": "ne_10m_airports.zip, Natural Earth 5.0.0 shapefile (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-ne-changelog": {
+      "href": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG",
+      "type": "text/plain",
+      "title": "Natural Earth changelog (column history)",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-ne-terms": {
+      "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "type": "text/html",
+      "title": "Natural Earth terms of use",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Reference and traffic"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/natural-earth-airports/collection.json",
+      "type": "application/json",
+      "title": "Natural Earth airports (1:10m)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/natural-earth-airports.png",
+      "type": "image/png",
+      "title": "Natural Earth airports (1:10m) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/airports/",
+      "type": "text/html",
+      "title": "Natural Earth 1:10m Cultural Vectors, Airports (ne_10m_airports) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "type": "text/html",
+      "title": "Public domain (Natural Earth terms of use)"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/nvkelso/natural-earth-vector",
+      "type": "text/html",
+      "title": "Natural Earth vector data on GitHub"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./natural-earth-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Natural Earth airports, PMTiles (layer: natural-earth-airports)",
+      "pmtiles:layers": [
+        "natural-earth-airports"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/reference/natural-earth-airports/collection.json",
+      "type": "text/html",
+      "title": "Natural Earth airports (1:10m) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "Natural Earth 5.0.0",
+  "airports:natural_earth_version": "5.0.0"
+}

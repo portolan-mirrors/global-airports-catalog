@@ -1,0 +1,150 @@
+{
+  "version": 8,
+  "name": "OurAirports type",
+  "metadata": {
+    "portolan:collection": "derived/airport-crosswalk"
+  },
+  "sources": {
+    "airport-crosswalk": {
+      "type": "vector",
+      "url": "pmtiles://../airport-crosswalk.pmtiles",
+      "attribution": "Portolan Mirrors; contains © OpenStreetMap contributors (ODbL) and others"
+    }
+  },
+  "layers": [
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "airport-crosswalk",
+      "source-layer": "airport-crosswalk",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "ourairports_type"
+          ],
+          "large_airport",
+          "#b2182b",
+          "medium_airport",
+          "#ef8a62",
+          "small_airport",
+          "#2166ac",
+          "seaplane_base",
+          "#1b9e77",
+          "heliport",
+          "#7b3294",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.3,
+          5,
+          2.4,
+          9,
+          4,
+          12,
+          6
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "ourairports_type"
+          ],
+          "large_airport",
+          "rgba(255,255,255,0.85)",
+          "medium_airport",
+          "rgba(20,20,20,0.6)",
+          "small_airport",
+          "rgba(255,255,255,0.85)",
+          "seaplane_base",
+          "rgba(20,20,20,0.6)",
+          "heliport",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "match",
+        [
+          "get",
+          "ourairports_type"
+        ],
+        [
+          "large_airport",
+          "medium_airport",
+          "small_airport",
+          "seaplane_base",
+          "heliport"
+        ],
+        true,
+        false
+      ]
+    },
+    {
+      "id": "context",
+      "type": "circle",
+      "source": "airport-crosswalk",
+      "source-layer": "airport-crosswalk",
+      "filter": [
+        "match",
+        [
+          "get",
+          "ourairports_type"
+        ],
+        [
+          "large_airport",
+          "medium_airport",
+          "small_airport",
+          "seaplane_base",
+          "heliport"
+        ],
+        false,
+        true
+      ],
+      "paint": {
+        "circle-color": "#bdbdbd",
+        "circle-opacity": 0.4,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.7,
+          8,
+          2.5
+        ]
+      }
+    }
+  ]
+}

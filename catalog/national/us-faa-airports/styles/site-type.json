@@ -1,0 +1,169 @@
+{
+  "version": 8,
+  "name": "FAA facilities by type",
+  "metadata": {
+    "portolan:collection": "national/us-faa-airports"
+  },
+  "sources": {
+    "us-faa-airports": {
+      "type": "vector",
+      "url": "pmtiles://../us-faa-airports.pmtiles",
+      "attribution": "FAA NASR (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "facilities",
+      "type": "circle",
+      "source": "us-faa-airports",
+      "source-layer": "us-faa-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "site_type_code"
+          ],
+          "A",
+          "#264653",
+          "H",
+          "#e76f51",
+          "C",
+          "#2a9d8f",
+          "G",
+          "#e9c46a",
+          "U",
+          "#8d6b94",
+          "B",
+          "#f4a261",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "tile_rank"
+            ],
+            1.1,
+            3,
+            1.8,
+            4,
+            2.6,
+            6,
+            3.4
+          ],
+          5,
+          [
+            "step",
+            [
+              "get",
+              "tile_rank"
+            ],
+            1.6,
+            3,
+            2.4,
+            4,
+            3.4,
+            6,
+            5
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "tile_rank"
+            ],
+            2.6,
+            3,
+            3.6,
+            4,
+            5,
+            6,
+            7
+          ],
+          13,
+          [
+            "step",
+            [
+              "get",
+              "tile_rank"
+            ],
+            5,
+            3,
+            6.5,
+            4,
+            8,
+            6,
+            11
+          ]
+        ],
+        "circle-opacity": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "arpt_status"
+            ],
+            "O"
+          ],
+          0.88,
+          0.3
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "site_type_code"
+          ],
+          "A",
+          "rgba(255,255,255,0.85)",
+          "H",
+          "rgba(20,20,20,0.6)",
+          "C",
+          "rgba(20,20,20,0.6)",
+          "G",
+          "rgba(20,20,20,0.6)",
+          "U",
+          "rgba(20,20,20,0.6)",
+          "B",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      }
+    }
+  ]
+}

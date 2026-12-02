@@ -1,0 +1,103 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "global-airports-catalog",
+  "title": "Global airports and airstrips",
+  "description": "Every airport, airstrip, heliport and seaplane base in the world that open data knows of, brought together from the sources that describe them, as cloud-native GeoParquet and PMTiles with map styles. The public-domain [OurAirports](https://ourairports.com/) database is the spine. [OpenStreetMap](https://www.openstreetmap.org/) adds aerodrome outlines, runway geometry and remote strips. National aviation authorities that publish their aerodrome registers openly add the official record for their countries, and [Wikidata](https://www.wikidata.org/) and statistical offices add identifiers and passenger counts. A derived crosswalk links the same airport across every source, and gap layers show where the sources disagree. Collections are grouped by source because their licenses differ: public domain, CC BY, national open licences and the share-alike ODbL. Each collection states its own license and producer. Read the [agent guide](AGENTS.md) before you query.",
+  "updated": "2026-12-02T16:53:17Z",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icons/catalog.png",
+      "type": "image/png",
+      "title": "Global airports and airstrips catalog icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Catalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Catalog agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "OurAirports open data (the catalog's spine)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/catalog.json",
+      "type": "text/html",
+      "title": "Global airports and airstrips in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./ourairports/catalog.json",
+      "type": "application/json",
+      "title": "OurAirports"
+    },
+    {
+      "rel": "child",
+      "href": "./openstreetmap/catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap"
+    },
+    {
+      "rel": "child",
+      "href": "./national/catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "child",
+      "href": "./reference/catalog.json",
+      "type": "application/json",
+      "title": "Reference and traffic"
+    },
+    {
+      "rel": "child",
+      "href": "./derived/catalog.json",
+      "type": "application/json",
+      "title": "Derived: cross-source products"
+    }
+  ]
+}

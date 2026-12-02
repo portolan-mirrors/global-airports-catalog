@@ -1,0 +1,253 @@
+{
+  "version": 8,
+  "name": "Airfield features by type",
+  "metadata": {
+    "portolan:collection": "openstreetmap/osm-airfield-features"
+  },
+  "sources": {
+    "osm-airfield-features": {
+      "type": "vector",
+      "url": "pmtiles://../osm-airfield-features.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL), via Overture Maps"
+    }
+  },
+  "layers": [
+    {
+      "id": "areas",
+      "type": "fill",
+      "source": "osm-airfield-features",
+      "source-layer": "osm-airfield-features",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Polygon"
+        ]
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "runway",
+          "#252525",
+          "stopway",
+          "#969696",
+          "taxiway",
+          "#f0a30a",
+          "taxilane",
+          "#fdd49e",
+          "apron",
+          "#8c96c6",
+          "helipad",
+          "#c51b8a",
+          "airport_gate",
+          "#238b45",
+          "launchpad",
+          "#e31a1c",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.55,
+        "fill-outline-color": "rgba(40,40,40,0.5)"
+      }
+    },
+    {
+      "id": "lines",
+      "type": "line",
+      "source": "osm-airfield-features",
+      "source-layer": "osm-airfield-features",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-sort-key": [
+          "get",
+          "class_rank"
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "runway",
+          "#252525",
+          "stopway",
+          "#969696",
+          "taxiway",
+          "#f0a30a",
+          "taxilane",
+          "#fdd49e",
+          "apron",
+          "#8c96c6",
+          "helipad",
+          "#c51b8a",
+          "airport_gate",
+          "#238b45",
+          "launchpad",
+          "#e31a1c",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.6
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "runway",
+            1.2,
+            0.4
+          ],
+          12,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "runway",
+            6,
+            "taxiway",
+            2.5,
+            1.5
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "runway",
+            28,
+            "taxiway",
+            10,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "osm-airfield-features",
+      "source-layer": "osm-airfield-features",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ]
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "runway",
+          "#252525",
+          "stopway",
+          "#969696",
+          "taxiway",
+          "#f0a30a",
+          "taxilane",
+          "#fdd49e",
+          "apron",
+          "#8c96c6",
+          "helipad",
+          "#c51b8a",
+          "airport_gate",
+          "#238b45",
+          "launchpad",
+          "#e31a1c",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          14,
+          5
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "runway",
+          "rgba(255,255,255,0.85)",
+          "stopway",
+          "rgba(20,20,20,0.6)",
+          "taxiway",
+          "rgba(20,20,20,0.6)",
+          "taxilane",
+          "rgba(20,20,20,0.6)",
+          "apron",
+          "rgba(20,20,20,0.6)",
+          "helipad",
+          "rgba(255,255,255,0.85)",
+          "airport_gate",
+          "rgba(20,20,20,0.6)",
+          "launchpad",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "collections": [
+    {
+      "group": "national",
+      "built": true,
+      "source_cache": "us-faa",
+      "source_name": "FAA NASR 28-Day Subscription (APT CSV files)",
+      "source_page": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/",
+      "license": "other",
+      "license_title": "Public domain (work of the US Government, 17 U.S.C. § 105)",
+      "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+      "license_note": "The NASR subscription page offers the data free of charge and states no licence; as a work of the US federal government it is not subject to US copyright (17 U.S.C. § 105). The BTS republication of the same table (NTAD Aviation Facilities) states it is 'available for unrestricted public use'.",
+      "attribution": "Federal Aviation Administration, NASR 28-Day Subscription",
+      "cycle": "2026-11-26",
+      "release": "NASR cycle effective 2026-11-26",
+      "providers": [
+        {
+          "name": "Federal Aviation Administration, Aeronautical Information Services",
+          "description": "US federal aviation regulator. Publishes the National Airspace System Resources (NASR) 28-day subscription, the official register of US civil and joint-use landing facilities built from FAA Form 5010 airport master records.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
+        }
+      ],
+      "id": "us-faa-airports",
+      "citation": "Federal Aviation Administration. National Airspace System Resources (NASR) 28-Day Subscription, APT_BASE.csv, cycle effective 2026-11-26.",
+      "source_assets": [
+        {
+          "key": "source-apt-csv-zip",
+          "href": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_APT_CSV.zip",
+          "type": "application/zip",
+          "title": "APT CSV bundle, NASR cycle 2026-11-26 (original)"
+        },
+        {
+          "key": "source-nasr-readme",
+          "href": "https://nfdc.faa.gov/webContent/28DaySub/2026-11-26/README.txt",
+          "type": "text/plain",
+          "title": "NASR subscription README for this cycle",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://geodata.bts.gov/datasets/usdot::aviation-facilities",
+          "type": "text/html",
+          "title": "BTS NTAD Aviation Facilities (a republication of the same NASR table)"
+        }
+      ]
+    },
+    {
+      "group": "national",
+      "built": true,
+      "source_cache": "us-faa",
+      "source_name": "FAA NASR 28-Day Subscription (APT CSV files)",
+      "source_page": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/",
+      "license": "other",
+      "license_title": "Public domain (work of the US Government, 17 U.S.C. § 105)",
+      "license_url": "https://www.law.cornell.edu/uscode/text/17/105",
+      "license_note": "The NASR subscription page offers the data free of charge and states no licence; as a work of the US federal government it is not subject to US copyright (17 U.S.C. § 105). The BTS republication of the same table (NTAD Aviation Facilities) states it is 'available for unrestricted public use'.",
+      "attribution": "Federal Aviation Administration, NASR 28-Day Subscription",
+      "cycle": "2026-11-26",
+      "release": "NASR cycle effective 2026-11-26",
+      "providers": [
+        {
+          "name": "Federal Aviation Administration, Aeronautical Information Services",
+          "description": "US federal aviation regulator. Publishes the National Airspace System Resources (NASR) 28-day subscription, the official register of US civil and joint-use landing facilities built from FAA Form 5010 airport master records.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
+        }
+      ],
+      "id": "us-faa-runways",
+      "citation": "Federal Aviation Administration. National Airspace System Resources (NASR) 28-Day Subscription, APT_RWY.csv and APT_RWY_END.csv, cycle effective 2026-11-26.",
+      "source_assets": [
+        {
+          "key": "source-apt-csv-zip",
+          "href": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_APT_CSV.zip",
+          "type": "application/zip",
+          "title": "APT CSV bundle, NASR cycle 2026-11-26 (original)"
+        },
+        {
+          "key": "source-nasr-readme",
+          "href": "https://nfdc.faa.gov/webContent/28DaySub/2026-11-26/README.txt",
+          "type": "text/plain",
+          "title": "NASR subscription README for this cycle",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ]
+    }
+  ]
+}

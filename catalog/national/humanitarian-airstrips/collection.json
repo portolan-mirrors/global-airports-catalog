@@ -1,0 +1,660 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/humanitarian-airstrips",
+  "title": "Humanitarian airstrips (HDX: MAF, WFP, UNHAS, Logistics Cluster)",
+  "description": "3,208 airports, airstrips and helicopter landing sites from 9 files of the 8 open humanitarian airstrip datasets on the Humanitarian Data Exchange (HDX), as points in 23 countries: the Mission Aviation Fellowship (MAF) airstrip list of Papua New Guinea, the WFP/UNHAS airstrip lists of South Sudan, Somalia, Haiti, Nepal and Ethiopia, the global UNHAS airport list and the Logistics Cluster list for Syria. Every row keeps its original attributes in `source_attributes`; the common columns are filled only where the mapping is plain. `in_ourairports` flags which strips are also in OurAirports: 1,840 of 3,208 are not.",
+  "license": "other",
+  "keywords": [
+    "airstrips",
+    "airports",
+    "humanitarian",
+    "HDX",
+    "UNHAS",
+    "WFP",
+    "Logistics Cluster",
+    "Mission Aviation Fellowship",
+    "aviation",
+    "CC BY"
+  ],
+  "providers": [
+    {
+      "name": "Mission Aviation Fellowship (MAF)",
+      "description": "Christian aviation organisation that flies to remote airstrips in Papua New Guinea. Producer of the airstrip locations and status list ('Data from MAF as of September 2022', the READ ME sheet of the HDX resource).",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://papuanewguinea.mafint.org/"
+    },
+    {
+      "name": "UN in Papua New Guinea",
+      "description": "HDX organisation that published the PNG airstrip dataset and chose its CC BY licence.",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.humdata.org/organization/unpng"
+    },
+    {
+      "name": "World Food Programme (WFP)",
+      "description": "Producer named in the HDX Source field of the Somalia airport dataset and, with UNHAS, the Logistics Cluster or CAAN, of the Ethiopian, South Sudan and Nepal ones.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.wfp.org/"
+    },
+    {
+      "name": "UN Humanitarian Air Service (UNHAS)",
+      "description": "Air service managed by WFP. HDX publisher and producer of the global UNHAS airport location list; named with WFP as producer of the South Sudan list.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.wfp.org/unhas"
+    },
+    {
+      "name": "Logistics Cluster",
+      "description": "Global coordination body for humanitarian logistics, led by WFP. Named in the HDX Source field of the Syria airports and, with WFP Ethiopia, of the Ethiopian airdromes.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://logcluster.org/"
+    },
+    {
+      "name": "Civil Aviation Authority of Nepal (CAAN)",
+      "description": "Named with WFP in the HDX Source field of the Nepal airport dataset ('Civil Aviation Authority of Nepal and WFP').",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.humdata.org/dataset/nepal-airport-and-humanitarian-staging-area-has"
+    },
+    {
+      "name": "Humanitarian partners (Haiti)",
+      "description": "The HDX Source field of the Haiti dataset reads 'Humanitarian partners', which names no organisation; the HDX notes say the data are based on a WFP layer cross-checked with MAF Haiti and other layers.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://data.humdata.org/dataset/haiti_airports_updated"
+    },
+    {
+      "name": "OCHA Haiti",
+      "description": "HDX organisation that published the Haiti airports dataset and set its licence on HDX.",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.humdata.org/organization/ocha-haiti"
+    },
+    {
+      "name": "OCHA Somalia",
+      "description": "HDX organisation that published the Somalia airports dataset and set its licence on HDX.",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.humdata.org/organization/ocha-somalia"
+    },
+    {
+      "name": "OCHA Ethiopia",
+      "description": "HDX organisation that published the Ethiopian airdromes dataset and set its licence on HDX.",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.humdata.org/organization/ocha-ethiopia"
+    },
+    {
+      "name": "OCHA South Sudan",
+      "description": "HDX organisation that published the South Sudan airstrips dataset and set its licence on HDX.",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.humdata.org/organization/ocha-south-sudan"
+    },
+    {
+      "name": "OCHA Syria",
+      "description": "HDX organisation that published the Syria airports dataset and set its licence on HDX.",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.humdata.org/organization/ocha-rosc"
+    },
+    {
+      "name": "UN in Nepal",
+      "description": "HDX organisation that published the Nepal airports dataset and set its licence on HDX.",
+      "roles": [
+        "licensor"
+      ],
+      "url": "https://data.humdata.org/organization/nepal-unrchco"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Credit each row's producer (source_org: MAF, WFP, UNHAS, Logistics Cluster, CAAN or partners) and the Humanitarian Data Exchange (https://data.humdata.org/); CC BY, except the Haiti dataset (CC0).",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -83.702222,
+          -26.343889,
+          155.7667,
+          38.461944
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2018-02-01T00:00:00Z",
+          "2025-02-25T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:39:39Z",
+  "table:row_count": 3208,
+  "table:columns": [
+    {
+      "name": "source_dataset",
+      "type": "string",
+      "description": "Name of the HDX dataset the row comes from (the last part of its HDX URL). Derived: set by this catalog, one value per input dataset; see `hdx_url`."
+    },
+    {
+      "name": "source_resource",
+      "type": "string",
+      "description": "Title of the HDX resource (file) the row was read from, as listed on the dataset's HDX page. `somalia-airports` contributes two resources; every other dataset contributes one."
+    },
+    {
+      "name": "source_row",
+      "type": "int32",
+      "description": "Derived. 1-based position of the row in its source resource, in file order (for `south-sudan-airstrips` the left block of the sheet first, then the right block). With `source_dataset` and `source_resource` it identifies the source row."
+    },
+    {
+      "name": "source_org",
+      "type": "string",
+      "description": "The HDX `Source` field of the dataset (CKAN `dataset_source`): the producer as HDX records it. Examples: 'WFP', 'UNHAS', 'Logistics Cluster', 'UN in Papua New Guinea and Mission Aviation Fellowship', 'Humanitarian partners' (Haiti: not an organisation name)."
+    },
+    {
+      "name": "hdx_organization",
+      "type": "string",
+      "description": "The HDX organisation that published the dataset (CKAN `organization.title`), for example 'OCHA Somalia'. This is the publisher on HDX, which can differ from the producer in `source_org`."
+    },
+    {
+      "name": "source_license",
+      "type": "string",
+      "description": "The dataset's HDX licence title (CKAN `license_title`) read from `package_show` at build time. The build stops if a dataset's licence stops being CC BY, CC BY-IGO or Public Domain/CC0."
+    },
+    {
+      "name": "hdx_url",
+      "type": "string",
+      "description": "Derived. The dataset's page on HDX, `https://data.humdata.org/dataset/<source_dataset>`."
+    },
+    {
+      "name": "country_iso3",
+      "type": "string",
+      "description": "ISO 3166-1 alpha-3 country code. WFP/UNHAS-schema sets (Haiti, Nepal, Somalia airport file): the source field `iso3` where filled, otherwise the country of the HDX dataset (derived). `unhas-airport-locations`: derived from the country name in the source field `Country` by a fixed 21-name table in the builder. Every other dataset: the country of the HDX dataset (derived). A row's country is not checked against its coordinates."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Facility name as the source gives it. Per dataset: `nameshort` (WFP/UNHAS schema), `Airstrip N` (PNG; the column name is truncated by the source, probably 'Airstrip Name' as in the xlsx), `Name` (Ethiopia, South Sudan, UNHAS, Syria), `PPPTNAME` (Somalia_Airstrip). Not harmonised or translated. NULL where the source name is blank."
+    },
+    {
+      "name": "facility_type",
+      "type": "string",
+      "description": "The source's own type word, copied unchanged. Per dataset: `apttype` (WFP/UNHAS schema; values Airport, Airstrip, Airfield, Unknown) and `Type` (Ethiopia; Airport, Airstrip, Airfield). NULL for datasets with no such field. The sources define none of these words, so no meaning is added. The Somalia_Airstrip `TYPE` is a number with no key in the file or on HDX and is only in `source_attributes`."
+    },
+    {
+      "name": "icao_code",
+      "type": "string",
+      "description": "Four-letter code from the source field `icao` (WFP/UNHAS schema: Haiti, Nepal, Somalia airport file). Not derived for other datasets: PNG's single `Identifier` is in `source_identifier` instead. Not checked against any ICAO list."
+    },
+    {
+      "name": "iata_code",
+      "type": "string",
+      "description": "Three-letter code from the source field `iata` (WFP/UNHAS schema only). Not checked against any IATA list."
+    },
+    {
+      "name": "source_identifier",
+      "type": "string",
+      "description": "PNG only: the source field `Identifier` of the MAF airstrip list, unchanged. It is 4 letters for most rows and 3 for the rest; neither MAF nor HDX says what code system it is, so it is not copied into icao_code or iata_code. NULL for every other dataset."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "The source's status text, copied unchanged. WFP/UNHAS schema: `status` (for example Open, Closed, 'Closed to fixed wing', 'Restricted for Pax'); PNG: `Status for` (for example 'Open for MAF Operations'; this is MAF's operating status for its own flights, not necessarily the physical state of the strip). NULL where the dataset has no status field or the cell is blank."
+    },
+    {
+      "name": "status_class",
+      "type": "string",
+      "description": "Derived. `open` where status is exactly 'Open' or 'Open for MAF Operations'; `closed` where it is exactly 'Closed', 'Closed long term for MAF Operations' or 'Closed due to Notam for MAF Operations'; `other` for every other non-blank status text (restrictions, partial closures); NULL where status is NULL."
+    },
+    {
+      "name": "runway_paved",
+      "type": "string",
+      "description": "WFP/UNHAS schema only: the source field `rwpaved`, copied unchanged (values Yes, No, Unknown). No dictionary documents the field; the name suggests 'runway paved', which fits the Yes/No values. NULL for datasets without the field and where the cell is blank."
+    },
+    {
+      "name": "runway_length_m",
+      "type": "float64",
+      "description": "WFP/UNHAS schema only: the source field `rwlengthm`, kept only where greater than 0 (derived: a runway cannot be 0 m long, so 0 is read as 'no value'). The '-m' suffix is the only indication of the unit; no dictionary documents the field. The feet field `rwlengthf` is in `source_attributes`; the two are not always consistent (see the README). NULL elsewhere, including South Sudan, whose `Dimension` text ('550 X 50') gives no unit."
+    },
+    {
+      "name": "humanitarian_use",
+      "type": "string",
+      "description": "WFP/UNHAS schema only: the source field `humuse`, copied unchanged (values Hub, Connection, 'Upon Request', No). Undocumented: the name suggests 'humanitarian use', and 'UNHAS connection' appears in the `remarks` of the Haitian rows marked Connection, but no source defines the classes."
+    },
+    {
+      "name": "humanitarian_operator",
+      "type": "string",
+      "description": "WFP/UNHAS schema only: the source field `humoperate`, copied unchanged (only the value UNHAS occurs). Undocumented."
+    },
+    {
+      "name": "attr_coord_offset_km",
+      "type": "float64",
+      "description": "Derived. Distance in km between the row's geometry and the coordinates the source also gives as attribute fields (WFP/UNHAS `longitude`/`latitude`, PNG `Longitude`/`Latitude`, Ethiopia `POINT_X`/`POINT_Y`, Syria `Long`/`Lat`), where those are present and not (0, 0). A large value means the two source coordinate pairs disagree; the geometry is the one used. NULL where the dataset has no attribute coordinates."
+    },
+    {
+      "name": "source_attributes",
+      "type": "string",
+      "description": "JSON text. Every original attribute of the source row under its original column name (including the ones copied into the columns above and the attribute coordinates), with blanks as null and dates as ISO text. For South Sudan the four sheet columns Name, Latitude, Longitude, Dimension (coordinates as the original `N9 23 29` text). Read it with `json_extract_string(source_attributes, '$.field')` in DuckDB."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matching row in the OurAirports airports collection, or NULL. Rule, first hit wins, per source row: (1) `icao_code` equals the OurAirports `ident`, `icao_code` or `gps_code`; (2) PNG `source_identifier` (3 or 4 letters, so ambiguous: kept only if the OurAirports point is within 10 km) equals the OurAirports `ident`, `icao_code`, `gps_code`, `local_code` or `iata_code` of a record in the same country; (3) `iata_code` equals the OurAirports `iata_code` of a record in the same country (also kept only within 10 km); (4) the nearest OurAirports record, of any type, within 2 km of the geometry. Among several candidates of one rule a record that is not `closed` beats a closed one, then the nearer one. OurAirports snapshot: see the collection README."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matched OurAirports record."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "Derived. `type` of the matched OurAirports record (large_airport ... closed)."
+    },
+    {
+      "name": "ourairports_match",
+      "type": "string",
+      "description": "Derived. Which rule matched: 'ICAO code', 'source identifier', 'IATA code' or 'nearest within 2 km'. NULL where ourairports_id is NULL."
+    },
+    {
+      "name": "ourairports_distance_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in km from the row's geometry to the matched OurAirports point, for any rule. NULL where there is no match or the source row has no geometry. An ICAO match with a distance above 10 km is a suspect match; the README counts them."
+    },
+    {
+      "name": "in_ourairports",
+      "type": "boolean",
+      "description": "Derived. True where ourairports_id is not NULL. False means: no OurAirports record has the row's code (where it has one) and none lies within the match radius; for a row without geometry it only means no code matched."
+    },
+    {
+      "name": "ourairports_class",
+      "type": "string",
+      "description": "Derived. 'matched by code' (rules 1-3), 'matched by location' (rule 4) or 'no match'. The map style `missing-from-ourairports` colours by it."
+    },
+    {
+      "name": "country_iso2",
+      "type": "string",
+      "description": "Derived. ISO 3166-1 alpha-2 code of the country, used for the same-country condition in the OurAirports match rules (OurAirports uses alpha-2)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84) from the source geometry or coordinate fields; NULL where the source row has none. Ethiopia was reprojected from EPSG:32637."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./humanitarian-airstrips.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Humanitarian airstrips, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 202180,
+      "file:checksum": "122037b02eabd487e37cf298725b81fc8eb5b2b55bbeb460a9e71b0fd9db78700aeb",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 3208
+    },
+    "pmtiles": {
+      "href": "./humanitarian-airstrips.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Humanitarian airstrips, PMTiles (layer: humanitarian-airstrips)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 919692,
+      "file:checksum": "122017c1e65473d3a90133a516fec8a9e8e8fe023840da966b74f5afe9c0eec909e8",
+      "pmtiles:layers": [
+        "humanitarian-airstrips"
+      ]
+    },
+    "style-source-dataset": {
+      "href": "./styles/source-dataset.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Source dataset",
+      "description": "Each HDX dataset in its own colour: orange Papua New Guinea (MAF), green South Sudan, purple UNHAS global list, pink Somalia, light green Haiti, yellow Nepal, brown Ethiopia, grey Syria. Where datasets overlap the one drawn last (smaller datasets on top) hides the other.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2863,
+      "file:checksum": "1220bf10114774c8899d557cbd2c7d81f2410012c80c35c172413126ddb8e9ef0c86"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Status (open, closed, other)",
+      "description": "Green where the source status is Open, red where it is Closed, orange for other statuses such as restrictions or partial closure; a small grey dot where the dataset gives no status. PNG's status is MAF's operating status ('Closed long term for MAF Operations'), not necessarily a physical closure.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2403,
+      "file:checksum": "12208f0011dab96443559e936568c229985ae911cd496be54c5af33515a9773f25a4"
+    },
+    "style-runway-paved": {
+      "href": "./styles/runway-paved.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway paved (Yes / No / Unknown)",
+      "description": "Only the WFP/UNHAS-schema datasets (Haiti, Nepal, Somalia airport file) carry a paved field: indigo for Yes, brown for No, lilac for Unknown. Every other airstrip is a small grey dot because its dataset has no such field.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2393,
+      "file:checksum": "12203a0e931cb8459e1a09e9eff3c694c36f1ef1cd3a74f143542de32d347021d39f"
+    },
+    "style-missing-from-ourairports": {
+      "href": "./styles/missing-from-ourairports.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Missing from OurAirports",
+      "description": "Magenta strips have no OurAirports record (no code match and none within 2 km) and are drawn on top; light blue ones were matched by location, dark blue ones by ICAO, IATA or the PNG identifier.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2055,
+      "file:checksum": "1220dde0525fad08d024687487caca189eb3734ba1f4d69e40486720b184c89761a7"
+    },
+    "style-runway-length": {
+      "href": "./styles/runway-length.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway length (m)",
+      "description": "Light-to-dark red steps by the source's runway length in metres: under 800, 800-1,199, 1,200-1,999, 2,000-2,999 and 3,000 m or more. Only the WFP/UNHAS-schema rows that give a length are coloured; all other airstrips are a small grey dot.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2591,
+      "file:checksum": "12207c2b8d9b6e01fc3904cc0c383dbf6c544829a9411333c7848eed9079c8bc274e"
+    },
+    "style-humanitarian-use": {
+      "href": "./styles/humanitarian-use.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Humanitarian use (WFP/UNHAS schema)",
+      "description": "The undocumented `humuse` field of the WFP/UNHAS-schema datasets: red Hub, orange Connection, blue Upon Request, grey No. Other datasets are hidden. Meanings are not defined by the sources.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2190,
+      "file:checksum": "12204d44b93f2997541ff65c890b2a0807662c121a6cca761cdf2f2468639c25bdd8"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 133553,
+      "file:checksum": "12205712fe5ea3aae255f677d672523e0d5f95d8cd5dac863493540c5978e8819fcb"
+    },
+    "source-papua-new-guinea-airports-geojson": {
+      "href": "https://data.humdata.org/dataset/bcff2af7-72cc-473d-8dbf-be28501287c1/resource/b2380bee-3718-4ade-9dfc-e119517a4bbb/download/maf_png_rural_airstrip_status_20222.geojson",
+      "type": "application/geo+json",
+      "title": "papua-new-guinea-airports: MAF_PNG_Rural_Airstrip_Status_20222.geojson (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "hdx-papua-new-guinea-airports": {
+      "href": "https://data.humdata.org/dataset/papua-new-guinea-airports",
+      "type": "text/html",
+      "title": "HDX dataset page: papua-new-guinea-airports",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-somalia-airports-airport": {
+      "href": "https://data.humdata.org/dataset/f44c8333-ace4-4efd-b5b3-8999aa75008b/resource/2b723706-fb4d-4dce-acdd-c728984f6220/download/som_airportst-2022.zip",
+      "type": "application/zip",
+      "title": "somalia-airports: SOM_Airport 2022.zip (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-somalia-airports-airstrip": {
+      "href": "https://data.humdata.org/dataset/f44c8333-ace4-4efd-b5b3-8999aa75008b/resource/ea8adeed-7781-46e2-9017-83d238f07b60/download/somalia_airstrip.zip",
+      "type": "application/zip",
+      "title": "somalia-airports: Somalia_Airstrip.zip (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "hdx-somalia-airports": {
+      "href": "https://data.humdata.org/dataset/somalia-airports",
+      "type": "text/html",
+      "title": "HDX dataset page: somalia-airports",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-haiti-airports-updated-airport": {
+      "href": "https://data.humdata.org/dataset/e3594058-3737-4d68-a769-8ecf0e304599/resource/1cbfc56f-a72c-405a-b193-df7ef3a07e72/download/hti_airports_updated.zip",
+      "type": "application/zip",
+      "title": "haiti_airports_updated: hti_Airports (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "hdx-haiti-airports-updated": {
+      "href": "https://data.humdata.org/dataset/haiti_airports_updated",
+      "type": "text/html",
+      "title": "HDX dataset page: haiti_airports_updated",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-nepal-airport-and-humanitarian-staging-area-has-airport": {
+      "href": "https://data.humdata.org/dataset/228c2bb0-e5c8-4e9f-bbb7-c48e541142e0/resource/5404245d-aadb-43b8-b11b-157d0b263466/download/airport.zip",
+      "type": "application/zip",
+      "title": "nepal-airport-and-humanitarian-staging-area-has: Airport.zip (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "hdx-nepal-airport-and-humanitarian-staging-area-has": {
+      "href": "https://data.humdata.org/dataset/nepal-airport-and-humanitarian-staging-area-has",
+      "type": "text/html",
+      "title": "HDX dataset page: nepal-airport-and-humanitarian-staging-area-has",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-ethiopian-airdromes-shp": {
+      "href": "https://data.humdata.org/dataset/af9e6947-b3b9-4210-8336-d9d7dc1ed3e9/resource/bbfbf499-770e-41a9-9a62-d904a6b8a806/download/eth_airdromes.zip",
+      "type": "application/zip",
+      "title": "ethiopian-airdromes: ETH_Airdromes.zip (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "hdx-ethiopian-airdromes": {
+      "href": "https://data.humdata.org/dataset/ethiopian-airdromes",
+      "type": "text/html",
+      "title": "HDX dataset page: ethiopian-airdromes",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-south-sudan-airstrips-xlsx": {
+      "href": "https://data.humdata.org/dataset/bd2e7cdf-4e8a-4eac-be66-eb6a1560af76/resource/1c527848-d0e7-463a-81a4-a464ff4b9105/download/south-sudan_airstrips_wfp_unhas-2022.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "south-sudan-airstrips: South Sudan_airstrips.xlsx (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "hdx-south-sudan-airstrips": {
+      "href": "https://data.humdata.org/dataset/south-sudan-airstrips",
+      "type": "text/html",
+      "title": "HDX dataset page: south-sudan-airstrips",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-unhas-airport-locations-xlsx": {
+      "href": "https://data.humdata.org/dataset/31eb31dd-4ea6-4965-af3d-54f5337aee5c/resource/4538d74f-43ea-49f7-ad4e-1f08ac2a7e60/download/unhas_airports.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "unhas-airport-locations: unhas_airports.xlsx (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "hdx-unhas-airport-locations": {
+      "href": "https://data.humdata.org/dataset/unhas-airport-locations",
+      "type": "text/html",
+      "title": "HDX dataset page: unhas-airport-locations",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-syrian-arab-republic-airports-shp": {
+      "href": "https://data.humdata.org/dataset/635679c8-e193-418b-b0f1-5446fb980fb8/resource/46381960-b6b7-4032-b3a5-f832f19d63ad/download/syria_airports_nov2023.zip",
+      "type": "application/zip",
+      "title": "syrian-arab-republic-airports: Syria_Airports_Nov2023.zip (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "hdx-syrian-arab-republic-airports": {
+      "href": "https://data.humdata.org/dataset/syrian-arab-republic-airports",
+      "type": "text/html",
+      "title": "HDX dataset page: syrian-arab-republic-airports",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/humanitarian-airstrips/collection.json",
+      "type": "application/json",
+      "title": "Humanitarian airstrips (HDX: MAF, WFP, UNHAS, Logistics Cluster)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/humanitarian-airstrips.png",
+      "type": "image/png",
+      "title": "Humanitarian airstrips (HDX: MAF, WFP, UNHAS, Logistics Cluster) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.humdata.org/",
+      "type": "text/html",
+      "title": "Humanitarian Data Exchange (HDX): MAF, WFP, UNHAS and Logistics Cluster airstrip datasets (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "http://www.opendefinition.org/licenses/cc-by",
+      "type": "text/html",
+      "title": "Per dataset: CC BY (7 datasets) and Public Domain / CC0 (1 dataset), as stated on HDX"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/blob/main/docs/research/national-europe-asia-africa.md",
+      "type": "text/html",
+      "title": "Research dossier, section 8: humanitarian sources"
+    },
+    {
+      "rel": "related",
+      "href": "https://data.humdata.org/",
+      "type": "text/html",
+      "title": "Humanitarian Data Exchange (HDX)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./humanitarian-airstrips.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Humanitarian airstrips, PMTiles (layer: humanitarian-airstrips)",
+      "pmtiles:layers": [
+        "humanitarian-airstrips"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/humanitarian-airstrips/collection.json",
+      "type": "text/html",
+      "title": "Humanitarian airstrips (HDX: MAF, WFP, UNHAS, Logistics Cluster) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "HDX dataset versions of the download date; per-dataset HDX metadata dates are in the README",
+  "airports:ourairports_snapshot": "2026-12-02"
+}

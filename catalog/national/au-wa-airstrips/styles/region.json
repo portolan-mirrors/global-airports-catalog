@@ -1,0 +1,121 @@
+{
+  "version": 8,
+  "name": "WA community aerodromes by region",
+  "metadata": {
+    "portolan:collection": "national/au-wa-airstrips"
+  },
+  "sources": {
+    "au-wa-airstrips": {
+      "type": "vector",
+      "url": "pmtiles://../au-wa-airstrips.pmtiles",
+      "attribution": "Department of Transport (Western Australia), Community Aerodrome Locations (DOT-039), via Landgate SLIP. CC BY 3.0 AU"
+    }
+  },
+  "layers": [
+    {
+      "id": "region",
+      "type": "circle",
+      "source": "au-wa-airstrips",
+      "source-layer": "au-wa-airstrips",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "region"
+          ],
+          "KIMBERLEY",
+          "#e8590c",
+          "PILBARA",
+          "#c2255c",
+          "GASCOYNE",
+          "#862e9c",
+          "MID WEST",
+          "#5f3dc4",
+          "GOLDFIELDS-ESPERANCE",
+          "#1864ab",
+          "WHEATBELT",
+          "#0c8599",
+          "GREAT SOUTHERN",
+          "#2b8a3e",
+          "SOUTH WEST",
+          "#5c940d",
+          "PERTH",
+          "#e67700",
+          "PEEL",
+          "#868e96",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2,
+          5,
+          3.6,
+          9,
+          5.5,
+          13,
+          8
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "region"
+          ],
+          "KIMBERLEY",
+          "rgba(20,20,20,0.6)",
+          "PILBARA",
+          "rgba(255,255,255,0.85)",
+          "GASCOYNE",
+          "rgba(255,255,255,0.85)",
+          "MID WEST",
+          "rgba(255,255,255,0.85)",
+          "GOLDFIELDS-ESPERANCE",
+          "rgba(255,255,255,0.85)",
+          "WHEATBELT",
+          "rgba(20,20,20,0.6)",
+          "GREAT SOUTHERN",
+          "rgba(20,20,20,0.6)",
+          "SOUTH WEST",
+          "rgba(20,20,20,0.6)",
+          "PERTH",
+          "rgba(20,20,20,0.6)",
+          "PEEL",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      }
+    }
+  ]
+}

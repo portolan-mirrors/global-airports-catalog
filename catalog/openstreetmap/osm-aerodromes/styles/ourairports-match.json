@@ -1,0 +1,167 @@
+{
+  "version": 8,
+  "name": "Match to OurAirports",
+  "metadata": {
+    "portolan:collection": "openstreetmap/osm-aerodromes"
+  },
+  "sources": {
+    "osm-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../osm-aerodromes.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL), via Overture Maps"
+    }
+  },
+  "layers": [
+    {
+      "id": "outlines",
+      "type": "fill",
+      "source": "osm-aerodromes",
+      "source-layer": "osm-aerodromes",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "ourairports_match"
+          ],
+          "icao",
+          "#1a9850",
+          "iata",
+          "#66bd63",
+          "faa",
+          "#a6d96a",
+          "within 2 km",
+          "#fee08b",
+          "none",
+          "#d73027",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.45,
+        "fill-outline-color": "rgba(30,30,30,0.6)"
+      }
+    },
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "osm-aerodromes",
+      "source-layer": "osm-aerodromes",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Point"
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "ourairports_match"
+          ],
+          "icao",
+          "#1a9850",
+          "iata",
+          "#66bd63",
+          "faa",
+          "#a6d96a",
+          "within 2 km",
+          "#fee08b",
+          "none",
+          "#d73027",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "match",
+            [
+              "get",
+              "class_rank"
+            ],
+            [
+              9,
+              8
+            ],
+            3,
+            1.4
+          ],
+          6,
+          [
+            "match",
+            [
+              "get",
+              "class_rank"
+            ],
+            [
+              9,
+              8
+            ],
+            5,
+            2.6
+          ],
+          9,
+          4.5,
+          13,
+          7
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "ourairports_match"
+          ],
+          "icao",
+          "rgba(20,20,20,0.6)",
+          "iata",
+          "rgba(20,20,20,0.6)",
+          "faa",
+          "rgba(20,20,20,0.6)",
+          "within 2 km",
+          "rgba(20,20,20,0.6)",
+          "none",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "class_rank"
+        ]
+      }
+    }
+  ]
+}

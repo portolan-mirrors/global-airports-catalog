@@ -1,0 +1,76 @@
+{
+  "version": 8,
+  "name": "IGN aerodromes by code",
+  "metadata": {
+    "portolan:collection": "national/fr-ign-aerodromes"
+  },
+  "sources": {
+    "fr-ign-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../fr-ign-aerodromes.pmtiles",
+      "attribution": "IGN – BD TOPO® (Licence Ouverte 2.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "codes",
+      "type": "fill",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "code_class"
+          ],
+          "ICAO and IATA",
+          "#00429d",
+          "ICAO only",
+          "#4771b2",
+          "No ICAO or IATA code",
+          "#b8b8b8",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "codes-outline",
+      "type": "line",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "code_class"
+          ],
+          "ICAO and IATA",
+          "#00429d",
+          "ICAO only",
+          "#4771b2",
+          "No ICAO or IATA code",
+          "#b8b8b8",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/us-faa-airports",
+  "title": "Airports and landing facilities (FAA NASR)",
+  "description": "The FAA's official register of US landing facilities as points: 19,451 airports, heliports, seaplane bases, gliderports, ultralight parks and balloonports in the 50 states and the US territories, read from the [NASR 28-day subscription](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/) cycle effective 2026-11-26. Each row is one FAA Form 5010 airport master record: location identifier, ownership, public or private use, status, elevation, control tower, Part 139 certification and federal agreements, with every coded column expanded into a plain-text companion column. Joined from other FAA files: the airport's role and hub size in the National Plan of Integrated Airport Systems (NPIAS 2025-2029) and its 2025 passenger boardings; and a derived `ourairports_id` that links to the [OurAirports collection](../../ourairports/airports/README.md). Runways are in the [us-faa-runways](../us-faa-runways/README.md) collection, joined on `site_no`. Phone numbers and contacts are not included. Read the [AGENTS.md](AGENTS.md) guide for join keys and tested queries.",
+  "license": "other",
+  "keywords": [
+    "airports",
+    "heliports",
+    "seaplane bases",
+    "FAA",
+    "NASR",
+    "NPIAS",
+    "enplanements",
+    "United States",
+    "aviation",
+    "public domain"
+  ],
+  "providers": [
+    {
+      "name": "Federal Aviation Administration, Aeronautical Information Services",
+      "description": "US federal aviation regulator. Publishes the National Airspace System Resources (NASR) 28-day subscription, the official register of US civil and joint-use landing facilities built from FAA Form 5010 airport master records.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Federal Aviation Administration, NASR 28-Day Subscription",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -177.381309,
+          -14.331662,
+          174.113589,
+          76.533333
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-26T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:35:08Z",
+  "table:row_count": 19451,
+  "table:columns": [
+    {
+      "name": "site_no",
+      "type": "string",
+      "description": "FAA landing facility site number, text such as `00103.` or `23747.31` (trailing dot, leading zeros). Unique except for one value that appears twice, once for an airport and once for a heliport: the key is `site_no` plus `site_type_code`. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "site_type_code",
+      "type": "string",
+      "description": "Facility type code: A airport, B balloonport, C seaplane base, G gliderport, H heliport, U ultralight flightpark. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "site_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of site_type_code."
+    },
+    {
+      "name": "arpt_id",
+      "type": "string",
+      "description": "FAA location identifier (LID), 3 or 4 alphanumeric characters, for example `LAX`, `0J0`. Not the same as the ICAO code, and not IATA. Join key to NPIAS, FAA enplanements and OurAirports `local_code`. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "icao_id",
+      "type": "string",
+      "description": "ICAO identifier, where the FAA records one (a minority of facilities). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "arpt_name",
+      "type": "string",
+      "description": "Official facility name. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "Associated city. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "state_code",
+      "type": "string",
+      "description": "Two-letter US Postal Service code for the state or territory. Null for non-US facilities included in NASR. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "state_name",
+      "type": "string",
+      "description": "Associated state name. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "county_name",
+      "type": "string",
+      "description": "Associated county or parish name (for non-US aerodromes it may be a territory or province). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "country_code",
+      "type": "string",
+      "description": "Country Post Office code where the facility is located; US territories use US. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "region_code",
+      "type": "string",
+      "description": "FAA region code: AAL, ACE, AEA, AGL, ANE, ANM, ASO, ASW, AWP. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "region_desc",
+      "type": "string",
+      "description": "Derived. Region name for region_code (for example AWP = Western-Pacific)."
+    },
+    {
+      "name": "ownership_type_code",
+      "type": "string",
+      "description": "Ownership: PU public, PR private, MA Air Force, MN Navy, MR Army, CG Coast Guard. Independent of facility_use_code. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "ownership_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of ownership_type_code."
+    },
+    {
+      "name": "facility_use_code",
+      "type": "string",
+      "description": "Facility use: PU open to the public, PR private. A public-use facility may be privately owned and the reverse. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "facility_use_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of facility_use_code."
+    },
+    {
+      "name": "arpt_status",
+      "type": "string",
+      "description": "Status: O operational, CI closed indefinitely, CP closed permanently. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "arpt_status_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of arpt_status."
+    },
+    {
+      "name": "elev",
+      "type": "float64",
+      "description": "Airport elevation in feet above mean sea level, to a tenth of a foot. Source column `ELEV`. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "tpa",
+      "type": "int32",
+      "description": "Traffic pattern altitude in feet above mean sea level; null where not published. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "acreage",
+      "type": "int32",
+      "description": "Airport area in acres; null where not published. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "twr_type_code",
+      "type": "string",
+      "description": "Air traffic control tower type: ATCT, NON-ATCT (no tower), ATCT-A/C, ATCT-RAPCON, ATCT-RATCF, ATCT-TRACON, TRACON. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "twr_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of twr_type_code."
+    },
+    {
+      "name": "far_139_type_code",
+      "type": "string",
+      "description": "Airport ARFF certification under 14 CFR Part 139: class I-IV and a letter, written with a space, such as `I B`. Letters A to E are the aircraft rescue and firefighting index of a full certificate; L is a limited certificate; null is not certificated. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "far_139_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text reading of far_139_type_code, for example 'Class I, ARFF index B (full certificate)'."
+    },
+    {
+      "name": "far_139_certificate",
+      "type": "string",
+      "description": "Derived. 'Full', 'Limited' or 'None', read from the letter of far_139_type_code."
+    },
+    {
+      "name": "far_139_class",
+      "type": "string",
+      "description": "Derived. The Part 139 class of far_139_type_code: 'I', 'II', 'III' or 'IV'; null where not certificated."
+    },
+    {
+      "name": "far_139_carrier_ser_code",
+      "type": "string",
+      "description": "Part 139 carrier service code: S scheduled air carrier service, U none. Null where not certificated. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "far_139_carrier_ser_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of far_139_carrier_ser_code."
+    },
+    {
+      "name": "nasp_code",
+      "type": "string",
+      "description": "NPIAS/federal agreements code: one to seven single-character codes (N NPIAS, G grant agreements, and others), or NONE. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "nasp_desc",
+      "type": "string",
+      "description": "Derived. The meaning of every character of nasp_code, joined with '; '."
+    },
+    {
+      "name": "in_npias_code",
+      "type": "boolean",
+      "description": "Derived. True where nasp_code contains N (the facility is flagged as part of the National Plan of Integrated Airport Systems in NASR). Compare in_npias_list, which comes from the NPIAS Appendix A workbook."
+    },
+    {
+      "name": "asp_anlys_dtrm_code",
+      "type": "string",
+      "description": "Airport airspace analysis determination: CONDL, NOT ANALYZED, NO OBJECTION, OBJECTIONABLE. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "asp_anlys_dtrm_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of asp_anlys_dtrm_code."
+    },
+    {
+      "name": "cust_flag",
+      "type": "boolean",
+      "description": "True where the Department of Homeland Security has designated the facility an international airport of entry for Customs. Source Y/N/blank stored as true/false/null. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "joint_use_flag",
+      "type": "boolean",
+      "description": "True where a military/civil joint-use agreement allows civil operations at a military airport. Source Y/N/blank stored as true/false/null. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "mil_lndg_flag",
+      "type": "boolean",
+      "description": "True where the airport has an agreement granting landing rights to the military. Source Y/N/blank stored as true/false/null. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "lndg_fee_flag",
+      "type": "boolean",
+      "description": "True where a landing fee is charged to non-commercial users. Source Y/N/blank stored as true/false/null. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "medical_use_flag",
+      "type": "boolean",
+      "description": "True where the facility is used for medical purposes. Source Y/N/blank stored as true/false/null. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "fuel_types",
+      "type": "string",
+      "description": "Fuel types available for public use, comma-separated codes such as `100LL,A`. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "fuel_types_desc",
+      "type": "string",
+      "description": "Derived. Each code of fuel_types expanded, joined with '; '. A code not in the layout's list is left as written."
+    },
+    {
+      "name": "arpt_psn_source",
+      "type": "string",
+      "description": "Who supplied the airport reference point position (OWNER, 3RD PARTY SURVEY, FAA-EST IMAGERY, and so on). The layout PDF names the field but gives no code list, so the values are as published. Null for a share of facilities."
+    },
+    {
+      "name": "position_src_date",
+      "type": "date",
+      "description": "Date of the position source (source text YYYY/MM/DD). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "activation_date",
+      "type": "string",
+      "description": "Month the facility was added to the FAA airport database, text `YYYY/MM`; only given for facilities opened since 1981. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "eff_date",
+      "type": "date",
+      "description": "Effective date of the NASR cycle this row comes from (source text YYYY/MM/DD). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "in_npias_list",
+      "type": "boolean",
+      "description": "Derived. True where arpt_id appears in the NPIAS 2025-2029 Appendix A workbook ([FAA](https://www.faa.gov/airports/planning_capacity/npias/current)), joined on arpt_id = LocID. False for every other facility. See the README for the match counts."
+    },
+    {
+      "name": "npias_svc_lvl",
+      "type": "string",
+      "description": "From NPIAS Appendix A column 'Svc Lvl (FY25)': P commercial service primary, CS commercial service nonprimary, R reliever, GA general aviation. Null where not in the list."
+    },
+    {
+      "name": "npias_svc_lvl_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of npias_svc_lvl."
+    },
+    {
+      "name": "npias_hub",
+      "type": "string",
+      "description": "From NPIAS Appendix A column 'Hub (FY25)': L large, M medium, S small, N nonhub; given only for primary commercial service airports. Hub class uses CY2023 enplanements."
+    },
+    {
+      "name": "npias_hub_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of npias_hub."
+    },
+    {
+      "name": "npias_role",
+      "type": "string",
+      "description": "From NPIAS Appendix A column 'Role (FY25)': National, Regional, Local, Basic or Unclassified; given only for nonprimary airports."
+    },
+    {
+      "name": "npias_category",
+      "type": "string",
+      "description": "Derived. One label per NPIAS airport for styling: 'Large hub', 'Medium hub', 'Small hub', 'Nonhub primary', 'Nonprimary commercial service', 'Reliever', then the role (National, Regional, Local, Basic, Unclassified) for general aviation airports, and 'Not in NPIAS' for everything else."
+    },
+    {
+      "name": "npias_enplaned_cy23",
+      "type": "int64",
+      "description": "From NPIAS Appendix A column 'Enplaned (CY23/FY25)': passenger boardings in calendar 2023, which the plan uses to set hub class."
+    },
+    {
+      "name": "npias_based_aircraft",
+      "type": "int32",
+      "description": "From NPIAS Appendix A column 'Based Aircraft (FY25)'."
+    },
+    {
+      "name": "cy2025_enplanements",
+      "type": "int64",
+      "description": "Passenger boardings in calendar 2025, from the FAA's [CY2025 enplanement workbook](https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger) (all airports sheet), joined on arpt_id = Locid. Null for the airports the workbook does not list."
+    },
+    {
+      "name": "cy2024_enplanements",
+      "type": "int64",
+      "description": "Passenger boardings in calendar 2024, same workbook and join."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. The `id` of the matching row in the OurAirports airports collection, or null where no row matches. Rule: (1) OurAirports local_code = arpt_id; else (2) ident = icao_id; (3) gps_code = icao_id; (4) ident = arpt_id; every rule only where the two points lie within 1 degree of each other in both axes. Duplicates are broken by rule, then not-closed, then nearest point. See ourairports_match_rule."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. The `ident` of the matched OurAirports row (the key in its web URL), null where unmatched."
+    },
+    {
+      "name": "ourairports_match_rule",
+      "type": "string",
+      "description": "Derived. Which rule matched: 'local_code = arpt_id', 'ident = icao_id', 'gps_code = icao_id', 'ident = arpt_id'; null where unmatched."
+    },
+    {
+      "name": "ourairports_dist_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in kilometres between this point and the matched OurAirports point; a large value flags a bad match or a position that one of the two sources has wrong."
+    },
+    {
+      "name": "tile_rank",
+      "type": "int32",
+      "description": "Derived. Drawing priority used to build the tiles: 7 large hub, 6 medium hub, 5 small hub, 4 nonhub primary, 3 any other NPIAS airport, 2 other public-use facility, 1 everything else."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84) from the source columns LONG_DECIMAL and LAT_DECIMAL (longitudes above 180, if any, would be shifted by -360), which are dropped from this file."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./us-faa-airports.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FAA NASR landing facilities, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1504126,
+      "file:checksum": "122073424708a22e087b9418d0be39f8f334d77370432598e7a13b9e2d64906769bc",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 19451
+    },
+    "pmtiles": {
+      "href": "./us-faa-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FAA NASR landing facilities, PMTiles (layer: us-faa-airports)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 9633681,
+      "file:checksum": "1220746dfaa0ec9190acf927591ce05888db4a4f1618734e1ea6379278d55368a785",
+      "pmtiles:layers": [
+        "us-faa-airports"
+      ]
+    },
+    "style-site-type": {
+      "href": "./styles/site-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Facility type",
+      "description": "FAA facility type: navy airports, coral heliports, teal seaplane bases, yellow gliderports, mauve ultralight parks and orange balloonports. NPIAS airports are drawn larger and on top; closed facilities are faded.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3032,
+      "file:checksum": "1220d3c6b10c3564aa5da08461a5bb33992562ffd1f579f7e4904adeebc074b08e7f"
+    },
+    "style-public-private-use": {
+      "href": "./styles/public-private-use.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Public or private use",
+      "description": "Pink facilities are open to the public, slate-blue ones are private use. Public-use facilities are drawn on top.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1746,
+      "file:checksum": "12204b8ddf43a042bfb1e76d02154fead77f22628fa816acacedb0196ac93e1f0b56"
+    },
+    "style-npias-category": {
+      "href": "./styles/npias-category.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "NPIAS role and hub size",
+      "description": "Viridis ramp from purple large hubs through nonhub, reliever, National, Regional and Local to yellow Basic airports; facilities outside the National Plan of Integrated Airport Systems are pale grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3684,
+      "file:checksum": "122056b520cc205108537dc213c574f464cdc4864b662c8346abbcd089abdf59a0d7"
+    },
+    "style-enplanements": {
+      "href": "./styles/enplanements.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Passenger boardings, CY2025",
+      "description": "Blue-to-green steps by 2025 enplanements: 1-9,999, 10,000-99,999, 100,000-999,999, 1 million to 4.99 million, 5 million to 19.99 million and 20 million or more. Facilities with no enplanements are a faint grey layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3439,
+      "file:checksum": "122031cb503f51ac6b9ae8423c25e43d36ef0dbfdcbfcf675eb2c33bb445f353dbf9"
+    },
+    "style-ownership": {
+      "href": "./styles/ownership.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Ownership",
+      "description": "Green public, mauve private, bright blue Air Force, navy Navy, brown Army and red Coast Guard ownership.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2119,
+      "file:checksum": "1220f5b0361a277b1a309563688181c4a37381069c95c04fc61730f8fdd79ff428a2"
+    },
+    "style-part-139": {
+      "href": "./styles/part-139.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Part 139 certificate class",
+      "description": "Airports certificated under 14 CFR Part 139 by class: amber class I, orange class II, red class III and dark maroon class IV (the larger the class, the larger the aircraft served); everything else is a small grey dot.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3497,
+      "file:checksum": "1220606918a978e363658ea94ed75e6662fba41794f767781c4d73b22b98e35f0a63"
+    },
+    "style-control-tower": {
+      "href": "./styles/control-tower.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Control tower type",
+      "description": "Towered airports by type: dark red tower, red tower with TRACON, orange tower with approach control, bright blue Air Force RAPCON, navy Navy RATCF; airports without a tower are a small grey layer.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3742,
+      "file:checksum": "1220803223189096036b25f194f8935b86bda327695538c1a546c0c3cbe37036c337"
+    },
+    "style-status": {
+      "href": "./styles/status.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Closed facilities",
+      "description": "Orange facilities are closed indefinitely and red ones closed permanently; operational facilities are a faint grey layer underneath.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2512,
+      "file:checksum": "1220fcff06a2311f3aa64818059ddaeef3a84b8a1a86b99636f71b11d976a8a04ff4"
+    },
+    "style-commercial-airports-labelled": {
+      "href": "./styles/commercial-airports-labelled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Primary airports with codes",
+      "description": "Only airports with scheduled-service hub classes (large, medium, small, nonhub), coloured as in the NPIAS style and labelled with the ICAO or FAA code from zoom 4 and the name from zoom 8.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4896,
+      "file:checksum": "1220933e4486ee9e78977e00d2d5a8c91ec663b263c4ec65c754859428268e636ba0"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 304341,
+      "file:checksum": "12202a6e3e6fe5c8ef630efb1da1a732e6ff1f0aa4d392b3843e537a1961ac17abc0"
+    },
+    "source-apt-csv-zip": {
+      "href": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_APT_CSV.zip",
+      "type": "application/zip",
+      "title": "APT CSV bundle, NASR cycle 2026-11-26 (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-nasr-readme": {
+      "href": "https://nfdc.faa.gov/webContent/28DaySub/2026-11-26/README.txt",
+      "type": "text/plain",
+      "title": "NASR subscription README for this cycle",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-npias-xlsx": {
+      "href": "https://www.faa.gov/sites/faa.gov/files/airports/planning_capacity/npias/current/ARP-NPIAS-2025-2029-AppendixA.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "NPIAS 2025-2029 Appendix A workbook (original, joined on arpt_id = LocID)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-enplanements-xlsx": {
+      "href": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger/arp-cy2025-all-enplanements.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "FAA CY2025 all-airport enplanements workbook (original, joined on arpt_id = Locid)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-airports/collection.json",
+      "type": "application/json",
+      "title": "Airports and landing facilities (FAA NASR)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/us-faa-airports.png",
+      "type": "image/png",
+      "title": "Airports and landing facilities (FAA NASR) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/",
+      "type": "text/html",
+      "title": "FAA NASR 28-Day Subscription (APT CSV files) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.law.cornell.edu/uscode/text/17/105",
+      "type": "text/html",
+      "title": "Public domain (work of the US Government, 17 U.S.C. § 105)"
+    },
+    {
+      "rel": "related",
+      "href": "https://geodata.bts.gov/datasets/usdot::aviation-facilities",
+      "type": "text/html",
+      "title": "BTS NTAD Aviation Facilities (a republication of the same NASR table)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./us-faa-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FAA NASR landing facilities, PMTiles (layer: us-faa-airports)",
+      "pmtiles:layers": [
+        "us-faa-airports"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-airports/collection.json",
+      "type": "text/html",
+      "title": "Airports and landing facilities (FAA NASR) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "NASR cycle effective 2026-11-26",
+  "airports:nasr_cycle": "2026-11-26"
+}

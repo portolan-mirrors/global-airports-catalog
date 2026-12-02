@@ -1,0 +1,355 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "derived/source-gaps",
+  "title": "Source gaps: airports missing from OurAirports or OpenStreetMap",
+  "description": "Where the open sources disagree: 14,753 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "airports",
+    "crosswalk",
+    "conflation",
+    "data quality",
+    "OurAirports",
+    "OpenStreetMap",
+    "derived"
+  ],
+  "providers": [
+    {
+      "name": "OurAirports",
+      "description": "Producer of the spine every record is matched to.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ourairports.com/"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "description": "Producers of the OpenStreetMap aerodromes linked here.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "name": "Federal Aviation Administration",
+      "description": "Producer of the NASR airport register linked here.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
+    },
+    {
+      "name": "National and humanitarian producers listed in the README",
+      "description": "IGN, FOCA, Kadaster, Argentina Ministerio de Transporte, GeoBC, WA Department of Transport, WFP/UNHAS, MAF and others: see each source collection.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog/tree/main/docs/research"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Portolan Mirrors global airports crosswalk; contains OurAirports (public domain), FAA NASR (public domain), © OpenStreetMap contributors (ODbL), IGN BD TOPO (Licence Ouverte), FOCA, Kadaster, Argentina Ministerio de Transporte (CC BY 4.0), Open Government Licence – British Columbia, WA Department of Transport (CC BY 3.0 AU), HDX contributors (CC BY), Wikidata (CC0), Natural Earth",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.5,
+          -89.998,
+          179.354668,
+          81.823025
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:53:17Z",
+  "table:row_count": 49362,
+  "table:columns": [
+    {
+      "name": "gap",
+      "type": "string",
+      "description": "Derived. 'not in OurAirports' or 'not in OpenStreetMap'."
+    },
+    {
+      "name": "entity_id",
+      "type": "string",
+      "description": "Crosswalk entity_id."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Name, as in the crosswalk."
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "description": "For 'not in OurAirports', the candidate's type in its source's vocabulary; for 'not in OpenStreetMap', the OurAirports type."
+    },
+    {
+      "name": "iso_country",
+      "type": "string",
+      "description": "OurAirports iso_country (null for candidates)."
+    },
+    {
+      "name": "icao_code",
+      "type": "string",
+      "description": "As in the crosswalk."
+    },
+    {
+      "name": "iata_code",
+      "type": "string",
+      "description": "As in the crosswalk."
+    },
+    {
+      "name": "found_in",
+      "type": "list<string>",
+      "description": "Source collections that have this airport (OurAirports not listed)."
+    },
+    {
+      "name": "found_in_count",
+      "type": "int64",
+      "description": "len(found_in)."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "OurAirports type (gap 'not in OpenStreetMap')."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "OurAirports id (gap 'not in OpenStreetMap')."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "OurAirports ident (gap 'not in OpenStreetMap')."
+    },
+    {
+      "name": "records",
+      "type": "list<struct>",
+      "description": "Source records behind the row, as in the crosswalk."
+    },
+    {
+      "name": "first_source",
+      "type": "string",
+      "description": "Derived. found_in[1] (for map styles)."
+    },
+    {
+      "name": "has_code",
+      "type": "string",
+      "description": "Derived. 'coded' if an ICAO or IATA code is present, else 'no code' (for map styles)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point, as in the crosswalk."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./source-gaps.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Source gaps: airports missing from OurAirports or OpenStreetMap, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2743739,
+      "file:checksum": "1220ddbf1792d038af77fb332088e3c8979e1bcae32c1492e2e0347e0df7f550fbc9",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 49362
+    },
+    "pmtiles": {
+      "href": "./source-gaps.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Source gaps: airports missing from OurAirports or OpenStreetMap, PMTiles (layer: source-gaps)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 12698359,
+      "file:checksum": "12204984d47e2cffaff4d05864c98a1cbcee310e93ba2b43057ca3c0e724cae67e83",
+      "pmtiles:layers": [
+        "source-gaps"
+      ]
+    },
+    "style-gap-type": {
+      "href": "./styles/gap-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Which source is missing the airport",
+      "description": "Orange points are airports other sources know but OurAirports does not; purple points are open OurAirports airports with no OpenStreetMap aerodrome linked.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1599,
+      "file:checksum": "1220dc56e58f8148799bf3e4fcc8a1f660dbd650a8a68d5ddb00f9a61fef22e8fa6e"
+    },
+    "style-corroboration": {
+      "href": "./styles/corroboration.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Missing from OurAirports: how many sources agree",
+      "description": "Only the airports missing from OurAirports, light to dark by how many independent sources have them: 1, 2, 3, 4 or more. Several sources agreeing makes a real gap likely.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1857,
+      "file:checksum": "1220febe844082a40a408d659b1470f49a8374ac32c9aeebf91b97e1289b372a77c8"
+    },
+    "style-missing-from-osm-by-type": {
+      "href": "./styles/missing-from-osm-by-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Missing from OpenStreetMap, by OurAirports type",
+      "description": "Only the OurAirports airports with no OpenStreetMap aerodrome, coloured by OurAirports type: red large, orange medium, blue small, green seaplane base, purple heliport.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2056,
+      "file:checksum": "122006549af2d266ffa59228847edf29d584ba69c3d9af11499d1e8b94fb35e9ec80"
+    },
+    "style-missing-from-ourairports-by-source": {
+      "href": "./styles/missing-from-ourairports-by-source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Missing from OurAirports, by first source",
+      "description": "Only the airports missing from OurAirports, coloured by the first source (alphabetically) that has them.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2568,
+      "file:checksum": "12208ca0d5b54210d1e45d25c57a79352ce034677300cfef86be2792b2cda48956be"
+    },
+    "style-with-codes": {
+      "href": "./styles/with-codes.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Gaps that carry an ICAO or IATA code",
+      "description": "Gaps whose record carries an ICAO or IATA code, by gap type; coded airports missing from a source are the most surprising gaps. Others are grey context.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2206,
+      "file:checksum": "12203f8fd3fb742a028e894df67eba18eafd1a3f542c0e395c681ed1846eecde0a09"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 222432,
+      "file:checksum": "12204c044f7162e740c4d09af81078a16d73c651d09063ea7804046840ebaa10fbad"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Derived: cross-source products"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/collection.json",
+      "type": "application/json",
+      "title": "Source gaps: airports missing from OurAirports or OpenStreetMap"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/source-gaps.png",
+      "type": "image/png",
+      "title": "Source gaps: airports missing from OurAirports or OpenStreetMap icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Computed from every source collection in this catalog (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Database License 1.0"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./source-gaps.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Source gaps: airports missing from OurAirports or OpenStreetMap, PMTiles (layer: source-gaps)",
+      "pmtiles:layers": [
+        "source-gaps"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/collection.json",
+      "type": "text/html",
+      "title": "Source gaps: airports missing from OurAirports or OpenStreetMap in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry"
+}

@@ -1,0 +1,151 @@
+{
+  "version": 8,
+  "name": "Airport elevation",
+  "metadata": {
+    "portolan:collection": "ourairports/airports"
+  },
+  "sources": {
+    "airports": {
+      "type": "vector",
+      "url": "pmtiles://../airports.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "elevation",
+      "type": "circle",
+      "source": "airports",
+      "source-layer": "airports",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "elevation_m"
+          ],
+          "#4eb3d3",
+          0,
+          "#e5f5e0",
+          250,
+          "#c7e9c0",
+          500,
+          "#a1d99b",
+          1000,
+          "#d9c38c",
+          2000,
+          "#b5835a",
+          3000,
+          "#8c510a",
+          4000,
+          "#543005"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.6,
+          9,
+          4.2,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "elevation_m"
+          ],
+          "rgba(20,20,20,0.6)",
+          0,
+          "rgba(20,20,20,0.6)",
+          250,
+          "rgba(20,20,20,0.6)",
+          500,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(20,20,20,0.6)",
+          2000,
+          "rgba(20,20,20,0.6)",
+          3000,
+          "rgba(255,255,255,0.85)",
+          4000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "elevation_m"
+        ]
+      },
+      "filter": [
+        "has",
+        "elevation_m"
+      ]
+    },
+    {
+      "id": "context",
+      "type": "circle",
+      "source": "airports",
+      "source-layer": "airports",
+      "paint": {
+        "circle-color": "#bdbdbd",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.8,
+          6,
+          1.6,
+          10,
+          3
+        ],
+        "circle-opacity": 0.45
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "type_rank"
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "elevation_m"
+        ]
+      ]
+    }
+  ]
+}

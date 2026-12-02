@@ -1,0 +1,115 @@
+{
+  "version": 8,
+  "name": "Natural Earth airports by type",
+  "metadata": {
+    "portolan:collection": "reference/natural-earth-airports"
+  },
+  "sources": {
+    "natural-earth-airports": {
+      "type": "vector",
+      "url": "pmtiles://../natural-earth-airports.pmtiles",
+      "attribution": "Made with Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "type",
+      "type": "circle",
+      "source": "natural-earth-airports",
+      "source-layer": "natural-earth-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "major",
+          "#1b7837",
+          "major and military",
+          "#5aae61",
+          "mid",
+          "#2d7f9d",
+          "mid and military",
+          "#80b1d3",
+          "military",
+          "#8c510a",
+          "military major",
+          "#bf812d",
+          "military mid",
+          "#dfc27d",
+          "small",
+          "#e7298a",
+          "spaceport",
+          "#762a83",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.2,
+          4,
+          3.6,
+          8,
+          6
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "major",
+          "rgba(255,255,255,0.85)",
+          "major and military",
+          "rgba(20,20,20,0.6)",
+          "mid",
+          "rgba(20,20,20,0.6)",
+          "mid and military",
+          "rgba(20,20,20,0.6)",
+          "military",
+          "rgba(255,255,255,0.85)",
+          "military major",
+          "rgba(20,20,20,0.6)",
+          "military mid",
+          "rgba(20,20,20,0.6)",
+          "small",
+          "rgba(20,20,20,0.6)",
+          "spaceport",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "draw_priority"
+        ]
+      }
+    }
+  ]
+}

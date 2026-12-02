@@ -1,0 +1,46 @@
+{
+  "version": 8,
+  "name": "Runway airports within 50 km",
+  "metadata": {
+    "portolan:collection": "derived/airport-access"
+  },
+  "sources": {
+    "airport-access": {
+      "type": "vector",
+      "url": "pmtiles://../airport-access.pmtiles",
+      "attribution": "Derived from OurAirports and Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "cells",
+      "type": "fill",
+      "source": "airport-access",
+      "source-layer": "airport-access",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "airports_within_50km"
+          ],
+          "#f0f0f0",
+          1,
+          "#d4b9da",
+          2,
+          "#c994c7",
+          5,
+          "#df65b0",
+          10,
+          "#e7298a",
+          25,
+          "#ce1256",
+          50,
+          "#67001f"
+        ],
+        "fill-opacity": 0.78,
+        "fill-outline-color": "rgba(0,0,0,0)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "collections": [
+    {
+      "id": "airport-access",
+      "group": "derived",
+      "built": true,
+      "source_cache": "derived",
+      "source_name": "Computed from OurAirports airports (this catalog)",
+      "source_page": "https://ourairports.com/data/",
+      "license": "other",
+      "license_title": "Public domain (derived only from public-domain OurAirports data)",
+      "license_url": "https://ourairports.com/data/",
+      "license_note": "Computed by this catalog from OurAirports, which is public domain, and Natural Earth land polygons, which are public domain. No share-alike or attribution obligation is inherited; credit to OurAirports and Natural Earth is appreciated.",
+      "attribution": "Derived from OurAirports (public domain) and Natural Earth (public domain) by Portolan Mirrors",
+      "citation": "Portolan Mirrors. Distance to the nearest airport, H3 resolution 5 grid, derived from OurAirports. https://github.com/portolan-mirrors/global-airports-catalog",
+      "providers": [
+        {
+          "name": "OurAirports",
+          "description": "Producer of the airport points every distance is measured to.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://ourairports.com/"
+        },
+        {
+          "name": "Natural Earth",
+          "description": "Producer of the 1:50m land polygons that define which cells are on land.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://www.naturalearthdata.com/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-airports-csv",
+          "href": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+          "type": "text/csv",
+          "title": "airports.csv, OurAirports nightly dump (input)"
+        },
+        {
+          "key": "source-ne-land",
+          "href": "https://naciscdn.org/naturalearth/50m/physical/ne_50m_land.zip",
+          "type": "application/zip",
+          "title": "Natural Earth 1:50m land polygons (input)"
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://h3geo.org/docs/core-library/restable/",
+          "type": "text/html",
+          "title": "H3 cell areas by resolution"
+        }
+      ]
+    },
+    {
+      "group": "derived",
+      "built": true,
+      "source_cache": "derived",
+      "source_name": "Computed from every source collection in this catalog",
+      "source_page": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "license": "ODbL-1.0",
+      "license_title": "Open Database License 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "This collection combines every source in the catalog, including OpenStreetMap (ODbL 1.0), so it is a derived database under the ODbL and is offered under the ODbL. The attribution and licence terms of every input also apply: OurAirports (public domain), FAA NASR (public domain), OpenStreetMap contributors (ODbL), IGN BD TOPO (Licence Ouverte 2.0), Swiss FOCA (open use, source must be provided), Kadaster/PDOK (Public Domain Mark), Argentina Ministerio de Transporte (CC BY 4.0), Province of British Columbia (Open Government Licence – British Columbia), Western Australia Department of Transport (CC BY 3.0 AU), the HDX humanitarian datasets (CC BY / CC0), and, where present, Wikidata (CC0) and Natural Earth (public domain). The README lists the required attribution for each.",
+      "attribution": "Portolan Mirrors global airports crosswalk; contains OurAirports (public domain), FAA NASR (public domain), © OpenStreetMap contributors (ODbL), IGN BD TOPO (Licence Ouverte), FOCA, Kadaster, Argentina Ministerio de Transporte (CC BY 4.0), Open Government Licence – British Columbia, WA Department of Transport (CC BY 3.0 AU), HDX contributors (CC BY), Wikidata (CC0), Natural Earth",
+      "providers": [
+        {
+          "name": "OurAirports",
+          "description": "Producer of the spine every record is matched to.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://ourairports.com/"
+        },
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Producers of the OpenStreetMap aerodromes linked here.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "name": "Federal Aviation Administration",
+          "description": "Producer of the NASR airport register linked here.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
+        },
+        {
+          "name": "National and humanitarian producers listed in the README",
+          "description": "IGN, FOCA, Kadaster, Argentina Ministerio de Transporte, GeoBC, WA Department of Transport, WFP/UNHAS, MAF and others: see each source collection.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://github.com/portolan-mirrors/global-airports-catalog/tree/main/docs/research"
+        }
+      ],
+      "id": "airport-crosswalk",
+      "citation": "Portolan Mirrors. Global airport crosswalk across OurAirports, OpenStreetMap, national registers and reference datasets. https://github.com/portolan-mirrors/global-airports-catalog"
+    },
+    {
+      "group": "derived",
+      "built": true,
+      "source_cache": "derived",
+      "source_name": "Computed from every source collection in this catalog",
+      "source_page": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "license": "ODbL-1.0",
+      "license_title": "Open Database License 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_note": "This collection combines every source in the catalog, including OpenStreetMap (ODbL 1.0), so it is a derived database under the ODbL and is offered under the ODbL. The attribution and licence terms of every input also apply: OurAirports (public domain), FAA NASR (public domain), OpenStreetMap contributors (ODbL), IGN BD TOPO (Licence Ouverte 2.0), Swiss FOCA (open use, source must be provided), Kadaster/PDOK (Public Domain Mark), Argentina Ministerio de Transporte (CC BY 4.0), Province of British Columbia (Open Government Licence – British Columbia), Western Australia Department of Transport (CC BY 3.0 AU), the HDX humanitarian datasets (CC BY / CC0), and, where present, Wikidata (CC0) and Natural Earth (public domain). The README lists the required attribution for each.",
+      "attribution": "Portolan Mirrors global airports crosswalk; contains OurAirports (public domain), FAA NASR (public domain), © OpenStreetMap contributors (ODbL), IGN BD TOPO (Licence Ouverte), FOCA, Kadaster, Argentina Ministerio de Transporte (CC BY 4.0), Open Government Licence – British Columbia, WA Department of Transport (CC BY 3.0 AU), HDX contributors (CC BY), Wikidata (CC0), Natural Earth",
+      "providers": [
+        {
+          "name": "OurAirports",
+          "description": "Producer of the spine every record is matched to.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://ourairports.com/"
+        },
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Producers of the OpenStreetMap aerodromes linked here.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "name": "Federal Aviation Administration",
+          "description": "Producer of the NASR airport register linked here.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
+        },
+        {
+          "name": "National and humanitarian producers listed in the README",
+          "description": "IGN, FOCA, Kadaster, Argentina Ministerio de Transporte, GeoBC, WA Department of Transport, WFP/UNHAS, MAF and others: see each source collection.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://github.com/portolan-mirrors/global-airports-catalog/tree/main/docs/research"
+        }
+      ],
+      "id": "source-gaps",
+      "citation": "Portolan Mirrors. Airports found in one open source but missing from another. https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ]
+}

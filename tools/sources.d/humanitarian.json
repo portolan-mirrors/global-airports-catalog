@@ -1,0 +1,522 @@
+{
+  "collections": [
+    {
+      "id": "humanitarian-airstrips",
+      "group": "national",
+      "built": true,
+      "source_cache": "humanitarian-hdx",
+      "source_name": "Humanitarian Data Exchange (HDX): MAF, WFP, UNHAS and Logistics Cluster airstrip datasets",
+      "source_page": "https://data.humdata.org/",
+      "license": "other",
+      "license_title": "Per dataset: CC BY (7 datasets) and Public Domain / CC0 (1 dataset), as stated on HDX",
+      "license_url": "http://www.opendefinition.org/licenses/cc-by",
+      "license_note": "Per dataset, as shown on each dataset's HDX page and read from the HDX API at build time: CC BY ('Creative Commons Attribution International (CC BY)', HDX licence id cc-by) for papua-new-guinea-airports, somalia-airports, nepal-airport-and-humanitarian-staging-area-has, ethiopian-airdromes, south-sudan-airstrips, unhas-airport-locations and syrian-arab-republic-airports; 'Public Domain / No restrictions (CC0)' (id other-pd-nr) for haiti_airports_updated. HDX gives no licence text, no version and no credit wording for any of them; CC BY requires credit to the producer, so credit the producer named in each row's `source_org` and name the Humanitarian Data Exchange. Datasets with a non-open HDX licence were left out (see the sources assessed table). STAC has no identifier for a mix of licences, so `license` is `other`.",
+      "attribution": "Credit each row's producer (source_org: MAF, WFP, UNHAS, Logistics Cluster, CAAN or partners) and the Humanitarian Data Exchange (https://data.humdata.org/); CC BY, except the Haiti dataset (CC0).",
+      "citation": "Mission Aviation Fellowship; World Food Programme; UN Humanitarian Air Service; Logistics Cluster; Civil Aviation Authority of Nepal and others, airstrip datasets on the Humanitarian Data Exchange (OCHA), https://data.humdata.org/, downloaded 2026-12-02; dataset-by-dataset sources are listed in the collection README.",
+      "release": "HDX dataset versions of the download date; per-dataset HDX metadata dates are in the README",
+      "providers": [
+        {
+          "name": "Mission Aviation Fellowship (MAF)",
+          "description": "Christian aviation organisation that flies to remote airstrips in Papua New Guinea. Producer of the airstrip locations and status list ('Data from MAF as of September 2022', the READ ME sheet of the HDX resource).",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://papuanewguinea.mafint.org/"
+        },
+        {
+          "name": "UN in Papua New Guinea",
+          "description": "HDX organisation that published the PNG airstrip dataset and chose its CC BY licence.",
+          "roles": [
+            "licensor"
+          ],
+          "url": "https://data.humdata.org/organization/unpng"
+        },
+        {
+          "name": "World Food Programme (WFP)",
+          "description": "Producer named in the HDX Source field of the Somalia airport dataset and, with UNHAS, the Logistics Cluster or CAAN, of the Ethiopian, South Sudan and Nepal ones.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://www.wfp.org/"
+        },
+        {
+          "name": "UN Humanitarian Air Service (UNHAS)",
+          "description": "Air service managed by WFP. HDX publisher and producer of the global UNHAS airport location list; named with WFP as producer of the South Sudan list.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.wfp.org/unhas"
+        },
+        {
+          "name": "Logistics Cluster",
+          "description": "Global coordination body for humanitarian logistics, led by WFP. Named in the HDX Source field of the Syria airports and, with WFP Ethiopia, of the Ethiopian airdromes.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://logcluster.org/"
+        },
+        {
+          "name": "Civil Aviation Authority of Nepal (CAAN)",
+          "description": "Named with WFP in the HDX Source field of the Nepal airport dataset ('Civil Aviation Authority of Nepal and WFP').",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://data.humdata.org/dataset/nepal-airport-and-humanitarian-staging-area-has"
+        },
+        {
+          "name": "Humanitarian partners (Haiti)",
+          "description": "The HDX Source field of the Haiti dataset reads 'Humanitarian partners', which names no organisation; the HDX notes say the data are based on a WFP layer cross-checked with MAF Haiti and other layers.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://data.humdata.org/dataset/haiti_airports_updated"
+        },
+        {
+          "name": "OCHA Haiti",
+          "description": "HDX organisation that published the Haiti airports dataset and set its licence on HDX.",
+          "roles": [
+            "licensor"
+          ],
+          "url": "https://data.humdata.org/organization/ocha-haiti"
+        },
+        {
+          "name": "OCHA Somalia",
+          "description": "HDX organisation that published the Somalia airports dataset and set its licence on HDX.",
+          "roles": [
+            "licensor"
+          ],
+          "url": "https://data.humdata.org/organization/ocha-somalia"
+        },
+        {
+          "name": "OCHA Ethiopia",
+          "description": "HDX organisation that published the Ethiopian airdromes dataset and set its licence on HDX.",
+          "roles": [
+            "licensor"
+          ],
+          "url": "https://data.humdata.org/organization/ocha-ethiopia"
+        },
+        {
+          "name": "OCHA South Sudan",
+          "description": "HDX organisation that published the South Sudan airstrips dataset and set its licence on HDX.",
+          "roles": [
+            "licensor"
+          ],
+          "url": "https://data.humdata.org/organization/ocha-south-sudan"
+        },
+        {
+          "name": "OCHA Syria",
+          "description": "HDX organisation that published the Syria airports dataset and set its licence on HDX.",
+          "roles": [
+            "licensor"
+          ],
+          "url": "https://data.humdata.org/organization/ocha-rosc"
+        },
+        {
+          "name": "UN in Nepal",
+          "description": "HDX organisation that published the Nepal airports dataset and set its licence on HDX.",
+          "roles": [
+            "licensor"
+          ],
+          "url": "https://data.humdata.org/organization/nepal-unrchco"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-papua-new-guinea-airports-geojson",
+          "href": "https://data.humdata.org/dataset/bcff2af7-72cc-473d-8dbf-be28501287c1/resource/b2380bee-3718-4ade-9dfc-e119517a4bbb/download/maf_png_rural_airstrip_status_20222.geojson",
+          "type": "application/geo+json",
+          "title": "papua-new-guinea-airports: MAF_PNG_Rural_Airstrip_Status_20222.geojson (original)"
+        },
+        {
+          "key": "hdx-papua-new-guinea-airports",
+          "href": "https://data.humdata.org/dataset/papua-new-guinea-airports",
+          "type": "text/html",
+          "title": "HDX dataset page: papua-new-guinea-airports",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-somalia-airports-airport",
+          "href": "https://data.humdata.org/dataset/f44c8333-ace4-4efd-b5b3-8999aa75008b/resource/2b723706-fb4d-4dce-acdd-c728984f6220/download/som_airportst-2022.zip",
+          "type": "application/zip",
+          "title": "somalia-airports: SOM_Airport 2022.zip (original)"
+        },
+        {
+          "key": "source-somalia-airports-airstrip",
+          "href": "https://data.humdata.org/dataset/f44c8333-ace4-4efd-b5b3-8999aa75008b/resource/ea8adeed-7781-46e2-9017-83d238f07b60/download/somalia_airstrip.zip",
+          "type": "application/zip",
+          "title": "somalia-airports: Somalia_Airstrip.zip (original)"
+        },
+        {
+          "key": "hdx-somalia-airports",
+          "href": "https://data.humdata.org/dataset/somalia-airports",
+          "type": "text/html",
+          "title": "HDX dataset page: somalia-airports",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-haiti-airports-updated-airport",
+          "href": "https://data.humdata.org/dataset/e3594058-3737-4d68-a769-8ecf0e304599/resource/1cbfc56f-a72c-405a-b193-df7ef3a07e72/download/hti_airports_updated.zip",
+          "type": "application/zip",
+          "title": "haiti_airports_updated: hti_Airports (original)"
+        },
+        {
+          "key": "hdx-haiti-airports-updated",
+          "href": "https://data.humdata.org/dataset/haiti_airports_updated",
+          "type": "text/html",
+          "title": "HDX dataset page: haiti_airports_updated",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-nepal-airport-and-humanitarian-staging-area-has-airport",
+          "href": "https://data.humdata.org/dataset/228c2bb0-e5c8-4e9f-bbb7-c48e541142e0/resource/5404245d-aadb-43b8-b11b-157d0b263466/download/airport.zip",
+          "type": "application/zip",
+          "title": "nepal-airport-and-humanitarian-staging-area-has: Airport.zip (original)"
+        },
+        {
+          "key": "hdx-nepal-airport-and-humanitarian-staging-area-has",
+          "href": "https://data.humdata.org/dataset/nepal-airport-and-humanitarian-staging-area-has",
+          "type": "text/html",
+          "title": "HDX dataset page: nepal-airport-and-humanitarian-staging-area-has",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-ethiopian-airdromes-shp",
+          "href": "https://data.humdata.org/dataset/af9e6947-b3b9-4210-8336-d9d7dc1ed3e9/resource/bbfbf499-770e-41a9-9a62-d904a6b8a806/download/eth_airdromes.zip",
+          "type": "application/zip",
+          "title": "ethiopian-airdromes: ETH_Airdromes.zip (original)"
+        },
+        {
+          "key": "hdx-ethiopian-airdromes",
+          "href": "https://data.humdata.org/dataset/ethiopian-airdromes",
+          "type": "text/html",
+          "title": "HDX dataset page: ethiopian-airdromes",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-south-sudan-airstrips-xlsx",
+          "href": "https://data.humdata.org/dataset/bd2e7cdf-4e8a-4eac-be66-eb6a1560af76/resource/1c527848-d0e7-463a-81a4-a464ff4b9105/download/south-sudan_airstrips_wfp_unhas-2022.xlsx",
+          "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "title": "south-sudan-airstrips: South Sudan_airstrips.xlsx (original)"
+        },
+        {
+          "key": "hdx-south-sudan-airstrips",
+          "href": "https://data.humdata.org/dataset/south-sudan-airstrips",
+          "type": "text/html",
+          "title": "HDX dataset page: south-sudan-airstrips",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-unhas-airport-locations-xlsx",
+          "href": "https://data.humdata.org/dataset/31eb31dd-4ea6-4965-af3d-54f5337aee5c/resource/4538d74f-43ea-49f7-ad4e-1f08ac2a7e60/download/unhas_airports.xlsx",
+          "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "title": "unhas-airport-locations: unhas_airports.xlsx (original)"
+        },
+        {
+          "key": "hdx-unhas-airport-locations",
+          "href": "https://data.humdata.org/dataset/unhas-airport-locations",
+          "type": "text/html",
+          "title": "HDX dataset page: unhas-airport-locations",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-syrian-arab-republic-airports-shp",
+          "href": "https://data.humdata.org/dataset/635679c8-e193-418b-b0f1-5446fb980fb8/resource/46381960-b6b7-4032-b3a5-f832f19d63ad/download/syria_airports_nov2023.zip",
+          "type": "application/zip",
+          "title": "syrian-arab-republic-airports: Syria_Airports_Nov2023.zip (original)"
+        },
+        {
+          "key": "hdx-syrian-arab-republic-airports",
+          "href": "https://data.humdata.org/dataset/syrian-arab-republic-airports",
+          "type": "text/html",
+          "title": "HDX dataset page: syrian-arab-republic-airports",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://github.com/portolan-mirrors/global-airports-catalog/blob/main/docs/research/national-europe-asia-africa.md",
+          "type": "text/html",
+          "title": "Research dossier, section 8: humanitarian sources"
+        },
+        {
+          "rel": "related",
+          "href": "https://data.humdata.org/",
+          "type": "text/html",
+          "title": "Humanitarian Data Exchange (HDX)"
+        }
+      ]
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "papua-new-guinea-airports",
+      "url": "https://data.humdata.org/dataset/papua-new-guinea-airports",
+      "verdict": "include (national/humanitarian-airstrips)",
+      "reason": "HDX licence 'Creative Commons Attribution International (CC BY)'; Source 'UN in Papua New Guinea and Mission Aviation Fellowship'; the 2022 MAF airstrip status list (GeoJSON) is used."
+    },
+    {
+      "name": "papua-new-guinea-airports (resource PNG_airports_geocoded_2018.xlsx)",
+      "url": "https://data.humdata.org/dataset/papua-new-guinea-airports (resource PNG_airports_geocoded_2018.xlsx)",
+      "verdict": "exclude",
+      "reason": "Second resource of the PNG dataset, not read: its columns (ident, name, type with large_airport/medium_airport/small_airport, latitude_d, longitude_, elevation_, municipali) are those of OurAirports records, and the HDX caveat says a newer MAF dataset exists."
+    },
+    {
+      "name": "somalia-airports",
+      "url": "https://data.humdata.org/dataset/somalia-airports",
+      "verdict": "include (national/humanitarian-airstrips)",
+      "reason": "HDX licence CC BY; Source 'WFP'; the 35-point airport shapefile and the 58-point Somalia_Airstrip shapefile are used."
+    },
+    {
+      "name": "somalia-airports (resource Airport status data.xlsx)",
+      "url": "https://data.humdata.org/dataset/somalia-airports (resource Airport status data.xlsx)",
+      "verdict": "exclude",
+      "reason": "Third resource of the Somalia dataset, not read as points: a 32-row table of airport name, status and comment with no coordinates, and joining it to points by name would be invention."
+    },
+    {
+      "name": "haiti_airports_updated",
+      "url": "https://data.humdata.org/dataset/haiti_airports_updated",
+      "verdict": "include (national/humanitarian-airstrips)",
+      "reason": "HDX licence 'Public Domain / No restrictions (CC0)' (licence id other-pd-nr); Source 'Humanitarian partners'; notes say it is based on the WFP layer and cross-checked with OSM, Google Maps and MAF Haiti."
+    },
+    {
+      "name": "nepal-airport-and-humanitarian-staging-area-has",
+      "url": "https://data.humdata.org/dataset/nepal-airport-and-humanitarian-staging-area-has",
+      "verdict": "include (national/humanitarian-airstrips)",
+      "reason": "HDX licence CC BY; Source 'Civil Aviation Authority of Nepal and WFP'; the 47-point Airport shapefile is used."
+    },
+    {
+      "name": "nepal-airport-and-humanitarian-staging-area-has (resource HumanitarianStagingArea_HSA.zip)",
+      "url": "https://data.humdata.org/dataset/nepal-airport-and-humanitarian-staging-area-has (resource HumanitarianStagingArea_HSA.zip)",
+      "verdict": "exclude",
+      "reason": "Second resource of the Nepal dataset, not read: 12 humanitarian staging areas (depots with storage in tonnes), not airstrips."
+    },
+    {
+      "name": "ethiopian-airdromes",
+      "url": "https://data.humdata.org/dataset/ethiopian-airdromes",
+      "verdict": "include (national/humanitarian-airstrips)",
+      "reason": "HDX licence CC BY; Source 'Logistics Cluster, WFP Ethiopia'; the 37-point shapefile (EPSG:32637) is used; the CSV resource is the same table."
+    },
+    {
+      "name": "south-sudan-airstrips",
+      "url": "https://data.humdata.org/dataset/south-sudan-airstrips",
+      "verdict": "include (national/humanitarian-airstrips)",
+      "reason": "HDX licence CC BY; Source 'WFP/UNHAS South Sudan'; the Excel list is used, with degree-minute-second text coordinates parsed."
+    },
+    {
+      "name": "unhas-airport-locations",
+      "url": "https://data.humdata.org/dataset/unhas-airport-locations",
+      "verdict": "include (national/humanitarian-airstrips)",
+      "reason": "HDX licence CC BY; Source 'UNHAS' (publisher: UN Humanitarian Air Service); global list of UNHAS-served airports and airstrips; HDX caveat: 'The data is indicative and it can be used for reference only hence WFP/UNHAS can not guarantee its accuracy.'"
+    },
+    {
+      "name": "syrian-arab-republic-airports",
+      "url": "https://data.humdata.org/dataset/syrian-arab-republic-airports",
+      "verdict": "include (national/humanitarian-airstrips)",
+      "reason": "HDX licence CC BY; Source 'Logistics Cluster'; 5 airports (shapefile) with admin codes."
+    },
+    {
+      "name": "senegal_airports",
+      "url": "https://data.humdata.org/dataset/senegal_airports",
+      "verdict": "exclude",
+      "reason": "Licence CC BY, but the shapefile is an OurAirports export (fields ident, type, name, gps_code, iata_code, score, last_updat), so not independent."
+    },
+    {
+      "name": "ukraine-certified-airfields",
+      "url": "https://data.humdata.org/dataset/ukraine-certified-airfields",
+      "verdict": "exclude",
+      "reason": "Licence CC BY (State Aviation Administration of Ukraine, 6 July 2022), but the Excel list has no coordinates (admin pcodes only), so it cannot be points; a national register, not a humanitarian airstrip list."
+    },
+    {
+      "name": "philippines-airport-locations",
+      "url": "https://data.humdata.org/dataset/philippines-airport-locations",
+      "verdict": "exclude",
+      "reason": "Licence CC BY, but it is the national register of the Civil Aviation Authority of the Philippines (86 airports, January 2019), not a humanitarian airstrip dataset; candidate for a national collection."
+    },
+    {
+      "name": "kenya-airports",
+      "url": "https://data.humdata.org/dataset/kenya-airports",
+      "verdict": "exclude",
+      "reason": "Licence CC BY (American Red Cross), but the only resource is a Google Sheet link, not a stable file download, and it is a short list copied from the Kenya Airports Authority website (column Source), not an independent survey; the HDX organisation is marked inactive."
+    },
+    {
+      "name": "ports-and-airports-of-kinshasa_drc",
+      "url": "https://data.humdata.org/dataset/ports-and-airports-of-kinshasa_drc",
+      "verdict": "exclude",
+      "reason": "Licence CC BY (American Red Cross), but the shapefile holds 51 river ports and islands for Kinshasa and no airports."
+    },
+    {
+      "name": "ports-airports-crossings",
+      "url": "https://data.humdata.org/dataset/ports-airports-crossings",
+      "verdict": "exclude",
+      "reason": "Licence CC BY (OCHA oPt), but a 10-row mixed list of ports, border crossings and 2 international airports, not an airstrip dataset."
+    },
+    {
+      "name": "yemen-airports-and-seaports",
+      "url": "https://data.humdata.org/dataset/yemen-airports-and-seaports",
+      "verdict": "exclude",
+      "reason": "Licence CC BY-IGO. Not included: the Excel file (binary .xls, which needs a library this repository does not list) has a generic world-airports GIS layout (CNTRY_FIPS, RENDITION, -9999999 for no elevation) and HDX gives the Source as 'Multiple Sources (GoY/MoLA/CSO)', so its independence from NGA- or Esri-type layers is unproven. Open question for the maintainer."
+    },
+    {
+      "name": "myanmar-airport",
+      "url": "https://data.humdata.org/dataset/myanmar-airport",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': 'MIMU geospatial datasets cannot be used on online platform unless with prior written agreement from MIMU.' Data source named: Mission Aviation Fellowship International."
+    },
+    {
+      "name": "mimu-geonode-myanmar-airport",
+      "url": "https://data.humdata.org/dataset/mimu-geonode-myanmar-airport",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other' with the same MIMU terms as myanmar-airport (cannot be used on an online platform without prior written agreement)."
+    },
+    {
+      "name": "maldives-airports",
+      "url": "https://data.humdata.org/dataset/maldives-airports",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': 'Humanitarian use only'."
+    },
+    {
+      "name": "kenya-ports",
+      "url": "https://data.humdata.org/dataset/kenya-ports",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': legacy HDX 'Other' licence that points to the generic hrinfo terms page (https://data.humdata.org/about/license/legacy_hrinfo), which is not an open licence; not read as open. Contents: Kenyan airports and airstrips from WFP, last updated 2004."
+    },
+    {
+      "name": "sudan-aerodromes",
+      "url": "https://data.humdata.org/dataset/sudan-aerodromes",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': legacy HDX 'Other' licence that points to the generic hrinfo terms page (https://data.humdata.org/about/license/legacy_hrinfo), which is not an open licence; not read as open. Contents: relief airfields in Sudan (UNDP)."
+    },
+    {
+      "name": "mongolia-aerodromes",
+      "url": "https://data.humdata.org/dataset/mongolia-aerodromes",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': legacy HDX 'Other' licence that points to the generic hrinfo terms page (https://data.humdata.org/about/license/legacy_hrinfo), which is not an open licence; not read as open."
+    },
+    {
+      "name": "bangladesh-aerodromes",
+      "url": "https://data.humdata.org/dataset/bangladesh-aerodromes",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': legacy HDX 'Other' licence that points to the generic hrinfo terms page (https://data.humdata.org/about/license/legacy_hrinfo), which is not an open licence; not read as open. Source: Local Government Engineering Department."
+    },
+    {
+      "name": "viet-nam-aerodromes",
+      "url": "https://data.humdata.org/dataset/viet-nam-aerodromes",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': legacy HDX 'Other' licence that points to the generic hrinfo terms page (https://data.humdata.org/about/license/legacy_hrinfo), which is not an open licence; not read as open."
+    },
+    {
+      "name": "bhutan-aerodromes",
+      "url": "https://data.humdata.org/dataset/bhutan-aerodromes",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': legacy HDX 'Other' licence that points to the generic hrinfo terms page (https://data.humdata.org/about/license/legacy_hrinfo), which is not an open licence; not read as open."
+    },
+    {
+      "name": "dpr-korea-aerodromes",
+      "url": "https://data.humdata.org/dataset/dpr-korea-aerodromes",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': legacy HDX 'Other' licence that points to the generic hrinfo terms page (https://data.humdata.org/about/license/legacy_hrinfo), which is not an open licence; not read as open. Data from the Global Mapping initiative."
+    },
+    {
+      "name": "rwanda-ports",
+      "url": "https://data.humdata.org/dataset/rwanda-ports",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other': legacy HDX 'Other' licence that points to the generic hrinfo terms page (https://data.humdata.org/about/license/legacy_hrinfo), which is not an open licence; not read as open."
+    },
+    {
+      "name": "osgeonepal_npl_transportation_hubs",
+      "url": "https://data.humdata.org/dataset/osgeonepal_npl_transportation_hubs",
+      "verdict": "exclude",
+      "reason": "HDX licence 'Other' (CDLA Permissive 2.0); data sourced from OpenStreetMap and Overture Maps, so not independent, and it brings ODbL inputs."
+    },
+    {
+      "name": "geodata-of-idp-settlement-mpoko-airport-bangui-central-african-republic-october-21-2015",
+      "url": "https://data.humdata.org/dataset/geodata-of-idp-settlement-mpoko-airport-bangui-central-african-republic-october-21-2015",
+      "verdict": "exclude",
+      "reason": "UNOSAT satellite analysis around one airport (shelters or damage), not an airstrip list; HDX licence 'Other': Creative Commons Attribution-NonCommercial-ShareAlike 3.0."
+    },
+    {
+      "name": "geodata-of-idp-settlement-mpoko-airport-bangui-central-african-republic-june-26-2014",
+      "url": "https://data.humdata.org/dataset/geodata-of-idp-settlement-mpoko-airport-bangui-central-african-republic-june-26-2014",
+      "verdict": "exclude",
+      "reason": "UNOSAT satellite analysis around one airport (shelters or damage), not an airstrip list; HDX licence 'Other': Creative Commons Attribution-NonCommercial-ShareAlike 3.0."
+    },
+    {
+      "name": "geodata-of-idp-settlement-m-poko-airport-bangui-central-african-republic-january-24-2014",
+      "url": "https://data.humdata.org/dataset/geodata-of-idp-settlement-m-poko-airport-bangui-central-african-republic-january-24-2014",
+      "verdict": "exclude",
+      "reason": "UNOSAT satellite analysis around one airport (shelters or damage), not an airstrip list; HDX licence 'Other': Creative Commons Attribution-NonCommercial-ShareAlike 3.0."
+    },
+    {
+      "name": "geodata-of-idp-camp-expansion-in-unmiss-base-juba-airport-south-sudan-january-09-2014",
+      "url": "https://data.humdata.org/dataset/geodata-of-idp-camp-expansion-in-unmiss-base-juba-airport-south-sudan-january-09-2014",
+      "verdict": "exclude",
+      "reason": "UNOSAT satellite analysis around one airport (shelters or damage), not an airstrip list; HDX licence 'Other': Creative Commons Attribution-NonCommercial-ShareAlike 3.0."
+    },
+    {
+      "name": "geodata-of-idp-camp-expansion-in-unmiss-base-juba-airport-south-sudan-january-20-2014",
+      "url": "https://data.humdata.org/dataset/geodata-of-idp-camp-expansion-in-unmiss-base-juba-airport-south-sudan-january-20-2014",
+      "verdict": "exclude",
+      "reason": "UNOSAT satellite analysis around one airport (shelters or damage), not an airstrip list; HDX licence 'Other': Creative Commons Attribution-NonCommercial-ShareAlike 3.0."
+    },
+    {
+      "name": "geodata-of-idp-camp-expansion-in-unmiss-base-juba-airport-south-sudan-january-31-2014",
+      "url": "https://data.humdata.org/dataset/geodata-of-idp-camp-expansion-in-unmiss-base-juba-airport-south-sudan-january-31-2014",
+      "verdict": "exclude",
+      "reason": "UNOSAT satellite analysis around one airport (shelters or damage), not an airstrip list; HDX licence 'Other': Creative Commons Attribution-NonCommercial-ShareAlike 3.0."
+    },
+    {
+      "name": "geodata-of-damage-assessment-of-sanaa-international-airport-sanaa-governorate-june-03-2015",
+      "url": "https://data.humdata.org/dataset/geodata-of-damage-assessment-of-sanaa-international-airport-sanaa-governorate-june-03-2015",
+      "verdict": "exclude",
+      "reason": "UNOSAT satellite analysis around one airport (shelters or damage), not an airstrip list; HDX licence 'Other': Creative Commons Attribution-NonCommercial-ShareAlike 3.0."
+    },
+    {
+      "name": "lava-flow-and-affected-structures-caused-by-the-volcanic-eruption-of-the-22-may-2021-in-no",
+      "url": "https://data.humdata.org/dataset/lava-flow-and-affected-structures-caused-by-the-volcanic-eruption-of-the-22-may-2021-in-no",
+      "verdict": "exclude",
+      "reason": "UNOSAT eruption damage analysis, not an airstrip list; licence CC BY-SA."
+    },
+    {
+      "name": "HDX: 235 OurAirports country slices (organisation ourairports)",
+      "url": "https://data.humdata.org/organization/ourairports",
+      "verdict": "exclude",
+      "reason": "Per-country copies of OurAirports data ('Unverified community data from http://ourairports.com'); duplicates the ourairports group. Their HDX licences are Public Domain, CC BY-IGO (36 of them) or CC0, which does not make them independent."
+    },
+    {
+      "name": "HDX: 248 HOT OpenStreetMap airport extracts (organisation hot)",
+      "url": "https://data.humdata.org/organization/hot",
+      "verdict": "exclude",
+      "reason": "OpenStreetMap extracts under ODbL ('hdx-odc-odbl'); belong to the openstreetmap group and would bring share-alike into a CC BY collection."
+    },
+    {
+      "name": "HDX package global-airports (private)",
+      "url": "https://data.humdata.org/dataset/global-airports",
+      "verdict": "exclude",
+      "reason": "The package exists but HDX answers 'Access denied: User not authorised to read package' (recorded in the research dossier, section 8), so its content and licence could not be read; it may be a WFP global layer and is worth asking HDX or WFP about."
+    },
+    {
+      "name": "Logistics Cluster LCA (lca.logcluster.org)",
+      "url": "https://lca.logcluster.org/kenya-22-aviation",
+      "verdict": "exclude",
+      "reason": "The Logistics Capacity Assessment aviation pages (the `url_lca` field of the WFP/UNHAS schema points there) returned HTTP 403 to automated requests, so content and terms of use were unreadable (research dossier, section 8); no data taken."
+    }
+  ]
+}

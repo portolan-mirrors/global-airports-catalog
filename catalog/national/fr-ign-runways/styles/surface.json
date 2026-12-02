@@ -1,0 +1,72 @@
+{
+  "version": 8,
+  "name": "IGN runways by surface",
+  "metadata": {
+    "portolan:collection": "national/fr-ign-runways"
+  },
+  "sources": {
+    "fr-ign-runways": {
+      "type": "vector",
+      "url": "pmtiles://../fr-ign-runways.pmtiles",
+      "attribution": "IGN – BD TOPO® (Licence Ouverte 2.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "surface",
+      "type": "fill",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "nature"
+          ],
+          "Piste en dur",
+          "#34495e",
+          "Piste en herbe",
+          "#7fb03a",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.9
+      }
+    },
+    {
+      "id": "surface-outline",
+      "type": "line",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "nature"
+          ],
+          "Piste en dur",
+          "#34495e",
+          "Piste en herbe",
+          "#7fb03a",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    }
+  ]
+}

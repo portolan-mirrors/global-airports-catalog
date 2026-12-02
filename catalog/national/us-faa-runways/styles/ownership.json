@@ -1,0 +1,120 @@
+{
+  "version": 8,
+  "name": "FAA runways by airport ownership",
+  "metadata": {
+    "portolan:collection": "national/us-faa-runways"
+  },
+  "sources": {
+    "us-faa-runways": {
+      "type": "vector",
+      "url": "pmtiles://../us-faa-runways.pmtiles",
+      "attribution": "FAA NASR (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "ownership",
+      "type": "line",
+      "source": "us-faa-runways",
+      "source-layer": "us-faa-runways",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round",
+        "line-sort-key": [
+          "get",
+          "len_rank"
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "ownership_type_code"
+          ],
+          "PU",
+          "#2b9348",
+          "PR",
+          "#b5838d",
+          "MA",
+          "#3a86ff",
+          "MN",
+          "#023e8a",
+          "MR",
+          "#7f5539",
+          "CG",
+          "#ef233c",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            0.6,
+            4,
+            0.9,
+            5,
+            1.4
+          ],
+          7,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            0.8,
+            3,
+            1.2,
+            4,
+            1.8,
+            5,
+            2.4
+          ],
+          10,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            1.2,
+            3,
+            1.8,
+            4,
+            2.6,
+            5,
+            3.4
+          ],
+          14,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            3,
+            3,
+            4.5,
+            4,
+            6,
+            5,
+            8
+          ]
+        ],
+        "line-opacity": 0.95
+      }
+    }
+  ]
+}

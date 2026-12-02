@@ -1,0 +1,85 @@
+{
+  "version": 8,
+  "name": "Swiss aerodromes by runway surface",
+  "metadata": {
+    "portolan:collection": "national/ch-foca-aerodromes"
+  },
+  "sources": {
+    "ch-foca-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../ch-foca-aerodromes.pmtiles",
+      "attribution": "Federal Office of Civil Aviation FOCA (BAZL), Civil and military aerodromes"
+    }
+  },
+  "layers": [
+    {
+      "id": "surface",
+      "type": "circle",
+      "source": "ch-foca-aerodromes",
+      "source-layer": "ch-foca-aerodromes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "runway_surface"
+          ],
+          "Paved",
+          "#3d3d8f",
+          "Unpaved",
+          "#8c6d31",
+          "Not stated",
+          "#c8c8c8",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.9,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          3,
+          9,
+          6,
+          13,
+          9
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "runway_surface"
+          ],
+          "Paved",
+          "rgba(255,255,255,0.85)",
+          "Unpaved",
+          "rgba(255,255,255,0.85)",
+          "Not stated",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

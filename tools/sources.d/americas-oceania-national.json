@@ -1,0 +1,288 @@
+{
+  "collections": [
+    {
+      "id": "ar-anac-airports",
+      "group": "national",
+      "built": true,
+      "source_cache": "ar-anac-airports",
+      "source_name": "Lista de Aeropuertos (aeropuertos_detalle.csv), Secretaría de Transporte, Argentina",
+      "source_page": "https://datos.gob.ar/dataset/transporte-lista-aeropuertos",
+      "license": "CC-BY-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_note": "The dataset's CKAN record (https://datos.gob.ar/api/3/action/package_show?id=transporte-lista-aeropuertos) gives `license_id` CC-BY-4.0 and `license_title` \"Creative Commons Attribution 4.0\". The licence deed says: \"Share — copy and redistribute the material in any medium or format for any purpose, even commercially. Adapt — remix, transform, and build upon the material for any purpose, even commercially.\" and \"Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.\" The record is dated: the CSV resource was last modified on 2022-06-15.",
+      "attribution": "Secretaría de Transporte, Ministerio de Transporte de la Nación Argentina. Lista de Aeropuertos. CC BY 4.0",
+      "citation": "Secretaría de Transporte, Ministerio de Transporte de la Nación Argentina. Lista de Aeropuertos (aeropuertos_detalle.csv), resource last modified 2022-06-15. https://datos.gob.ar/dataset/transporte-lista-aeropuertos",
+      "release": "aeropuertos_detalle.csv, last modified 2022-06-15",
+      "providers": [
+        {
+          "name": "Secretaría de Transporte, Ministerio de Transporte (Argentina)",
+          "description": "Publisher of the Lista de Aeropuertos dataset on the national open data portal. The CKAN record names the organization 'Secretaría de Transporte' and the author 'Ministerio de Transporte'.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://datos.gob.ar/dataset/transporte-lista-aeropuertos"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-csv",
+          "href": "https://datos.transporte.gob.ar/dataset/62b3fe5f-ffe6-4d8f-9d59-bfabe75d1ee8/resource/eb54e49e-9a5a-4614-91f4-526c650d0105/download/aeropuertos_detalle.csv",
+          "type": "text/csv",
+          "title": "aeropuertos_detalle.csv (original)"
+        },
+        {
+          "key": "source-ckan-record",
+          "href": "https://datos.gob.ar/api/3/action/package_show?id=transporte-lista-aeropuertos",
+          "type": "application/json",
+          "title": "CKAN record of the dataset (licence, dates, resource metadata)",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://datos.gob.ar/dataset/transporte-aerodromos",
+          "type": "text/html",
+          "title": "Aeródromos (UNLP survey, licence 'other-open'; not mirrored)"
+        },
+        {
+          "rel": "related",
+          "href": "https://datos.gob.ar/dataset/transporte-aeropuertos",
+          "type": "text/html",
+          "title": "Aeropuertos (ORSNA, 2017, licence 'other-open'; not mirrored)"
+        }
+      ]
+    },
+    {
+      "id": "ca-bc-airports",
+      "group": "national",
+      "built": true,
+      "source_cache": "ca-bc-airports",
+      "source_name": "BC Airports (WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW), Province of British Columbia",
+      "source_page": "https://catalogue.data.gov.bc.ca/dataset/bc-airports",
+      "license": "other",
+      "license_title": "Open Government Licence - British Columbia",
+      "license_url": "https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+      "license_note": "Licence text: \"The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below. You are free to: Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in any medium, mode or format for any lawful purpose. You must, where you do any of the above: Acknowledge the source of the Information by including any attribution statement specified by the Information Provider(s) and, where possible, provide a link to this licence.\" If no specific statement is given, \"you must use the following attribution statement: Contains information licensed under the Open Government Licence – British Columbia.\" The catalogue record names no other attribution statement. STAC has no SPDX identifier for OGL-BC, so `license` is `other`. About 45% of rows cite the Canadian Flight Supplement as their source; see the README.",
+      "attribution": "Contains information licensed under the Open Government Licence – British Columbia.",
+      "citation": "Province of British Columbia (GeoBC). BC Airports, WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW. https://catalogue.data.gov.bc.ca/dataset/bc-airports",
+      "release": "WFS download; catalogue record modified 2025-08-21 (BC) / 2026-01-28 (open.canada.ca copy)",
+      "providers": [
+        {
+          "name": "Province of British Columbia (GeoBC)",
+          "description": "Publishes BC Airports in the BC Geographic Warehouse and the BC Data Catalogue. Contact named on the record: GeoBC Inquiries.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://catalogue.data.gov.bc.ca/dataset/bc-airports"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-wfs",
+          "href": "https://openmaps.gov.bc.ca/geo/pub/WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=pub:WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW&outputFormat=application/json&srsName=EPSG:4326",
+          "type": "application/geo+json",
+          "title": "WFS GetFeature, GeoJSON (original)"
+        },
+        {
+          "key": "source-attribute-values",
+          "href": "https://catalogue.data.gov.bc.ca/dataset/76b1b7a3-2112-4444-857a-afccf7b20da8/resource/fcccba36-b528-4731-8978-940b3cc04f69/download/wilmbvicgeobccriticalinfrastructuredocumentsbcairportsattributevalues.xlsx",
+          "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "title": "BC_Airports_Attribute_Values (code list for DESCRIPTION, AERODROME_STATUS, DATA_SOURCE)",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-catalogue-record",
+          "href": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=bc-airports",
+          "type": "application/json",
+          "title": "BC Data Catalogue record (data quality and lineage statements)",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://open.canada.ca/data/en/dataset/76b1b7a3-2112-4444-857a-afccf7b20da8",
+          "type": "text/html",
+          "title": "Copy of the record on open.canada.ca"
+        }
+      ]
+    },
+    {
+      "id": "au-wa-airstrips",
+      "group": "national",
+      "built": true,
+      "source_cache": "au-wa-airstrips",
+      "source_name": "Community Aerodrome Locations (DOT-039), Department of Transport, Western Australia",
+      "source_page": "https://data.gov.au/data/dataset/department-of-transport-aviation",
+      "license": "CC-BY-3.0-AU",
+      "license_title": "Creative Commons Attribution 3.0 Australia",
+      "license_url": "http://creativecommons.org/licenses/by/3.0/au/",
+      "license_note": "The data.gov.au record gives `license_id` cc-by, \"Creative Commons Attribution 3.0 Australia\". The deed at the licence URL says: \"Share — copy and redistribute the material in any medium or format for any purpose, even commercially. Adapt — remix, transform, and build upon the material for any purpose, even commercially.\" and \"Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.\" The ArcGIS service that serves the layer carries the copyright text \"LANDGATE/SLIP\".",
+      "attribution": "Department of Transport (Western Australia), Community Aerodrome Locations (DOT-039), via Landgate SLIP. CC BY 3.0 AU",
+      "citation": "Department of Transport, Government of Western Australia. Community Aerodrome Locations (DOT-039). https://data.gov.au/data/dataset/department-of-transport-aviation",
+      "release": "DOT-039 ArcGIS layer; catalogue record modified 2026-09-30; zip dated 2024-12-11",
+      "providers": [
+        {
+          "name": "Department of Transport, Government of Western Australia",
+          "description": "Publishes Community Aerodrome Locations (DOT-039) through the Landgate Shared Land Information Platform (SLIP) and the Western Australia data catalogue.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://catalogue.data.wa.gov.au/dataset/department-of-transport-aviation"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-arcgis-query",
+          "href": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Transport/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultRecordCount=2000",
+          "type": "application/geo+json",
+          "title": "ArcGIS REST query, GeoJSON (original)"
+        },
+        {
+          "key": "source-layer-metadata",
+          "href": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Transport/MapServer/0?f=pjson",
+          "type": "application/json",
+          "title": "ArcGIS layer definition (field names and aliases)",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-zip",
+          "href": "https://catalogue.data.wa.gov.au/dataset/fee2551e-a278-40ad-a115-01a173bffad6/resource/acb1238c-db03-4064-bef1-7566d0e0a8ad/download/dot_aviation_20241211.zip",
+          "type": "application/zip",
+          "title": "dot_aviation_20241211.zip (shapefile, geodatabase, MapInfo; not used by the builder)"
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://catalogue.data.wa.gov.au/dataset/department-of-transport-aviation",
+          "type": "text/html",
+          "title": "Original record on the Western Australia data catalogue"
+        }
+      ]
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "Argentina: Lista de Aeropuertos (aeropuertos_detalle.csv)",
+      "url": "https://datos.gob.ar/dataset/transporte-lista-aeropuertos",
+      "verdict": "included (built)",
+      "reason": "CC BY 4.0 stated on the CKAN record. Latitude and longitude columns are swapped in the file and fixed by the builder; the file was last modified in 2022. Collection ar-anac-airports."
+    },
+    {
+      "name": "British Columbia: BC Airports (GSR_AIRPORTS_SVW)",
+      "url": "https://catalogue.data.gov.bc.ca/dataset/bc-airports",
+      "verdict": "included (built)",
+      "reason": "Open Government Licence - British Columbia. About 45% of rows cite the Canadian Flight Supplement as their source, which NAV CANADA publishes under restricted terms; the flag is documented in the collection. Collection ca-bc-airports."
+    },
+    {
+      "name": "Western Australia: Community Aerodrome Locations (DOT-039)",
+      "url": "https://data.gov.au/data/dataset/department-of-transport-aviation",
+      "verdict": "included (built)",
+      "reason": "CC BY 3.0 AU stated on the data.gov.au record. State scope only; the only open source that flags Aboriginal community airstrips. Collection au-wa-airstrips."
+    },
+    {
+      "name": "Brazil: ANAC Lista de aeródromos públicos V2 and privados V2 (4,459 aerodromes)",
+      "url": "https://www.anac.gov.br/acesso-a-informacao/dados-abertos/areas-de-atuacao/aerodromos",
+      "verdict": "pending licence confirmation",
+      "reason": "No explicit licence found on the ANAC theme, dataset or metadata pages. The data is ready (496 public and 3,963 private aerodromes, CSV with coordinates and CIAD/ICAO keys); the federal open-data decree (Decreto 8.777/2016) points to open reuse but is not a per-dataset licence. Needs a licence statement from ANAC (cadastro.aeroportuario@anac.gov.br) before mirroring."
+    },
+    {
+      "name": "New Zealand: LINZ Topo50 runway, airport and helipad layers",
+      "url": "https://data.linz.govt.nz/layer/50333-nz-runway-polygons-topo-150k/",
+      "verdict": "include, pending (needs a LINZ API key)",
+      "reason": "CC BY 4.0 on every layer (LDS API). Runway polygons (3,039), airport polygons (83) and helipad points (46) per LINZ. Downloads need a free LINZ API key, so the data could not be fetched without one; counts are the publisher's."
+    },
+    {
+      "name": "Canada: NRCan CanVec Transport Features (runways and aerodromes)",
+      "url": "https://open.canada.ca/data/en/dataset/2dac78ba-8543-48a6-8f07-faeef56f9895",
+      "verdict": "not built (maybe)",
+      "reason": "OGL-Canada. Packages date from 2019 and are frozen. Runway points and polygons carry no name and no identifier, and the 'Official' status flag is itself derived from the Canada Flight Supplement. Useful only as runway geometry."
+    },
+    {
+      "name": "Canada: NAV CANADA Canada Flight Supplement and Water Aerodrome Supplement",
+      "url": "https://www.navcanada.ca/en/aeronautical-information/data-sales.aspx",
+      "verdict": "excluded (restricted)",
+      "reason": "Sold under a licence agreement and protected by copyright; not open data."
+    },
+    {
+      "name": "Canada: Transport Canada Airports with air navigation services",
+      "url": "https://open.canada.ca/data/en/dataset/3a1eb6ef-6054-4f9d-b1f6-c30322cd7abf",
+      "verdict": "excluded",
+      "reason": "OGL-Canada, but only 93 towers and flight service stations, coordinates rounded to one minute, and it includes closed fields. Too small and coarse for a collection."
+    },
+    {
+      "name": "Canada: Quebec Airport and Airport - Runway layers",
+      "url": "https://open.canada.ca/data/en/dataset/06b37043-e3d8-46e5-8ffc-759bcc8ccecf",
+      "verdict": "not assessed in depth (lead)",
+      "reason": "Licence qc-cc-by on the open.canada.ca records. Identified in the research but not downloaded."
+    },
+    {
+      "name": "Australia: Airservices Australia ERSA, AIP and DAH",
+      "url": "https://www.airservicesaustralia.com/aip/aip.asp?pg=40",
+      "verdict": "excluded (restricted)",
+      "reason": "Publications are the copyright of Airservices Australia, for personal non-commercial viewing; redistribution and caching are not permitted without a licence."
+    },
+    {
+      "name": "Australia: Geoscience Australia Major Aviation Terminals",
+      "url": "https://data.gov.au/data/dataset/major-aviation-terminals",
+      "verdict": "not built (maybe)",
+      "reason": "113 terminal points from 2012-2016. The licence is CC BY 4.0 on the GA catalogue record but 'notspecified' on data.gov.au. Terminal buildings, not an aerodrome list."
+    },
+    {
+      "name": "Australia: BITRE airport traffic data",
+      "url": "https://data.gov.au/data/dataset/airport-traffic-data",
+      "verdict": "excluded as a geometry source",
+      "reason": "CC BY 3.0 AU, but traffic tables for about 20 airports with no coordinates or codes. Usable only to enrich traffic."
+    },
+    {
+      "name": "Australia: NSW, Victoria and Commonwealth leased airport layers",
+      "url": "https://data.gov.au/data/dataset/f2a0de24-3b8b-4ffb-a7a5-8fc0b475ef63",
+      "verdict": "not assessed in depth (lead)",
+      "reason": "CC BY 3.0 AU on the data.gov.au records (NSW FSDF Aviation airports and runways, Vicmap Lite Airport Point, Leased Federal Airports). Not downloaded."
+    },
+    {
+      "name": "Mexico: INEGI Red Nacional de Caminos (airport service points)",
+      "url": "https://www.inegi.org.mx/programas/rnc/",
+      "verdict": "not built (maybe)",
+      "reason": "INEGI free-use terms allow commercial reuse with credit. Airports are service points snapped to the road network, so coverage is major airports only; not downloaded or counted."
+    },
+    {
+      "name": "Mexico: IDEGEO Aeropuertos de México (INE, 2010)",
+      "url": "https://idegeo.centrogeo.org.mx/",
+      "verdict": "excluded",
+      "reason": "No usage terms stated in the metadata, and a 2010 vintage."
+    },
+    {
+      "name": "Chile: DAP Características Técnicas de la Red Aeroportuaria Nacional",
+      "url": "https://datos.gob.cl/dataset/6004",
+      "verdict": "excluded",
+      "reason": "Regional counts with no geometry, as of 31 December 2013, under a Creative Commons non-commercial licence."
+    },
+    {
+      "name": "Colombia, Peru, Ecuador, Uruguay",
+      "url": "https://datos.gov.co/",
+      "verdict": "nothing open found",
+      "reason": "No national aerodrome point list found in the open data portals searched. Colombia's Aerocivil publishes operations statistics and an AIP in PDF; Peru's CORPAC maps are PDFs; the Ecuador portal refused access; Uruguay has traffic statistics only."
+    },
+    {
+      "name": "Caribbean and Central America",
+      "url": "https://ourairports.com/data/",
+      "verdict": "nothing open found",
+      "reason": "No country-by-country search was run beyond the portals above. OurAirports and OpenStreetMap are the sources for these countries."
+    }
+  ]
+}

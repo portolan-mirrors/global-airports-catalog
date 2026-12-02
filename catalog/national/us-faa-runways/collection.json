@@ -1,0 +1,602 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/us-faa-runways",
+  "title": "Runways (FAA NASR)",
+  "description": "Every runway, water lane and helipad in the FAA's NASR airport file as 23,215 rows, one per `APT_RWY` record, from the NASR 28-day cycle effective 2026-11-26. The 8,888 runways whose two ends both have an FAA-recorded coordinate are drawn as straight lines between the ends; the other 14,327 rows are kept with a null geometry and their end coordinates as columns. Each row has length, width, surface (with a derived paved, unpaved, water or other class), condition, edge lighting, pavement strength, per-end heading, instrument approach and markings, and the ownership, use and status of the parent airport. Join to the [us-faa-airports](../us-faa-airports/README.md) collection on `site_no` and `site_type_code`. Read the [AGENTS.md](AGENTS.md) guide for tested queries.",
+  "license": "other",
+  "keywords": [
+    "runways",
+    "airports",
+    "FAA",
+    "NASR",
+    "helipads",
+    "seaplane",
+    "United States",
+    "aviation",
+    "public domain"
+  ],
+  "providers": [
+    {
+      "name": "Federal Aviation Administration, Aeronautical Information Services",
+      "description": "US federal aviation regulator. Publishes the National Airspace System Resources (NASR) 28-day subscription, the official register of US civil and joint-use landing facilities built from FAA Form 5010 airport master records.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Federal Aviation Administration, NASR 28-Day Subscription",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -177.392583,
+          -14.340509,
+          174.135075,
+          71.284878
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-11-26T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:34:52Z",
+  "table:row_count": 23215,
+  "table:columns": [
+    {
+      "name": "site_no",
+      "type": "string",
+      "description": "FAA landing facility site number of the parent airport, text such as `00103.`. With `site_type_code` it joins to the [us-faa-airports](../us-faa-airports/README.md) collection. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "site_type_code",
+      "type": "string",
+      "description": "Type of the parent facility: A airport, B balloonport, C seaplane base, G gliderport, H heliport, U ultralight flightpark. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "arpt_id",
+      "type": "string",
+      "description": "FAA location identifier (LID) of the parent facility; joins to `arpt_id` in the airports collection. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "arpt_name",
+      "type": "string",
+      "description": "Derived by join. Official name of the parent facility, from APT_BASE `ARPT_NAME`. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "Associated city of the parent facility. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "state_code",
+      "type": "string",
+      "description": "Two-letter US Postal Service state or territory code; null for non-US facilities. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "ownership_type_code",
+      "type": "string",
+      "description": "Derived by join. Ownership of the parent facility from APT_BASE: PU public, PR private, MA Air Force, MN Navy, MR Army, CG Coast Guard."
+    },
+    {
+      "name": "ownership_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of ownership_type_code."
+    },
+    {
+      "name": "facility_use_code",
+      "type": "string",
+      "description": "Derived by join. Use of the parent facility from APT_BASE: PU open to the public, PR private."
+    },
+    {
+      "name": "facility_use_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of facility_use_code."
+    },
+    {
+      "name": "arpt_status",
+      "type": "string",
+      "description": "Derived by join. Status of the parent facility from APT_BASE: O operational, CI closed indefinitely, CP closed permanently. A runway of a closed airport is still a row here."
+    },
+    {
+      "name": "arpt_status_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of arpt_status."
+    },
+    {
+      "name": "rwy_id",
+      "type": "string",
+      "description": "Runway identification: `18/36`, `05L/23R`, water runways `09W/27W`, compass `N/S`, or a single-ended landing area such as the helipad `H1`. With site_no and site_type_code it is the key. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "rwy_type",
+      "type": "string",
+      "description": "Derived. 'runway' where rwy_id has two ends separated by a slash; 'helipad' where it has one end and starts with H; 'other' for the remaining single-ended areas (for example `B1` at balloonports)."
+    },
+    {
+      "name": "rwy_len",
+      "type": "int32",
+      "description": "Physical runway length in feet, to the nearest foot. For a helipad it is the pad size. Zero in the source is kept (see the README). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "rwy_width",
+      "type": "int32",
+      "description": "Physical runway width in feet, to the nearest foot. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "rwy_len_m",
+      "type": "float64",
+      "description": "Derived. rwy_len x 0.3048, rounded to 0.1 m."
+    },
+    {
+      "name": "surface_type_code",
+      "type": "string",
+      "description": "Runway surface as published: one code such as CONC, ASPH, TURF, WATER, or two joined by `-` or `/` when the runway has distinct sections. The layout lists CONC, ASPH, SNOW, ICE, MATS, TREATED, GRAVEL, TURF, DIRT, PEM, ROOF-TOP and WATER, and a 'less common' set; other spellings occur in the data (GRVL, ROOFTOP, ALUM, and a few single rows). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "surface_type_desc",
+      "type": "string",
+      "description": "Derived. Each code of surface_type_code expanded from the layout, joined with ' + '. A code the layout does not list says so in the text."
+    },
+    {
+      "name": "surface_class",
+      "type": "string",
+      "description": "Derived. paved (concrete, asphalt, macadam, mats, planking, metal, brick: any hard surface), unpaved (turf, grass, sod, dirt, gravel, sand, coral, caliche, treated or oiled earth), water, or other (snow, ice, rooftop, deck, wood, non-standard, unrecognised or missing codes, and runways whose two sections belong to different classes). The classes are this catalog's reading of the FAA codes; see surface_class_basis."
+    },
+    {
+      "name": "surface_class_basis",
+      "type": "string",
+      "description": "Derived. How surface_class was decided: 'single code', 'combination, same class', 'inferred spelling' (GRVL, ROOFTOP, ALUM, read by this catalog), 'sections of different classes' (class set to other), 'unrecognised code' or 'no surface given'."
+    },
+    {
+      "name": "cond",
+      "type": "string",
+      "description": "Runway surface condition: EXCELLENT, GOOD, FAIR, POOR, FAILED. Null for about half of the rows. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "cond_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of cond (capitalised word)."
+    },
+    {
+      "name": "treatment_code",
+      "type": "string",
+      "description": "Surface treatment: GRVD grooved, PFC porous friction course, AFSC aggregate friction seal coat, RFSC rubberized friction seal coat, WC wire comb, NONE. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "treatment_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of treatment_code."
+    },
+    {
+      "name": "pavement_classification",
+      "type": "string",
+      "description": "Whether pcn_pcr_number is a PCR (pavement classification rating) or a PCN (pavement classification number); null where no value. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "pavement_classification_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of pavement_classification."
+    },
+    {
+      "name": "pcn_pcr_number",
+      "type": "string",
+      "description": "Pavement classification number or rating, as published (text, it carries the full code such as `55/F/A/W/T`). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "pavement_type_code",
+      "type": "string",
+      "description": "Pavement type: R rigid, F flexible. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "pavement_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of pavement_type_code."
+    },
+    {
+      "name": "rwy_lgt_code",
+      "type": "string",
+      "description": "Runway edge light intensity: HIGH, MED, LOW, FLD flood, NSTD non-standard, PERI perimeter, STRB strobe, NONE. Null where not recorded. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "rwy_lgt_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of rwy_lgt_code."
+    },
+    {
+      "name": "rwy_len_source",
+      "type": "string",
+      "description": "Who supplied the runway length; the layout names the field but gives no code list. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "gross_wt_sw",
+      "type": "int32",
+      "description": "Weight-bearing capacity for single-wheel landing gear, as published (the layout gives no unit). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "gross_wt_dw",
+      "type": "int32",
+      "description": "Weight-bearing capacity for dual-wheel landing gear, as published (no unit in the layout). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "gross_wt_dtw",
+      "type": "int32",
+      "description": "Weight-bearing capacity for two dual wheels in tandem, as published (no unit in the layout). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "gross_wt_ddtw",
+      "type": "int32",
+      "description": "Weight-bearing capacity for two dual wheels in tandem and double tandem body gear, as published (no unit in the layout). Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end1_id",
+      "type": "string",
+      "description": "Identifier of the first runway end (the part of rwy_id before the slash; the whole rwy_id for a single-ended area), from APT_RWY_END `RWY_END_ID`. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end1_lon",
+      "type": "float64",
+      "description": "Longitude of the physical first runway end (APT_RWY_END `LONG_DECIMAL`, which is the runway-end position, not the airport's). Null where the FAA records no coordinate. For a helipad this is the pad's position."
+    },
+    {
+      "name": "end1_lat",
+      "type": "float64",
+      "description": "Latitude of the physical first runway end (APT_RWY_END `LAT_DECIMAL`). Null where not recorded."
+    },
+    {
+      "name": "end1_true_alignment",
+      "type": "int32",
+      "description": "True heading of the first runway end in whole degrees. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end1_ils_type",
+      "type": "string",
+      "description": "Instrument landing system type at the first end (ILS, LOCALIZER, LDA, SDF, LOC/DME, ILS/DME and others in the layout); null where none. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end1_ils_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of end1_ils_type."
+    },
+    {
+      "name": "end1_marking_type_code",
+      "type": "string",
+      "description": "Runway markings at the first end: PIR precision instrument, NPI nonprecision instrument, BSC basic, NRS numbers only, NSTD, BUOY, STOL, NONE. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end1_marking_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of end1_marking_type_code."
+    },
+    {
+      "name": "end1_elev",
+      "type": "float64",
+      "description": "Elevation in feet MSL at the first physical runway end. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end1_displaced_thr_len",
+      "type": "int32",
+      "description": "Displaced threshold length in feet from the first runway end; null where none. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end1_psn_source",
+      "type": "string",
+      "description": "Who supplied the first end's position (3RD PARTY SURVEY, FAA-EST IMAGERY, OWNER and so on). The layout names the field but gives no code list."
+    },
+    {
+      "name": "end2_id",
+      "type": "string",
+      "description": "Identifier of the second runway end; null for single-ended areas. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end2_lon",
+      "type": "float64",
+      "description": "Longitude of the physical second runway end; null where not recorded or for a single-ended area."
+    },
+    {
+      "name": "end2_lat",
+      "type": "float64",
+      "description": "Latitude of the physical second runway end."
+    },
+    {
+      "name": "end2_true_alignment",
+      "type": "int32",
+      "description": "True heading of the second runway end in whole degrees. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end2_ils_type",
+      "type": "string",
+      "description": "Instrument landing system type at the second end. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end2_ils_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of end2_ils_type."
+    },
+    {
+      "name": "end2_marking_type_code",
+      "type": "string",
+      "description": "Runway markings at the second end. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end2_marking_type_desc",
+      "type": "string",
+      "description": "Derived. Plain-text expansion of end2_marking_type_code."
+    },
+    {
+      "name": "end2_elev",
+      "type": "float64",
+      "description": "Elevation in feet MSL at the second physical runway end. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end2_displaced_thr_len",
+      "type": "int32",
+      "description": "Displaced threshold length in feet from the second runway end. Source: FAA NASR APT DATA LAYOUT.pdf in the APT CSV bundle."
+    },
+    {
+      "name": "end2_psn_source",
+      "type": "string",
+      "description": "Who supplied the second end's position."
+    },
+    {
+      "name": "geometry_type",
+      "type": "string",
+      "description": "Derived. 'LineString' where both runway ends have coordinates; null where the geometry is null."
+    },
+    {
+      "name": "len_rank",
+      "type": "int32",
+      "description": "Derived. Drawing priority used to build the tiles from rwy_len: 5 for 8,000 ft or more, 4 for 5,000-7,999, 3 for 3,000-4,999, 2 for 1,500-2,999, 1 below 1,500."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. LineString (WKB, OGC:CRS84) joining the two runway-end coordinates (APT_RWY_END `LONG_DECIMAL`, `LAT_DECIMAL`); null where the runway has fewer than two located ends or only one end (helipads and other single-ended areas)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax) of the line; null where geometry is null."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./us-faa-runways.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FAA NASR runways, GeoParquet (lines; null geometry where an end is missing)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1788354,
+      "file:checksum": "1220dd379fcace2e19def5c27013a92de0c519588ea25785cdb1084e148aa767c10c",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 23215
+    },
+    "pmtiles": {
+      "href": "./us-faa-runways.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FAA NASR runways, PMTiles (layer: us-faa-runways)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 10030464,
+      "file:checksum": "12205fd1e8010bdc67b0eb9c800105bc7c24eb22286528a7908727475821611eb965",
+      "pmtiles:layers": [
+        "us-faa-runways"
+      ]
+    },
+    "style-surface": {
+      "href": "./styles/surface.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Surface class",
+      "description": "Dark navy paved runways (solid), amber unpaved strips (dashed), blue water lanes and lilac runways of other or unrecorded surface. Longer runways are drawn wider.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 4181,
+      "file:checksum": "12200c3b9f962f2d91a8851eecaa9a48e4341ae6960ff74efbcac181fe22ea1d0603"
+    },
+    "style-length": {
+      "href": "./styles/length.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway length (feet)",
+      "description": "Light-to-dark red steps by runway length: under 1,500 ft, 1,500-2,999, 3,000-4,999, 5,000-7,999, 8,000-10,999 and 11,000 ft or more. Width grows with length.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2083,
+      "file:checksum": "1220e3dfbcddf4535b64b4c795b8fae38b71e18b70eff19317b95a4980e1b7c1a303"
+    },
+    "style-edge-lighting": {
+      "href": "./styles/edge-lighting.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Edge lighting",
+      "description": "Runway edge light intensity: gold high, orange medium, blue low, dark grey non-standard; light grey for runways with no lighting recorded or a lighting type (flood, perimeter, strobe, none) that no drawn runway has.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2066,
+      "file:checksum": "122039bfec1f437c05a2141aae19fb50fa537db2e9625370c6a2f39951496c336237"
+    },
+    "style-condition": {
+      "href": "./styles/condition.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Surface condition",
+      "description": "Green excellent, light green good, yellow fair, orange poor, dark red failed. Runways with no recorded condition (about half) are thin grey lines.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2871,
+      "file:checksum": "122011fef24667dfe0aa4b4b0eca946e6c48d5a318c39d1b1f8ca151d7e5ccbaa1df"
+    },
+    "style-ownership": {
+      "href": "./styles/ownership.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Ownership of the airport",
+      "description": "Runways coloured by who owns the airport they belong to: green public, mauve private, bright blue Air Force, navy Navy, brown Army, red Coast Guard.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2146,
+      "file:checksum": "1220cd42b6d9c6f7156bbd7f66d29aaf98785ddf3bc9e382e6d5a44ef4b40ebd8ad5"
+    },
+    "style-public-private-use": {
+      "href": "./styles/public-private-use.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Public or private use of the airport",
+      "description": "Pink runways belong to airports open to the public; slate-blue ones to private-use airports.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1994,
+      "file:checksum": "12208c1ca660cf74d3dcbcea91efb1d3338a373a56c9d0085986dd87c448433f5889"
+    },
+    "style-runway-numbers": {
+      "href": "./styles/runway-numbers.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runways with identifiers",
+      "description": "Surface-coloured runways labelled with their identifier (for example 04L/22R) along the line from zoom 10.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2865,
+      "file:checksum": "1220c69892b04d24b43a29cd1aeeedf1d02a8ab7bae457a9051710bb33f53f2d4ed1"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 249772,
+      "file:checksum": "1220bfda3702a13f8a0325e2aa0ecbafc32f54162f5c63d106afff3354ab3351b471"
+    },
+    "source-apt-csv-zip": {
+      "href": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_APT_CSV.zip",
+      "type": "application/zip",
+      "title": "APT CSV bundle, NASR cycle 2026-11-26 (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-nasr-readme": {
+      "href": "https://nfdc.faa.gov/webContent/28DaySub/2026-11-26/README.txt",
+      "type": "text/plain",
+      "title": "NASR subscription README for this cycle",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-runways/collection.json",
+      "type": "application/json",
+      "title": "Runways (FAA NASR)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/us-faa-runways.png",
+      "type": "image/png",
+      "title": "Runways (FAA NASR) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/",
+      "type": "text/html",
+      "title": "FAA NASR 28-Day Subscription (APT CSV files) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.law.cornell.edu/uscode/text/17/105",
+      "type": "text/html",
+      "title": "Public domain (work of the US Government, 17 U.S.C. § 105)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./us-faa-runways.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FAA NASR runways, PMTiles (layer: us-faa-runways)",
+      "pmtiles:layers": [
+        "us-faa-runways"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-runways/collection.json",
+      "type": "text/html",
+      "title": "Runways (FAA NASR) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "NASR cycle effective 2026-11-26",
+  "airports:nasr_cycle": "2026-11-26"
+}

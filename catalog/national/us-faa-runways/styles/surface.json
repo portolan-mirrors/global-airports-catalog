@@ -1,0 +1,239 @@
+{
+  "version": 8,
+  "name": "FAA runways by surface",
+  "metadata": {
+    "portolan:collection": "national/us-faa-runways"
+  },
+  "sources": {
+    "us-faa-runways": {
+      "type": "vector",
+      "url": "pmtiles://../us-faa-runways.pmtiles",
+      "attribution": "FAA NASR (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "hard-water-other",
+      "type": "line",
+      "source": "us-faa-runways",
+      "source-layer": "us-faa-runways",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round",
+        "line-sort-key": [
+          "get",
+          "len_rank"
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "surface_class"
+          ],
+          "paved",
+          "#2d3047",
+          "unpaved",
+          "#c17f24",
+          "water",
+          "#1d9bd6",
+          "other",
+          "#b56fc4",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            0.6,
+            4,
+            0.9,
+            5,
+            1.4
+          ],
+          7,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            0.8,
+            3,
+            1.2,
+            4,
+            1.8,
+            5,
+            2.4
+          ],
+          10,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            1.2,
+            3,
+            1.8,
+            4,
+            2.6,
+            5,
+            3.4
+          ],
+          14,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            3,
+            3,
+            4.5,
+            4,
+            6,
+            5,
+            8
+          ]
+        ],
+        "line-opacity": 0.95
+      },
+      "filter": [
+        "!",
+        [
+          "==",
+          [
+            "get",
+            "surface_class"
+          ],
+          "unpaved"
+        ]
+      ]
+    },
+    {
+      "id": "unpaved",
+      "type": "line",
+      "source": "us-faa-runways",
+      "source-layer": "us-faa-runways",
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "round",
+        "line-sort-key": [
+          "get",
+          "len_rank"
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "surface_class"
+          ],
+          "paved",
+          "#2d3047",
+          "unpaved",
+          "#c17f24",
+          "water",
+          "#1d9bd6",
+          "other",
+          "#b56fc4",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            0.6,
+            4,
+            0.9,
+            5,
+            1.4
+          ],
+          7,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            0.8,
+            3,
+            1.2,
+            4,
+            1.8,
+            5,
+            2.4
+          ],
+          10,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            1.2,
+            3,
+            1.8,
+            4,
+            2.6,
+            5,
+            3.4
+          ],
+          14,
+          [
+            "step",
+            [
+              "get",
+              "len_rank"
+            ],
+            3,
+            3,
+            4.5,
+            4,
+            6,
+            5,
+            8
+          ]
+        ],
+        "line-opacity": 0.95,
+        "line-dasharray": [
+          3,
+          1.5
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "surface_class"
+        ],
+        "unpaved"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "version": 8,
+  "name": "Closed airports",
+  "metadata": {
+    "portolan:collection": "ourairports/airports"
+  },
+  "sources": {
+    "airports": {
+      "type": "vector",
+      "url": "pmtiles://../airports.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "closed",
+      "type": "circle",
+      "source": "airports",
+      "source-layer": "airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "continent"
+          ],
+          "AF",
+          "#e41a1c",
+          "AN",
+          "#999999",
+          "AS",
+          "#ff7f00",
+          "EU",
+          "#377eb8",
+          "NA",
+          "#4daf4a",
+          "OC",
+          "#984ea3",
+          "SA",
+          "#a65628",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.6,
+          9,
+          4.2,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "continent"
+          ],
+          "AF",
+          "rgba(255,255,255,0.85)",
+          "AN",
+          "rgba(20,20,20,0.6)",
+          "AS",
+          "rgba(20,20,20,0.6)",
+          "EU",
+          "rgba(20,20,20,0.6)",
+          "NA",
+          "rgba(20,20,20,0.6)",
+          "OC",
+          "rgba(255,255,255,0.85)",
+          "SA",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "type_rank"
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "type"
+        ],
+        "closed"
+      ]
+    }
+  ]
+}

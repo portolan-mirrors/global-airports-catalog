@@ -1,0 +1,97 @@
+{
+  "version": 8,
+  "name": "Argentina aerodromes by region code",
+  "metadata": {
+    "portolan:collection": "national/ar-anac-airports"
+  },
+  "sources": {
+    "ar-anac-airports": {
+      "type": "vector",
+      "url": "pmtiles://../ar-anac-airports.pmtiles",
+      "attribution": "Secretaría de Transporte, Argentina (CC BY 4.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "region",
+      "type": "circle",
+      "source": "ar-anac-airports",
+      "source-layer": "ar-anac-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "region"
+          ],
+          "RACE",
+          "#f59f00",
+          "RANO",
+          "#d6336c",
+          "RASU",
+          "#1c7ed6",
+          "RANE",
+          "#2b8a3e",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.6,
+          5,
+          3,
+          9,
+          5,
+          13,
+          7.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "region"
+          ],
+          "RACE",
+          "rgba(20,20,20,0.6)",
+          "RANO",
+          "rgba(255,255,255,0.85)",
+          "RASU",
+          "rgba(20,20,20,0.6)",
+          "RANE",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      }
+    }
+  ]
+}

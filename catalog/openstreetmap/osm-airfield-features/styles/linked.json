@@ -1,0 +1,217 @@
+{
+  "version": 8,
+  "name": "Inside an aerodrome outline",
+  "metadata": {
+    "portolan:collection": "openstreetmap/osm-airfield-features"
+  },
+  "sources": {
+    "osm-airfield-features": {
+      "type": "vector",
+      "url": "pmtiles://../osm-airfield-features.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL), via Overture Maps"
+    }
+  },
+  "layers": [
+    {
+      "id": "areas",
+      "type": "fill",
+      "source": "osm-airfield-features",
+      "source-layer": "osm-airfield-features",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Polygon"
+        ]
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "case",
+            [
+              "has",
+              "aerodrome_osm_id"
+            ],
+            "linked",
+            "not linked"
+          ],
+          "linked",
+          "#1b7837",
+          "#d6604d"
+        ],
+        "fill-opacity": 0.55,
+        "fill-outline-color": "rgba(40,40,40,0.5)"
+      }
+    },
+    {
+      "id": "lines",
+      "type": "line",
+      "source": "osm-airfield-features",
+      "source-layer": "osm-airfield-features",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-sort-key": [
+          "get",
+          "class_rank"
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "case",
+            [
+              "has",
+              "aerodrome_osm_id"
+            ],
+            "linked",
+            "not linked"
+          ],
+          "linked",
+          "#1b7837",
+          "#d6604d"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.6
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "runway",
+            1.2,
+            0.4
+          ],
+          12,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "runway",
+            6,
+            "taxiway",
+            2.5,
+            1.5
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "runway",
+            28,
+            "taxiway",
+            10,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "osm-airfield-features",
+      "source-layer": "osm-airfield-features",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ]
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "case",
+            [
+              "has",
+              "aerodrome_osm_id"
+            ],
+            "linked",
+            "not linked"
+          ],
+          "linked",
+          "#1b7837",
+          "#d6604d"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          14,
+          5
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "case",
+            [
+              "has",
+              "aerodrome_osm_id"
+            ],
+            "linked",
+            "not linked"
+          ],
+          "linked",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

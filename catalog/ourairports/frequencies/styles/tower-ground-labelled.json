@@ -1,0 +1,180 @@
+{
+  "version": 8,
+  "name": "Tower and ground frequencies",
+  "metadata": {
+    "portolan:collection": "ourairports/frequencies"
+  },
+  "sources": {
+    "frequencies": {
+      "type": "vector",
+      "url": "pmtiles://../frequencies.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "tower-ground",
+      "type": "circle",
+      "source": "frequencies",
+      "source-layer": "frequencies",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type_group"
+          ],
+          "tower",
+          "#c1272d",
+          "ground",
+          "#f7931e",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.6,
+          9,
+          4.2,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "type_group"
+          ],
+          "tower",
+          "rgba(255,255,255,0.85)",
+          "ground",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "group_rank"
+        ]
+      },
+      "filter": [
+        "match",
+        [
+          "get",
+          "type_group"
+        ],
+        [
+          "tower",
+          "ground"
+        ],
+        true,
+        false
+      ]
+    },
+    {
+      "id": "labels",
+      "type": "symbol",
+      "source": "frequencies",
+      "source-layer": "frequencies",
+      "minzoom": 9,
+      "filter": [
+        "match",
+        [
+          "get",
+          "type_group"
+        ],
+        [
+          "tower",
+          "ground"
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "text-field": [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "to-string",
+            [
+              "get",
+              "frequency_mhz"
+            ]
+          ],
+          11,
+          [
+            "concat",
+            [
+              "to-string",
+              [
+                "get",
+                "frequency_mhz"
+              ]
+            ],
+            "  ",
+            [
+              "coalesce",
+              [
+                "get",
+                "description"
+              ],
+              ""
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-anchor": "top",
+        "symbol-sort-key": [
+          "-",
+          10,
+          [
+            "get",
+            "group_rank"
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#2b2b2b",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.2
+      }
+    }
+  ],
+  "glyphs": "https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf"
+}

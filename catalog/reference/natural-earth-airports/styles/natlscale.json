@@ -1,0 +1,148 @@
+{
+  "version": 8,
+  "name": "Natural Earth airports by natlscale",
+  "metadata": {
+    "portolan:collection": "reference/natural-earth-airports"
+  },
+  "sources": {
+    "natural-earth-airports": {
+      "type": "vector",
+      "url": "pmtiles://../natural-earth-airports.pmtiles",
+      "attribution": "Made with Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "natlscale",
+      "type": "circle",
+      "source": "natural-earth-airports",
+      "source-layer": "natural-earth-airports",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "natlscale"
+          ],
+          "#eff3ff",
+          10,
+          "#d0d1e6",
+          15,
+          "#a6bddb",
+          20,
+          "#74a9cf",
+          30,
+          "#3690c0",
+          50,
+          "#0570b0",
+          100,
+          "#034e7b"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "scalerank"
+            ],
+            3.4,
+            3,
+            2.8,
+            5,
+            2.2,
+            7,
+            1.6,
+            9,
+            1.2
+          ],
+          4,
+          [
+            "step",
+            [
+              "get",
+              "scalerank"
+            ],
+            6.0,
+            3,
+            5.2,
+            5,
+            4.4,
+            7,
+            3.4,
+            9,
+            2.8
+          ],
+          8,
+          [
+            "step",
+            [
+              "get",
+              "scalerank"
+            ],
+            9,
+            3,
+            8,
+            5,
+            7,
+            7,
+            6,
+            9,
+            5
+          ]
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "natlscale"
+          ],
+          "rgba(20,20,20,0.6)",
+          10,
+          "rgba(20,20,20,0.6)",
+          15,
+          "rgba(20,20,20,0.6)",
+          20,
+          "rgba(20,20,20,0.6)",
+          30,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(255,255,255,0.85)",
+          100,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "natlscale"
+        ]
+      }
+    }
+  ]
+}

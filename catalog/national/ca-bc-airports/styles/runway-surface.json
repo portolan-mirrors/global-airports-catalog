@@ -1,0 +1,121 @@
+{
+  "version": 8,
+  "name": "BC Airports by runway surface",
+  "metadata": {
+    "portolan:collection": "national/ca-bc-airports"
+  },
+  "sources": {
+    "ca-bc-airports": {
+      "type": "vector",
+      "url": "pmtiles://../ca-bc-airports.pmtiles",
+      "attribution": "Contains information licensed under the Open Government Licence – British Columbia."
+    }
+  },
+  "layers": [
+    {
+      "id": "surface",
+      "type": "circle",
+      "source": "ca-bc-airports",
+      "source-layer": "ca-bc-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "runway_surface_class"
+          ],
+          "water",
+          "#4cc9f0",
+          "asphalt",
+          "#3a0ca3",
+          "concrete",
+          "#7b2cbf",
+          "gravel",
+          "#9c6644",
+          "turf",
+          "#70a037",
+          "grass",
+          "#b5e48c",
+          "wood",
+          "#bc6c25",
+          "combination",
+          "#f72585",
+          "other single word",
+          "#ff9f1c",
+          "no surface stated",
+          "#d0d0d0",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.8,
+          5,
+          3.2,
+          9,
+          5,
+          13,
+          7.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "runway_surface_class"
+          ],
+          "water",
+          "rgba(20,20,20,0.6)",
+          "asphalt",
+          "rgba(255,255,255,0.85)",
+          "concrete",
+          "rgba(255,255,255,0.85)",
+          "gravel",
+          "rgba(255,255,255,0.85)",
+          "turf",
+          "rgba(20,20,20,0.6)",
+          "grass",
+          "rgba(20,20,20,0.6)",
+          "wood",
+          "rgba(20,20,20,0.6)",
+          "combination",
+          "rgba(20,20,20,0.6)",
+          "other single word",
+          "rgba(20,20,20,0.6)",
+          "no surface stated",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      }
+    }
+  ]
+}

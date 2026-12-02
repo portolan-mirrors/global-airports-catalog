@@ -1,0 +1,72 @@
+{
+  "version": 8,
+  "name": "IGN aerodromes: mapped outline or placeholder",
+  "metadata": {
+    "portolan:collection": "national/fr-ign-aerodromes"
+  },
+  "sources": {
+    "fr-ign-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../fr-ign-aerodromes.pmtiles",
+      "attribution": "IGN – BD TOPO® (Licence Ouverte 2.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "outline",
+      "type": "fill",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "outline_kind"
+          ],
+          "Mapped outline",
+          "#2a7f62",
+          "Placeholder square (5 m)",
+          "#c77d2a",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "outline-outline",
+      "type": "line",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "outline_kind"
+          ],
+          "Mapped outline",
+          "#2a7f62",
+          "Placeholder square (5 m)",
+          "#c77d2a",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "derived/airport-access",
+  "title": "Distance to the nearest airport (H3 grid)",
+  "description": "How far every piece of land is from an airport. An [H3](https://h3geo.org/) grid at resolution 5 (590,432 cells of about 250 km² each) covers the land, and each cell records the straight-line distance to the nearest airport of four kinds: any open runway airport, one with a paved runway of at least 1,500 m, one with scheduled airline service, and a large airport, with the ident of that airport and the count of airports within 50 and 100 km. Computed from the [OurAirports airports](../../ourairports/airports/README.md) collection, so it is public domain and inherits that collection's completeness: a remote strip missing from OurAirports makes its area look farther than it is. Distances are great-circle, not travel time. Read the [AGENTS.md](AGENTS.md) guide for recipes.",
+  "license": "other",
+  "keywords": [
+    "airports",
+    "accessibility",
+    "remoteness",
+    "H3",
+    "distance",
+    "derived"
+  ],
+  "providers": [
+    {
+      "name": "OurAirports",
+      "description": "Producer of the airport points every distance is measured to.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ourairports.com/"
+    },
+    {
+      "name": "Natural Earth",
+      "description": "Producer of the 1:50m land polygons that define which cells are on land.",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.naturalearthdata.com/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Derived from OurAirports (public domain) and Natural Earth (public domain) by Portolan Mirrors",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -89.949986,
+          180.0,
+          83.716616
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:37:38Z",
+  "table:row_count": 590432,
+  "table:columns": [
+    {
+      "name": "h3_cell",
+      "type": "string",
+      "description": "Derived. H3 cell index at resolution 5 (average area about 253 km², see the [H3 resolution table](https://h3geo.org/docs/core-library/restable/)). A cell is included if it overlaps a Natural Earth 1:50m land polygon."
+    },
+    {
+      "name": "cell_area_km2",
+      "type": "float64",
+      "description": "Derived. Area of the cell on the sphere, km² (h3.cell_area)."
+    },
+    {
+      "name": "dist_any_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in km from the cell centre to the nearest an open land airport of any size (OurAirports type large_airport, medium_airport or small_airport; heliports, seaplane bases, balloonports and closed fields excluded). Filter used on the airports collection: `type IN ('large_airport','medium_airport','small_airport')`. Straight-line distance, not travel time."
+    },
+    {
+      "name": "nearest_any_ident",
+      "type": "string",
+      "description": "Derived. OurAirports ident of that nearest airport (any open runway airport); joins to the airports collection's `ident`."
+    },
+    {
+      "name": "airports_within_50km",
+      "type": "int32",
+      "description": "Derived. Number of open land airports (large, medium or small) within 50 km of the cell centre."
+    },
+    {
+      "name": "airports_within_100km",
+      "type": "int32",
+      "description": "Derived. Number of open land airports (large, medium or small) within 100 km of the cell centre."
+    },
+    {
+      "name": "dist_paved_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in km from the cell centre to the nearest an open land airport whose longest open runway is at least 1,500 m (4,921 ft) and paved, from the airports collection's derived best_surface and longest_runway_ft (about the length a regional jet or a C-130 needs; this is a rule of thumb, not a published threshold). Filter used on the airports collection: `type IN ('large_airport','medium_airport','small_airport') AND best_surface = 'paved' AND longest_runway_ft >= 4921`. Straight-line distance, not travel time."
+    },
+    {
+      "name": "nearest_paved_ident",
+      "type": "string",
+      "description": "Derived. OurAirports ident of that nearest airport (paved runway of 1,500 m or more); joins to the airports collection's `ident`."
+    },
+    {
+      "name": "dist_scheduled_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in km from the cell centre to the nearest an airport OurAirports flags with current scheduled airline service (any type except closed). Filter used on the airports collection: `scheduled_service AND type <> 'closed'`. Straight-line distance, not travel time."
+    },
+    {
+      "name": "nearest_scheduled_ident",
+      "type": "string",
+      "description": "Derived. OurAirports ident of that nearest airport (scheduled airline service); joins to the airports collection's `ident`."
+    },
+    {
+      "name": "nearest_scheduled_iata",
+      "type": "string",
+      "description": "Derived. IATA code of the nearest airport with scheduled service, where it has one."
+    },
+    {
+      "name": "nearest_scheduled_name",
+      "type": "string",
+      "description": "Derived. Name of the nearest airport with scheduled service."
+    },
+    {
+      "name": "dist_large_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in km from the cell centre to the nearest an OurAirports large_airport, defined in the OurAirports map legend as having scheduled major airline service with millions of passengers a year, or a major military base. Filter used on the airports collection: `type = 'large_airport'`. Straight-line distance, not travel time."
+    },
+    {
+      "name": "nearest_large_ident",
+      "type": "string",
+      "description": "Derived. OurAirports ident of that nearest airport (large airport); joins to the airports collection's `ident`."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. The H3 cell boundary as a polygon (OGC:CRS84). Cells that cross the antimeridian are split into a two-part MultiPolygon."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./airport-access.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Distance to nearest airport, H3 r5 land cells, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 49413031,
+      "file:checksum": "1220aaa72f973a1a780c88aa493997bc13e97a53852fbcf7b5f08673eb376a5edaec",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 590432
+    },
+    "pmtiles": {
+      "href": "./airport-access.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Distance to nearest airport, PMTiles (layer: airport-access)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 68719562,
+      "file:checksum": "122056e8b0de13cbdcb96f68452bb16144a29a8d11f43991c7feff4819ba3c0cb49e",
+      "pmtiles:layers": [
+        "airport-access"
+      ]
+    },
+    "style-scheduled-service": {
+      "href": "./styles/scheduled-service.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Distance to scheduled airline service",
+      "description": "Yellow cells are close to an airport with scheduled airline service, dark purple ones far from it: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 955,
+      "file:checksum": "12206e2d4f4a7be1cfd38fbbf78abf7aeb71c73e9e2774866091ee653d509f44445f"
+    },
+    "style-paved-runway": {
+      "href": "./styles/paved-runway.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Distance to a paved runway of 1,500 m or more",
+      "description": "Pale cells are close to an open airport with a paved runway of at least 1,500 m, dark ones far: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 956,
+      "file:checksum": "12201e24a63d7b1ce7a1491c7047d252405d6d02cdcf31e3025814ff1ead0ae8c6da"
+    },
+    "style-any-airport": {
+      "href": "./styles/any-airport.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Distance to any runway airport",
+      "description": "Pale green cells are close to an open land airport of any size, dark blue ones far: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 950,
+      "file:checksum": "1220b78647bc6111d3403e20f301fd0b08d7e50f26802712a55d10a69f8e087ce66b"
+    },
+    "style-large-airport": {
+      "href": "./styles/large-airport.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Distance to a large airport",
+      "description": "Pale orange cells are close to an OurAirports large airport, dark brown ones far: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 949,
+      "file:checksum": "12201700286d6948dace9865d9a370f341e3439e2a22951d5d09b6d6b7b1672a58f8"
+    },
+    "style-airports-within-50km": {
+      "href": "./styles/airports-within-50km.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway airports within 50 km",
+      "description": "How many open land airports lie within 50 km of the cell centre: none (grey), 1, 2-4, 5-9, 10-24, 25-49, 50 or more (dark red).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 950,
+      "file:checksum": "122005d878f043fb74a25cb98456f9b5e56af922e6c8ddd51df0b4fe9cfe9473c264"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 338645,
+      "file:checksum": "1220689a026f514c0c3ffbac2498dd0fd4c857dfc2fa21cc82130faa27b082ae2e94"
+    },
+    "source-airports-csv": {
+      "href": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+      "type": "text/csv",
+      "title": "airports.csv, OurAirports nightly dump (input)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-ne-land": {
+      "href": "https://naciscdn.org/naturalearth/50m/physical/ne_50m_land.zip",
+      "type": "application/zip",
+      "title": "Natural Earth 1:50m land polygons (input)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Derived: cross-source products"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/collection.json",
+      "type": "application/json",
+      "title": "Distance to the nearest airport (H3 grid)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/airport-access.png",
+      "type": "image/png",
+      "title": "Distance to the nearest airport (H3 grid) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "Computed from OurAirports airports (this catalog) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "Public domain (derived only from public-domain OurAirports data)"
+    },
+    {
+      "rel": "related",
+      "href": "https://h3geo.org/docs/core-library/restable/",
+      "type": "text/html",
+      "title": "H3 cell areas by resolution"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./airport-access.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Distance to nearest airport, PMTiles (layer: airport-access)",
+      "pmtiles:layers": [
+        "airport-access"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/collection.json",
+      "type": "text/html",
+      "title": "Distance to the nearest airport (H3 grid) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry"
+}

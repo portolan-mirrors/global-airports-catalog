@@ -1,0 +1,80 @@
+{
+  "version": 8,
+  "name": "IGN runways by function",
+  "metadata": {
+    "portolan:collection": "national/fr-ign-runways"
+  },
+  "sources": {
+    "fr-ign-runways": {
+      "type": "vector",
+      "url": "pmtiles://../fr-ign-runways.pmtiles",
+      "attribution": "IGN – BD TOPO® (Licence Ouverte 2.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "function",
+      "type": "fill",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "fonction_label"
+          ],
+          "Not specified",
+          "#9aa5b1",
+          "Piste d'envol",
+          "#c0392b",
+          "Aire de stationnement",
+          "#e6a117",
+          "Aire de circulation",
+          "#2e86c1",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.9
+      }
+    },
+    {
+      "id": "function-outline",
+      "type": "line",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "fonction_label"
+          ],
+          "Not specified",
+          "#9aa5b1",
+          "Piste d'envol",
+          "#c0392b",
+          "Aire de stationnement",
+          "#e6a117",
+          "Aire de circulation",
+          "#2e86c1",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    }
+  ]
+}

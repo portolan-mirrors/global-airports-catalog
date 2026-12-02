@@ -1,0 +1,232 @@
+{
+  "version": 8,
+  "name": "VOR family with frequencies",
+  "metadata": {
+    "portolan:collection": "ourairports/navaids"
+  },
+  "sources": {
+    "navaids": {
+      "type": "vector",
+      "url": "pmtiles://../navaids.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "vor",
+      "type": "circle",
+      "source": "navaids",
+      "source-layer": "navaids",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "VOR-DME",
+          "#e7298a",
+          "VORTAC",
+          "#7570b3",
+          "VOR",
+          "#1f78b4",
+          "TACAN",
+          "#66a61e",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            1.0,
+            4,
+            1.8
+          ],
+          5,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            1.8,
+            4,
+            3
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            3,
+            4,
+            4.5
+          ],
+          13,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            5,
+            4,
+            7
+          ]
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "VOR-DME",
+          "rgba(20,20,20,0.6)",
+          "VORTAC",
+          "rgba(20,20,20,0.6)",
+          "VOR",
+          "rgba(255,255,255,0.85)",
+          "TACAN",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "type_rank"
+        ]
+      },
+      "filter": [
+        "match",
+        [
+          "get",
+          "type"
+        ],
+        [
+          "VOR",
+          "VOR-DME",
+          "VORTAC",
+          "TACAN"
+        ],
+        true,
+        false
+      ]
+    },
+    {
+      "id": "labels",
+      "type": "symbol",
+      "source": "navaids",
+      "source-layer": "navaids",
+      "minzoom": 6,
+      "filter": [
+        "match",
+        [
+          "get",
+          "type"
+        ],
+        [
+          "VOR",
+          "VOR-DME",
+          "VORTAC",
+          "TACAN"
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "text-field": [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "get",
+            "ident"
+          ],
+          8,
+          [
+            "case",
+            [
+              "has",
+              "frequency_mhz"
+            ],
+            [
+              "concat",
+              [
+                "get",
+                "ident"
+              ],
+              "  ",
+              [
+                "to-string",
+                [
+                  "get",
+                  "frequency_mhz"
+                ]
+              ]
+            ],
+            [
+              "get",
+              "ident"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-anchor": "top",
+        "symbol-sort-key": [
+          "-",
+          10,
+          [
+            "get",
+            "type_rank"
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#2b2b2b",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.2
+      }
+    }
+  ],
+  "glyphs": "https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf"
+}

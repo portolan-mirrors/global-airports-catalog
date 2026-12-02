@@ -1,0 +1,111 @@
+{
+  "version": 8,
+  "name": "Best runway surface",
+  "metadata": {
+    "portolan:collection": "ourairports/airports"
+  },
+  "sources": {
+    "airports": {
+      "type": "vector",
+      "url": "pmtiles://../airports.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "surface",
+      "type": "circle",
+      "source": "airports",
+      "source-layer": "airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "best_surface"
+          ],
+          "paved",
+          "#3d3d8f",
+          "unpaved",
+          "#8c6d31",
+          "water",
+          "#2aa1d3",
+          "other or unknown",
+          "#c7a3d9",
+          "no runway data",
+          "#d0d0d0",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.6,
+          9,
+          4.2,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "best_surface"
+          ],
+          "paved",
+          "rgba(255,255,255,0.85)",
+          "unpaved",
+          "rgba(255,255,255,0.85)",
+          "water",
+          "rgba(20,20,20,0.6)",
+          "other or unknown",
+          "rgba(20,20,20,0.6)",
+          "no runway data",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "best_surface"
+          ],
+          "paved",
+          4,
+          "water",
+          3,
+          "unpaved",
+          2,
+          1
+        ]
+      }
+    }
+  ]
+}

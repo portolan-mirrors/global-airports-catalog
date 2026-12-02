@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Public or private use",
+  "metadata": {
+    "portolan:collection": "national/us-faa-airports"
+  },
+  "sources": {
+    "us-faa-airports": {
+      "type": "vector",
+      "url": "pmtiles://../us-faa-airports.pmtiles",
+      "attribution": "FAA NASR (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "use",
+      "type": "circle",
+      "source": "us-faa-airports",
+      "source-layer": "us-faa-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "facility_use_code"
+          ],
+          "PU",
+          "#d6336c",
+          "PR",
+          "#7a9bb0",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.4,
+          9,
+          3.8,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.88,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "facility_use_code"
+          ],
+          "PU",
+          "rgba(255,255,255,0.85)",
+          "PR",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "facility_use_code"
+          ],
+          "PU",
+          2,
+          1
+        ]
+      }
+    }
+  ]
+}

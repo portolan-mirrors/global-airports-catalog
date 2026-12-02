@@ -1,0 +1,46 @@
+{
+  "version": 8,
+  "name": "Distance to a paved 1,500 m runway",
+  "metadata": {
+    "portolan:collection": "derived/airport-access"
+  },
+  "sources": {
+    "airport-access": {
+      "type": "vector",
+      "url": "pmtiles://../airport-access.pmtiles",
+      "attribution": "Derived from OurAirports and Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "cells",
+      "type": "fill",
+      "source": "airport-access",
+      "source-layer": "airport-access",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "dist_paved_km"
+          ],
+          "#fcfdbf",
+          25,
+          "#feb078",
+          50,
+          "#f1605d",
+          100,
+          "#c43c75",
+          200,
+          "#832681",
+          400,
+          "#451077",
+          800,
+          "#0b0924"
+        ],
+        "fill-opacity": 0.78,
+        "fill-outline-color": "rgba(0,0,0,0)"
+      }
+    }
+  ]
+}

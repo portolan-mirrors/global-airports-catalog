@@ -1,0 +1,129 @@
+{
+  "version": 8,
+  "name": "Lit and unlit runways",
+  "metadata": {
+    "portolan:collection": "ourairports/runways"
+  },
+  "sources": {
+    "runways": {
+      "type": "vector",
+      "url": "pmtiles://../runways.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "legend",
+      "type": "fill",
+      "source": "runways",
+      "source-layer": "runways",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "metadata": {
+        "portolan:note": "Draws nothing. Carries the colour classes so the browser can build a legend; line layers get none."
+      },
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "lighting"
+          ],
+          "lit",
+          "#ffb703",
+          "unlit",
+          "#4a6670",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0
+      }
+    },
+    {
+      "id": "unlit",
+      "type": "line",
+      "source": "runways",
+      "source-layer": "runways",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#4a6670",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0.6,
+          8,
+          1.2,
+          11,
+          2.2,
+          14,
+          4,
+          17,
+          8
+        ],
+        "line-opacity": 0.9
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "lighting"
+        ],
+        "unlit"
+      ]
+    },
+    {
+      "id": "lit",
+      "type": "line",
+      "source": "runways",
+      "source-layer": "runways",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#ffb703",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0.6,
+          8,
+          1.2,
+          11,
+          2.2,
+          14,
+          4,
+          17,
+          8
+        ],
+        "line-opacity": 0.9
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "lighting"
+        ],
+        "lit"
+      ]
+    }
+  ]
+}

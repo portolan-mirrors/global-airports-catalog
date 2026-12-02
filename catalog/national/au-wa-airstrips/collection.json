@@ -1,0 +1,387 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/au-wa-airstrips",
+  "title": "Western Australia community aerodromes and airstrips (DOT-039)",
+  "description": "176 community airports and aerodromes in Western Australia from the Department of Transport's layer \"Community Aerodrome Locations (DOT-039)\", as points. The record describes them as \"Community airport or aerodrome locations depicting the Regional Airports Development Scheme funded by the Department of Transport, Western Australia\", including \"indigenous airstrip locations, as well as Local, State and Commonwealth Government airport locations\". 41 rows have the type ABORIGINAL AIRSTRIP, a category OurAirports does not carry. There are no ICAO, IATA or national codes in the layer, so the link to OurAirports (`ourairports_id`) is by position. State scope: CC BY 3.0 AU.",
+  "license": "CC-BY-3.0-AU",
+  "keywords": [
+    "airports",
+    "aerodromes",
+    "airstrips",
+    "Aboriginal airstrips",
+    "Western Australia",
+    "Regional Airports Development Scheme",
+    "Department of Transport",
+    "CC BY 3.0 AU"
+  ],
+  "providers": [
+    {
+      "name": "Department of Transport, Government of Western Australia",
+      "description": "Publishes Community Aerodrome Locations (DOT-039) through the Landgate Shared Land Information Platform (SLIP) and the Western Australia data catalogue.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://catalogue.data.wa.gov.au/dataset/department-of-transport-aviation"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Department of Transport (Western Australia), Community Aerodrome Locations (DOT-039), via Landgate SLIP. CC BY 3.0 AU",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          113.57699,
+          -34.953503,
+          128.929981,
+          -13.979803
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:38:34Z",
+  "table:row_count": 176,
+  "table:columns": [
+    {
+      "name": "objectid",
+      "type": "int32",
+      "description": "Source field `objectid` (alias `OBJECTID`). Integer row id, used here as the row key."
+    },
+    {
+      "name": "aerodrome_name",
+      "type": "string",
+      "description": "Source field `aerodrome_name` (alias `AERODROME NAME`). Name in capitals as published."
+    },
+    {
+      "name": "alternate_name",
+      "type": "string",
+      "description": "Source field `alternate_name` (alias `ALTERNATE NAME`). Another name, for example the station or park."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "Source field `type` (alias `TYPE`). Aerodrome type: LOCAL GOVT, ABORIGINAL AIRSTRIP, REGULAR PASSENGER TRANSPORT, PRIVATE, STATE GOVT or COMMONWEALTH. The layer definition gives no description."
+    },
+    {
+      "name": "is_aboriginal_airstrip",
+      "type": "boolean",
+      "description": "Derived. True where `type` is ABORIGINAL AIRSTRIP."
+    },
+    {
+      "name": "owner_or_operator",
+      "type": "string",
+      "description": "Source field `owner_or_operator` (alias `OWNER OR OPERATOR`). Free text; present for few rows."
+    },
+    {
+      "name": "shire",
+      "type": "string",
+      "description": "Source field `shire` (alias `SHIRE`). Local government area, for example SHIRE OF HALLS CREEK."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Source field `region` (alias `REGION`). One of ten Department of Transport regions (KIMBERLEY, WHEATBELT and so on)."
+    },
+    {
+      "name": "latitude",
+      "type": "float64",
+      "description": "Source field `latitude` (alias `LATITUDE`). Decimal degrees. Agrees with the geometry except where `attribute_offset_m` is large."
+    },
+    {
+      "name": "longitude",
+      "type": "float64",
+      "description": "Source field `longitude` (alias `LONGITUDE`). Decimal degrees. Agrees with the geometry except where `attribute_offset_m` is large."
+    },
+    {
+      "name": "attribute_offset_m",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in metres between the geometry and the point (`longitude`, `latitude`) from the attribute columns."
+    },
+    {
+      "name": "rems",
+      "type": "string",
+      "description": "Source field `rems` (alias `REMS`). Y or null. Meaning not stated by the producer."
+    },
+    {
+      "name": "rass",
+      "type": "string",
+      "description": "Source field `rass` (alias `RASS`). Y or null. Meaning not stated by the producer."
+    },
+    {
+      "name": "service_flags",
+      "type": "string",
+      "description": "Derived. 'REMS and RASS', 'REMS only', 'RASS only' or 'neither flag', from `rems` and `rass`."
+    },
+    {
+      "name": "tile_rank",
+      "type": "int32",
+      "description": "Derived. Drawing priority for tiles: 3 regular passenger transport, 2 Aboriginal airstrip, 1 other."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matching row in the OurAirports airports collection, or null. Rule in this collection's README and AGENTS.md; join with `airports.id` in [ourairports/airports](../../ourairports/airports/README.md)."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matching OurAirports row (its URL key), or null."
+    },
+    {
+      "name": "ourairports_match",
+      "type": "string",
+      "description": "Derived. How the OurAirports row was found: the code pair that agreed, or the distance rule. Null where there is no match."
+    },
+    {
+      "name": "ourairports_status",
+      "type": "string",
+      "description": "Derived. 'in OurAirports' where `ourairports_id` is set, otherwise 'not in OurAirports' (no code agreed and no point lay within the distance rule). Used by the OurAirports coverage style."
+    },
+    {
+      "name": "ourairports_distance_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in kilometres between this row's point and the matched OurAirports point. Large values on a code match point to a coordinate error on one side."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "The layer's point geometry (WKB, OGC:CRS84), requested from the service in EPSG:4326."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./au-wa-airstrips.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "WA Community Aerodrome Locations (DOT-039), GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 21060,
+      "file:checksum": "1220baf57fc2d6c16a203843022c78a41801f05de24ed62c3df63d52a8c6faac4bc8",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 176
+    },
+    "pmtiles": {
+      "href": "./au-wa-airstrips.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "WA Community Aerodrome Locations (DOT-039), PMTiles (layer: au-wa-airstrips)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 169073,
+      "file:checksum": "12202886106ea121f6b12f755a47ff8163a044ca8071e8029add0a84763bd6405ae9",
+      "pmtiles:layers": [
+        "au-wa-airstrips"
+      ]
+    },
+    "style-type": {
+      "href": "./styles/type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of aerodrome (type)",
+      "description": "The layer's `type` field: orange Aboriginal airstrips, blue local government, purple regular passenger transport, green private, amber state government and dark grey Commonwealth aerodromes. Aboriginal airstrips and passenger-transport aerodromes are drawn on top.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2213,
+      "file:checksum": "1220df0f652bf2094c342a2a85ce8ee1ed7e10171e83b172ab58df168b8f96b200e6"
+    },
+    "style-aboriginal": {
+      "href": "./styles/aboriginal.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Aboriginal community airstrips",
+      "description": "Aboriginal airstrips in orange, every other aerodrome in light grey. The layer's description says the sites \"include indigenous airstrip locations\"; the `type` value is ABORIGINAL AIRSTRIP.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1676,
+      "file:checksum": "122025ccb56dd68f2269c33442790b69352a17439996540d0579deff53227ca2ccdb"
+    },
+    "style-region": {
+      "href": "./styles/region.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Region (region)",
+      "description": "The layer's `region` field, ten values: Kimberley orange, Pilbara crimson, Gascoyne plum, Mid West indigo, Goldfields-Esperance blue, Wheatbelt teal, Great Southern green, South West olive, Perth amber, Peel grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2571,
+      "file:checksum": "122049925bd5ee0a948d473c04a7dac7eb44fd981e39e3ad5b9a49a1a7d4868e0b8c"
+    },
+    "style-service-flags": {
+      "href": "./styles/service-flags.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "REMS and RASS flags",
+      "description": "Violet where both the `rems` and `rass` fields are Y, pink REMS only, cyan RASS only, light grey neither. The layer does not define what REMS and RASS mean; the colours show only which fields are set.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2100,
+      "file:checksum": "12205869aa14fa672251fc796bd68f8410c58171f5c23894f2b0b9b58c9622fb6ffd"
+    },
+    "style-ourairports": {
+      "href": "./styles/ourairports.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Present in OurAirports",
+      "description": "Teal where the row was matched to an OurAirports airport (within 1 km, or within 3 km with a shared name word), red where it was not. There are no shared codes to match on.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1943,
+      "file:checksum": "122080e2a23a430719834fa749ed10e4408be3552b3f9a7e2ecec53ebcbf91e8a825"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 45665,
+      "file:checksum": "1220744d4fb2e86d9a81c5955a6ac36b9a81eecf873c6eb6c36ca368e7acd4736c69"
+    },
+    "source-arcgis-query": {
+      "href": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Transport/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultRecordCount=2000",
+      "type": "application/geo+json",
+      "title": "ArcGIS REST query, GeoJSON (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-layer-metadata": {
+      "href": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Transport/MapServer/0?f=pjson",
+      "type": "application/json",
+      "title": "ArcGIS layer definition (field names and aliases)",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-zip": {
+      "href": "https://catalogue.data.wa.gov.au/dataset/fee2551e-a278-40ad-a115-01a173bffad6/resource/acb1238c-db03-4064-bef1-7566d0e0a8ad/download/dot_aviation_20241211.zip",
+      "type": "application/zip",
+      "title": "dot_aviation_20241211.zip (shapefile, geodatabase, MapInfo; not used by the builder)",
+      "roles": [
+        "source"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/au-wa-airstrips/collection.json",
+      "type": "application/json",
+      "title": "Western Australia community aerodromes and airstrips (DOT-039)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/au-wa-airstrips.png",
+      "type": "image/png",
+      "title": "Western Australia community aerodromes and airstrips (DOT-039) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.gov.au/data/dataset/department-of-transport-aviation",
+      "type": "text/html",
+      "title": "Community Aerodrome Locations (DOT-039), Department of Transport, Western Australia (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "http://creativecommons.org/licenses/by/3.0/au/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 3.0 Australia"
+    },
+    {
+      "rel": "related",
+      "href": "https://catalogue.data.wa.gov.au/dataset/department-of-transport-aviation",
+      "type": "text/html",
+      "title": "Original record on the Western Australia data catalogue"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./au-wa-airstrips.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "WA Community Aerodrome Locations (DOT-039), PMTiles (layer: au-wa-airstrips)",
+      "pmtiles:layers": [
+        "au-wa-airstrips"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/au-wa-airstrips/collection.json",
+      "type": "text/html",
+      "title": "Western Australia community aerodromes and airstrips (DOT-039) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "DOT-039 ArcGIS layer; catalogue record modified 2026-09-30; zip dated 2024-12-11"
+}

@@ -1,0 +1,101 @@
+{
+  "version": 8,
+  "name": "Swiss aerodromes by type",
+  "metadata": {
+    "portolan:collection": "national/ch-foca-aerodromes"
+  },
+  "sources": {
+    "ch-foca-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../ch-foca-aerodromes.pmtiles",
+      "attribution": "Federal Office of Civil Aviation FOCA (BAZL), Civil and military aerodromes"
+    }
+  },
+  "layers": [
+    {
+      "id": "type",
+      "type": "circle",
+      "source": "ch-foca-aerodromes",
+      "source-layer": "ch-foca-aerodromes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type_class"
+          ],
+          "Heliport",
+          "#7b3294",
+          "Airfield (private)",
+          "#2166ac",
+          "Aerodrome, available for public use",
+          "#d6604d",
+          "Military",
+          "#4d4d4d",
+          "Civil and military, joint",
+          "#e08a00",
+          "Civil and military, joint, available for public use",
+          "#b8860b",
+          "Wateraerodrome",
+          "#1b9e77",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.9,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          3,
+          9,
+          6,
+          13,
+          9
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "type_class"
+          ],
+          "Heliport",
+          "rgba(255,255,255,0.85)",
+          "Airfield (private)",
+          "rgba(255,255,255,0.85)",
+          "Aerodrome, available for public use",
+          "rgba(20,20,20,0.6)",
+          "Military",
+          "rgba(255,255,255,0.85)",
+          "Civil and military, joint",
+          "rgba(20,20,20,0.6)",
+          "Civil and military, joint, available for public use",
+          "rgba(20,20,20,0.6)",
+          "Wateraerodrome",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

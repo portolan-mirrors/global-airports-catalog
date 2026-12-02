@@ -1,0 +1,107 @@
+{
+  "version": 8,
+  "name": "Frequency bands",
+  "metadata": {
+    "portolan:collection": "ourairports/frequencies"
+  },
+  "sources": {
+    "frequencies": {
+      "type": "vector",
+      "url": "pmtiles://../frequencies.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "frequency",
+      "type": "circle",
+      "source": "frequencies",
+      "source-layer": "frequencies",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "frequency_mhz"
+          ],
+          "#440154",
+          30,
+          "#3b528b",
+          108,
+          "#21908d",
+          118,
+          "#7ad151",
+          137,
+          "#fde725",
+          300,
+          "#f89540"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.6,
+          9,
+          4.2,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "frequency_mhz"
+          ],
+          "rgba(255,255,255,0.85)",
+          30,
+          "rgba(255,255,255,0.85)",
+          108,
+          "rgba(20,20,20,0.6)",
+          118,
+          "rgba(20,20,20,0.6)",
+          137,
+          "rgba(20,20,20,0.6)",
+          300,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "type_group"
+          ],
+          "tower",
+          8,
+          1
+        ]
+      }
+    }
+  ]
+}

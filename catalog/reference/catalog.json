@@ -1,0 +1,85 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "reference",
+  "title": "Reference and traffic",
+  "description": "Identifier and importance data that is not itself a list of aerodromes: [Wikidata](https://www.wikidata.org/) airport items with their codes and passenger counts, the curated [Natural Earth](https://www.naturalearthdata.com/) airports for small-scale maps, and open passenger statistics from statistical offices. Use these to label, rank and filter the other collections.",
+  "updated": "2026-12-02T16:53:17Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/catalog.json",
+      "type": "application/json",
+      "title": "Reference and traffic"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/reference.png",
+      "type": "image/png",
+      "title": "Reference and traffic icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Reference and traffic README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Reference and traffic agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.wikidata.org/wiki/Q1248784",
+      "type": "text/html",
+      "title": "Reference and traffic (source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/reference/catalog.json",
+      "type": "text/html",
+      "title": "Reference and traffic in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./natural-earth-airports/collection.json",
+      "type": "application/json",
+      "title": "Natural Earth airports (1:10m)"
+    }
+  ]
+}

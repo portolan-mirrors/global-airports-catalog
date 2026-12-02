@@ -1,0 +1,93 @@
+{
+  "version": 8,
+  "name": "Swiss aerodromes by access",
+  "metadata": {
+    "portolan:collection": "national/ch-foca-aerodromes"
+  },
+  "sources": {
+    "ch-foca-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../ch-foca-aerodromes.pmtiles",
+      "attribution": "Federal Office of Civil Aviation FOCA (BAZL), Civil and military aerodromes"
+    }
+  },
+  "layers": [
+    {
+      "id": "access",
+      "type": "circle",
+      "source": "ch-foca-aerodromes",
+      "source-layer": "ch-foca-aerodromes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "access"
+          ],
+          "Available for public use",
+          "#c0392b",
+          "Private",
+          "#2e86c1",
+          "Military",
+          "#4d4d4d",
+          "Civil and military (joint)",
+          "#e08a00",
+          "Not stated",
+          "#c8c8c8",
+          "#d9d9d9"
+        ],
+        "circle-opacity": 0.9,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          3,
+          9,
+          6,
+          13,
+          9
+        ],
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "access"
+          ],
+          "Available for public use",
+          "rgba(255,255,255,0.85)",
+          "Private",
+          "rgba(20,20,20,0.6)",
+          "Military",
+          "rgba(255,255,255,0.85)",
+          "Civil and military (joint)",
+          "rgba(20,20,20,0.6)",
+          "Not stated",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "version": 8,
+  "name": "Airport codes",
+  "metadata": {
+    "portolan:collection": "ourairports/airports"
+  },
+  "sources": {
+    "airports": {
+      "type": "vector",
+      "url": "pmtiles://../airports.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "codes",
+      "type": "circle",
+      "source": "airports",
+      "source-layer": "airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "code_class"
+          ],
+          "ICAO and IATA",
+          "#00429d",
+          "ICAO only",
+          "#4771b2",
+          "IATA only",
+          "#e0a100",
+          "GPS or local code only",
+          "#73a2c6",
+          "OurAirports ident only",
+          "#c9c9c9",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.6,
+          9,
+          4.2,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "code_class"
+          ],
+          "ICAO and IATA",
+          "rgba(255,255,255,0.85)",
+          "ICAO only",
+          "rgba(255,255,255,0.85)",
+          "IATA only",
+          "rgba(20,20,20,0.6)",
+          "GPS or local code only",
+          "rgba(20,20,20,0.6)",
+          "OurAirports ident only",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "code_class"
+          ],
+          "ICAO and IATA",
+          5,
+          "ICAO only",
+          4,
+          "IATA only",
+          3,
+          "GPS or local code only",
+          2,
+          1
+        ]
+      }
+    }
+  ]
+}

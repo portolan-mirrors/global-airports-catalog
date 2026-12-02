@@ -1,0 +1,97 @@
+{
+  "version": 8,
+  "name": "BC Airports by helicopter and seaplane access",
+  "metadata": {
+    "portolan:collection": "national/ca-bc-airports"
+  },
+  "sources": {
+    "ca-bc-airports": {
+      "type": "vector",
+      "url": "pmtiles://../ca-bc-airports.pmtiles",
+      "attribution": "Contains information licensed under the Open Government Licence – British Columbia."
+    }
+  },
+  "layers": [
+    {
+      "id": "access",
+      "type": "circle",
+      "source": "ca-bc-airports",
+      "source-layer": "ca-bc-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "access_class"
+          ],
+          "helicopter only",
+          "#e63946",
+          "seaplane only",
+          "#2a9d8f",
+          "neither",
+          "#6c757d",
+          "not stated",
+          "#dee2e6",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.8,
+          5,
+          3.2,
+          9,
+          5,
+          13,
+          7.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "access_class"
+          ],
+          "helicopter only",
+          "rgba(20,20,20,0.6)",
+          "seaplane only",
+          "rgba(20,20,20,0.6)",
+          "neither",
+          "rgba(255,255,255,0.85)",
+          "not stated",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      }
+    }
+  ]
+}

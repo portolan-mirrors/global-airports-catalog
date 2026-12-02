@@ -1,0 +1,233 @@
+{
+  "collections": [
+    {
+      "id": "natural-earth-airports",
+      "group": "reference",
+      "built": true,
+      "source_cache": "reference-natural-earth",
+      "source_name": "Natural Earth 1:10m Cultural Vectors, Airports (ne_10m_airports)",
+      "source_page": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/airports/",
+      "license": "other",
+      "license_title": "Public domain (Natural Earth terms of use)",
+      "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license_note": "Natural Earth's terms of use say: \"All versions of Natural Earth raster + vector map data found on this website are in the public domain. You may use the maps in any manner, including modifying the content and design, electronic dissemination, and offset printing.\" and \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\" The airports layer derives from the Mile High Club compilation, which Natural Earth's dataset page describes as being in the public domain. STAC has no SPDX identifier for a public-domain dedication, so `license` is `other` with this link.",
+      "attribution": "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com (suggested wording; crediting is optional)",
+      "citation": "Natural Earth. 1:10m Cultural Vectors, Airports, version 5.0.0. https://www.naturalearthdata.com/downloads/10m-cultural-vectors/airports/",
+      "release": "Natural Earth 5.0.0",
+      "providers": [
+        {
+          "name": "Natural Earth",
+          "description": "Public-domain map dataset by Tom Patterson, Nathaniel Vaughn Kelso and contributors, supported by NACIS. Producer and publisher of ne_10m_airports.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.naturalearthdata.com/"
+        },
+        {
+          "name": "Mile High Club",
+          "description": "Public-domain compilation of worldwide airports that Natural Earth's airports layer derives from.",
+          "roles": [
+            "producer"
+          ],
+          "url": "https://github.com/nvkelso/mile-high-club"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-ne-zip",
+          "href": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_airports.zip",
+          "type": "application/zip",
+          "title": "ne_10m_airports.zip, Natural Earth 5.0.0 shapefile (original)"
+        },
+        {
+          "key": "source-ne-changelog",
+          "href": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/CHANGELOG",
+          "type": "text/plain",
+          "title": "Natural Earth changelog (column history)",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-ne-terms",
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "type": "text/html",
+          "title": "Natural Earth terms of use",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://github.com/nvkelso/natural-earth-vector",
+          "type": "text/html",
+          "title": "Natural Earth vector data on GitHub"
+        }
+      ]
+    },
+    {
+      "id": "wikidata-airports",
+      "group": "reference",
+      "built": true,
+      "source_cache": "reference-wikidata",
+      "source_name": "Wikidata Query Service (items with an ICAO, IATA or FAA airport code)",
+      "source_page": "https://www.wikidata.org/wiki/Q1248784",
+      "license": "CC0-1.0",
+      "license_title": "Creative Commons CC0 1.0 Universal (Wikidata licensing)",
+      "license_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "license_note": "Wikidata's licensing page says: \"All structured data in the main, property and lexeme namespaces is made available under the Creative Commons CC0 License; text in other namespaces is made available under the Creative Commons Attribution-Sharealike License.\" Every value in this collection is structured data from the main namespace, so CC0 applies and no attribution is required. The derived `ourairports_*` columns are computed by this catalog from public-domain OurAirports data.",
+      "attribution": "Wikidata (CC0, no attribution required)",
+      "citation": "Wikidata contributors. Wikidata items with ICAO, IATA or FAA airport codes, queried via the Wikidata Query Service. https://www.wikidata.org/",
+      "providers": [
+        {
+          "name": "Wikidata",
+          "description": "Free collaborative knowledge base of the Wikimedia Foundation, edited by volunteers. Producer and publisher of the structured data.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.wikidata.org/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-wdqs",
+          "href": "https://query.wikidata.org/sparql",
+          "type": "text/csv",
+          "title": "Wikidata Query Service SPARQL endpoint (queries are listed in AGENTS.md)"
+        },
+        {
+          "key": "source-wd-licensing",
+          "href": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+          "type": "text/html",
+          "title": "Wikidata licensing",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://www.wikidata.org/wiki/Wikidata:WikiProject_Airports",
+          "type": "text/html",
+          "title": "WikiProject Airports on Wikidata"
+        }
+      ]
+    },
+    {
+      "id": "passenger-traffic",
+      "group": "reference",
+      "built": true,
+      "source_cache": "reference-traffic",
+      "source_name": "Eurostat avia_paoa; FAA CY enplanements; Statistics Canada 23-10-0253-01; BITRE Australia airport traffic data",
+      "source_page": "https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table",
+      "license": "other",
+      "license_title": "Mixed: per-row `source_license` (CC BY 4.0, US public domain, Open Government Licence - Canada, CC BY 3.0 AU)",
+      "license_url": "https://github.com/portolan-mirrors/global-airports-catalog/blob/main/catalog/reference/passenger-traffic/README.md#source-and-license",
+      "license_note": "Rows come from four publishers under four licences, recorded per row in `source_license`: Eurostat, CC BY 4.0 (acknowledge the source and indicate changes); FAA, a work of the US federal government and not subject to US copyright (17 U.S.C. 105), a reading by this catalog because the FAA page states no licence; Statistics Canada, Statistics Canada Open Licence (the licence names the wording \"Source: Statistics Canada, name of product, reference date\"); BITRE, Creative Commons Attribution 3.0 Australia. Anyone reusing rows must keep each row's attribution. See the README for the exact wording per source.",
+      "attribution": "Eurostat (avia_paoa), CC BY 4.0; FAA, Passenger Boarding (Enplanement) data; Statistics Canada, Table 23-10-0253-01, Open Government Licence - Canada; BITRE, Airport Traffic Data, CC BY 3.0 AU. Changes made: reshaped into one long table, airports matched to OurAirports.",
+      "citation": "Eurostat avia_paoa; FAA CY enplanements; Statistics Canada Table 23-10-0253-01; BITRE Airport Traffic Data. Compiled by Portolan Mirrors. https://github.com/portolan-mirrors/global-airports-catalog",
+      "providers": [
+        {
+          "name": "Eurostat",
+          "description": "Statistical office of the European Union. Producer and licensor of avia_paoa.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://ec.europa.eu/eurostat/"
+        },
+        {
+          "name": "Federal Aviation Administration",
+          "description": "US civil aviation regulator. Producer of the CY passenger boarding (enplanement) tables.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger"
+        },
+        {
+          "name": "Statistics Canada",
+          "description": "Canada's national statistical office. Producer and licensor of table 23-10-0253-01.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www150.statcan.gc.ca/"
+        },
+        {
+          "name": "Bureau of Infrastructure and Transport Research Economics (BITRE)",
+          "description": "Australian Government research bureau. Producer and licensor of the airport traffic data.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.bitre.gov.au/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-eurostat",
+          "href": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/avia_paoa/?format=TSV&compressed=true",
+          "type": "application/gzip",
+          "title": "Eurostat avia_paoa bulk TSV (original)"
+        },
+        {
+          "key": "source-faa",
+          "href": "https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger",
+          "type": "text/html",
+          "title": "FAA passenger boarding (enplanement) data page (original)"
+        },
+        {
+          "key": "source-statcan",
+          "href": "https://www150.statcan.gc.ca/n1/tbl/csv/23100253-eng.zip",
+          "type": "application/zip",
+          "title": "Statistics Canada 23-10-0253-01 full table CSV (original)"
+        },
+        {
+          "key": "source-bitre",
+          "href": "https://data.gov.au/data/dataset/airport-traffic-data",
+          "type": "text/html",
+          "title": "BITRE airport traffic data on data.gov.au (original)"
+        }
+      ],
+      "links": []
+    }
+  ],
+  "assessed_sources": [
+    {
+      "name": "OpenFlights airports and routes",
+      "url": "https://openflights.org/data.php",
+      "verdict": "rejected",
+      "reason": "Frozen: the route data stopped updating in June 2014 and airports.dat was last committed in 2019. Every airport row is itself copied from OurAirports, so it adds no airport, and the compiled database is ODbL (share-alike)."
+    },
+    {
+      "name": "BTS T-100 segment and market tables",
+      "url": "https://www.transtats.bts.gov/DatabaseInfo.asp?QO_VQ=EEE&Yv0x=D",
+      "verdict": "future",
+      "reason": "Best open route-level passenger source but covers US carriers and US-touching routes only; not downloaded. A route layer is a later collection."
+    },
+    {
+      "name": "ANAC Brazil, Dados Estatisticos do Transporte Aereo",
+      "url": "https://www.gov.br/anac/pt-br/assuntos/dados-e-estatisticas/dados-estatisticos",
+      "verdict": "pending",
+      "reason": "Data is verified (ICAO-keyed, 2000 to 2026) but the licence statement could not be obtained: the gov.br pages return a CAPTCHA to automated clients. Not republished until the licence is confirmed."
+    },
+    {
+      "name": "UK CAA airport data",
+      "url": "https://www.caa.co.uk/data-and-analysis/uk-aviation-market/airports/uk-airport-data/",
+      "verdict": "pending",
+      "reason": "Annual tables keyed by airport name; the licence is not stated on the page we read (UK government data is often under the Open Government Licence, which is unconfirmed here). Not republished until confirmed. Eurostat avia_paoa stops at 2019 for UK airports."
+    },
+    {
+      "name": "ACI World airport traffic reports",
+      "url": "https://aci.aero/data-centre/",
+      "verdict": "rejected",
+      "reason": "Not open: ACI's airport traffic statistics are sold or member-only, with no open licence."
+    }
+  ]
+}

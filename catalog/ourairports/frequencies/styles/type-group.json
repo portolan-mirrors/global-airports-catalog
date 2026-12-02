@@ -1,0 +1,113 @@
+{
+  "version": 8,
+  "name": "OurAirports frequencies by type group",
+  "metadata": {
+    "portolan:collection": "ourairports/frequencies"
+  },
+  "sources": {
+    "frequencies": {
+      "type": "vector",
+      "url": "pmtiles://../frequencies.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "groups",
+      "type": "circle",
+      "source": "frequencies",
+      "source-layer": "frequencies",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type_group"
+          ],
+          "tower",
+          "#c1272d",
+          "ground",
+          "#f7931e",
+          "approach/departure",
+          "#7b3fa0",
+          "clearance delivery",
+          "#ec6fa8",
+          "area control",
+          "#1d6fb8",
+          "ATIS/weather",
+          "#00a99d",
+          "CTAF/UNICOM/advisory",
+          "#8cc63f",
+          "other",
+          "#a0a0a0",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.6,
+          9,
+          4.2,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "type_group"
+          ],
+          "tower",
+          "rgba(255,255,255,0.85)",
+          "ground",
+          "rgba(20,20,20,0.6)",
+          "approach/departure",
+          "rgba(255,255,255,0.85)",
+          "clearance delivery",
+          "rgba(20,20,20,0.6)",
+          "area control",
+          "rgba(255,255,255,0.85)",
+          "ATIS/weather",
+          "rgba(20,20,20,0.6)",
+          "CTAF/UNICOM/advisory",
+          "rgba(20,20,20,0.6)",
+          "other",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "group_rank"
+        ]
+      }
+    }
+  ]
+}

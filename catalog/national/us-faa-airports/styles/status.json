@@ -1,0 +1,140 @@
+{
+  "version": 8,
+  "name": "Closed facilities",
+  "metadata": {
+    "portolan:collection": "national/us-faa-airports"
+  },
+  "sources": {
+    "us-faa-airports": {
+      "type": "vector",
+      "url": "pmtiles://../us-faa-airports.pmtiles",
+      "attribution": "FAA NASR (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "context",
+      "type": "circle",
+      "source": "us-faa-airports",
+      "source-layer": "us-faa-airports",
+      "paint": {
+        "circle-color": "#b7bec5",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.7,
+          6,
+          1.3,
+          10,
+          2.5
+        ],
+        "circle-opacity": 0.5
+      },
+      "layout": {
+        "circle-sort-key": 0
+      },
+      "filter": [
+        "!",
+        [
+          "!=",
+          [
+            "get",
+            "arpt_status"
+          ],
+          "O"
+        ]
+      ]
+    },
+    {
+      "id": "closed",
+      "type": "circle",
+      "source": "us-faa-airports",
+      "source-layer": "us-faa-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "arpt_status"
+          ],
+          "O",
+          "#c9d1d9",
+          "CI",
+          "#f77f00",
+          "CP",
+          "#d62828",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.4,
+          5,
+          2.4,
+          9,
+          3.8,
+          13,
+          6.5
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "arpt_status"
+          ],
+          "O",
+          "rgba(20,20,20,0.6)",
+          "CI",
+          "rgba(20,20,20,0.6)",
+          "CP",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      },
+      "filter": [
+        "!=",
+        [
+          "get",
+          "arpt_status"
+        ],
+        "O"
+      ]
+    }
+  ]
+}

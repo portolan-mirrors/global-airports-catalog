@@ -1,0 +1,479 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/ar-anac-airports",
+  "title": "Argentina aerodromes and heliports (Lista de Aeropuertos)",
+  "description": "The 693 aerodromes and heliports in Argentina's open \"Lista de Aeropuertos\" (aeropuertos_detalle.csv, Secretaría de Transporte), as points. Each row has the national three-letter code (`local`), an ICAO code for 124 rows and an IATA code for 90, the name, the nearest town, elevation, province and a set of coded fields that the publisher does not define. The file is dated: it was last modified on 2022-06-15. Its `latitud` and `longitud` columns are swapped in the source; this collection fixes that. Rows are matched to OurAirports by `ourairports_id`. CC BY 4.0.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "airports",
+    "aerodromes",
+    "heliports",
+    "Argentina",
+    "Secretaría de Transporte",
+    "aeropuertos",
+    "national register",
+    "CC BY 4.0"
+  ],
+  "providers": [
+    {
+      "name": "Secretaría de Transporte, Ministerio de Transporte (Argentina)",
+      "description": "Publisher of the Lista de Aeropuertos dataset on the national open data portal. The CKAN record names the organization 'Secretaría de Transporte' and the author 'Ministerio de Transporte'.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://datos.gob.ar/dataset/transporte-lista-aeropuertos"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Secretaría de Transporte, Ministerio de Transporte de la Nación Argentina. Lista de Aeropuertos. CC BY 4.0",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -72.22034,
+          -64.23913,
+          -53.67257,
+          -22.12362
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2022-06-15T00:00:00Z",
+          "2022-06-15T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:38:23Z",
+  "table:row_count": 693,
+  "table:columns": [
+    {
+      "name": "local",
+      "type": "string",
+      "description": "Source column `local`. National aerodrome code of three characters, unique in all rows. Row key. Not documented by the publisher beyond the column name; OurAirports stores the same codes in `local_code`."
+    },
+    {
+      "name": "oaci",
+      "type": "string",
+      "description": "Source column `oaci`. ICAO code (OACI is the Spanish acronym). The only column the CKAN record describes: \"abreviación del aeropuerto.\" Null for most rows."
+    },
+    {
+      "name": "iata",
+      "type": "string",
+      "description": "Source column `iata`. IATA code. No documentation beyond the column name. Null for most rows."
+    },
+    {
+      "name": "tipo",
+      "type": "string",
+      "description": "Source column `tipo`. Two values, Aeródromo and Helipuerto. The source gives no definition; values are published as found."
+    },
+    {
+      "name": "denominacion",
+      "type": "string",
+      "description": "Source column `denominacion`. Name of the aerodrome, in capitals as published (Spanish: 'denominación')."
+    },
+    {
+      "name": "coordenadas",
+      "type": "string",
+      "description": "Source column `coordenadas`. Position as text in degrees, minutes and seconds with hemisphere letters, for example `33°16'20\"S  60°34'14\"W`. Correct in the source, and the evidence that `latitud` and `longitud` are swapped."
+    },
+    {
+      "name": "latitude",
+      "type": "float64",
+      "description": "Derived. Latitude in decimal degrees (WGS 84 assumed; the source states no datum), taken from the source column `longitud`, which holds the latitude. Swap documented in the README."
+    },
+    {
+      "name": "longitude",
+      "type": "float64",
+      "description": "Derived. Longitude in decimal degrees, taken from the source column `latitud`, which holds the longitude."
+    },
+    {
+      "name": "elev",
+      "type": "float64",
+      "description": "Source column `elev`. Elevation as published, in the unit named by `uom_elev`."
+    },
+    {
+      "name": "uom_elev",
+      "type": "string",
+      "description": "Source column `uom_elev`. Unit of `elev`: Metros (metres) for all but two rows, Pies (feet) for those."
+    },
+    {
+      "name": "elevation_m",
+      "type": "float64",
+      "description": "Derived. `elev` in metres: `elev` for Metros, `elev` × 0.3048 for Pies; rounded to 0.1 m."
+    },
+    {
+      "name": "ref",
+      "type": "string",
+      "description": "Source column `ref`. Name of a reference town. Meaning not documented; read from values and the neighbouring `distancia_ref` and `direccion_ref`."
+    },
+    {
+      "name": "distancia_ref",
+      "type": "float64",
+      "description": "Source column `distancia_ref`. A number paired with `ref`. The unit is not stated (presumably kilometres)."
+    },
+    {
+      "name": "direccion_ref",
+      "type": "string",
+      "description": "Source column `direccion_ref`. Compass abbreviation in Spanish (N, NE, SO, OSO and so on) paired with `ref`; not documented."
+    },
+    {
+      "name": "condicion",
+      "type": "string",
+      "description": "Source column `condicion`. PUBLICO or PRIVADO. The source gives no definition; values are published as found."
+    },
+    {
+      "name": "control",
+      "type": "string",
+      "description": "Source column `control`. NOCONTROL, CONTROL or AERADIO. The source gives no definition; values are published as found."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Source column `region`. Four codes (RACE, RANO, RASU, RANE). The source gives no definition; values are published as found."
+    },
+    {
+      "name": "fir",
+      "type": "string",
+      "description": "Source column `fir`. Five four-letter codes. The source gives no definition; values are published as found."
+    },
+    {
+      "name": "uso",
+      "type": "string",
+      "description": "Source column `uso`. CIVIL, AEROAPP, MIL, JOINT or ULM; null for many rows. The source gives no definition; values are published as found."
+    },
+    {
+      "name": "trafico",
+      "type": "string",
+      "description": "Source column `trafico`. Nacional or Internacional. The source gives no definition; values are published as found."
+    },
+    {
+      "name": "sna",
+      "type": "string",
+      "description": "Source column `sna`. SI or NO. The dataset description mentions the Sistema nacional de Aeropuertos (SNA); the file does not say that this column flags it."
+    },
+    {
+      "name": "concesionado",
+      "type": "string",
+      "description": "Source column `concesionado`. SI or NO (Spanish 'concesionado': under concession). The source gives no definition; values are published as found."
+    },
+    {
+      "name": "provincia",
+      "type": "string",
+      "description": "Source column `provincia`. Province name in capitals, as published."
+    },
+    {
+      "name": "inhab",
+      "type": "string",
+      "description": "Source column `inhab`. NO in every row. The source gives no definition; values are published as found."
+    },
+    {
+      "name": "tile_rank",
+      "type": "int32",
+      "description": "Derived. Drawing priority for tiles: 3 where `trafico` is Internacional, else 2 where `sna` is SI, else 0 for heliports, else 1."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matching row in the OurAirports airports collection, or null. Rule in this collection's README and AGENTS.md; join with `airports.id` in [ourairports/airports](../../ourairports/airports/README.md)."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matching OurAirports row (its URL key), or null."
+    },
+    {
+      "name": "ourairports_match",
+      "type": "string",
+      "description": "Derived. How the OurAirports row was found: the code pair that agreed, or the distance rule. Null where there is no match."
+    },
+    {
+      "name": "ourairports_status",
+      "type": "string",
+      "description": "Derived. 'in OurAirports' where `ourairports_id` is set, otherwise 'not in OurAirports' (no code agreed and no point lay within the distance rule). Used by the OurAirports coverage style."
+    },
+    {
+      "name": "ourairports_distance_km",
+      "type": "float64",
+      "description": "Derived. Great-circle distance in kilometres between this row's point and the matched OurAirports point. Large values on a code match point to a coordinate error on one side."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84) from the corrected `latitude` and `longitude`."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./ar-anac-airports.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Argentina Lista de Aeropuertos, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 73146,
+      "file:checksum": "122017332430d548cb132031724161b6b731067a353bedd5afeeae132f14e88a13f5",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 693
+    },
+    "pmtiles": {
+      "href": "./ar-anac-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Argentina Lista de Aeropuertos, PMTiles (layer: ar-anac-airports)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 384865,
+      "file:checksum": "1220fee3466ca15ed6b0de4ee11dc453a81102c4586de0fb8156a453de680c659737",
+      "pmtiles:layers": [
+        "ar-anac-airports"
+      ]
+    },
+    "style-condicion": {
+      "href": "./styles/condicion.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Public or private (condicion)",
+      "description": "The file's `condicion` field: teal for PUBLICO, orange for PRIVADO. The file does not define the field, so read it as the file's own label.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1696,
+      "file:checksum": "1220cb3414375cdbf8e02425d652443a7f56e81cc8889bdbc59dd693efe51003753f"
+    },
+    "style-tipo": {
+      "href": "./styles/tipo.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Aerodrome or heliport (tipo)",
+      "description": "The file's `tipo` field: green aerodromes (Aeródromo) and purple heliports (Helipuerto).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1688,
+      "file:checksum": "1220f0e78e11c3145748618e45ea7be577408dceeb6451e0d836cc33876c7e02fef7"
+    },
+    "style-control": {
+      "href": "./styles/control.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Control (control)",
+      "description": "The file's `control` field: crimson CONTROL, blue AERADIO and light grey NOCONTROL. The file does not define the three values.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1917,
+      "file:checksum": "122040abdd3ec0507da202db5971016effca6156506b0477bc729f9f1cf7de97ab58"
+    },
+    "style-region": {
+      "href": "./styles/region.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Region code (region)",
+      "description": "The file's `region` field: RACE amber, RANO pink, RASU blue, RANE green. The file does not define the four codes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1855,
+      "file:checksum": "12200dbe752a52802d3a9b33c7902bd09a536eb0973b374e6054af5c206ddccdbcf1"
+    },
+    "style-fir": {
+      "href": "./styles/fir.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "FIR code (fir)",
+      "description": "The file's `fir` field, five four-letter codes: SAEF indigo, SACF orange, SAVF teal, SARR plum, SAMF olive. The file does not define them.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1936,
+      "file:checksum": "12209ac8a5bc2241cb1a2de7badd74da71adb022d8d5e90fea90c277caf7a322adb8"
+    },
+    "style-uso": {
+      "href": "./styles/uso.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Use (uso)",
+      "description": "The file's `uso` field: CIVIL teal, AEROAPP amber, MIL grey, JOINT violet, ULM pink. Rows with no `uso` value are a faint grey dot underneath. The file does not define the codes.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2686,
+      "file:checksum": "12205c88bb0bef839be37c82467060350d0caa8ea2e54a9921f4558b64100d1ce4e1"
+    },
+    "style-trafico": {
+      "href": "./styles/trafico.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "National or international traffic (trafico)",
+      "description": "The file's `trafico` field: orange Internacional, light blue Nacional. International rows are drawn larger and on top.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2167,
+      "file:checksum": "1220a7a47860f528570fa882b400abd1bffaab7bd360b2a39e0fb0db085caf299d48"
+    },
+    "style-elevation": {
+      "href": "./styles/elevation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Elevation (metres)",
+      "description": "Green-to-brown steps by elevation in metres: below 100 m, 100-299, 300-599, 600-999, 1,000-1,999, 2,000-2,999 and 3,000 m or more. Feet values are converted.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2864,
+      "file:checksum": "1220b8f256b8adc44e775f48ae03ef4da8404ea54a44364f08cad36642e04dde171c"
+    },
+    "style-ourairports": {
+      "href": "./styles/ourairports.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Present in OurAirports",
+      "description": "Teal where the row was matched to an OurAirports airport (by code or by position within 1 km), red where it was not. The red dots are rows OurAirports lacks, or has under a different code and position.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1876,
+      "file:checksum": "1220b45d487173dec5eb7c6a19a91baeb5f6c93718015102873f3703e104b3e60200"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 79795,
+      "file:checksum": "1220679970f542a6a58236e133c7b6663fe1f20b40c56437e45bb4a0104c5efdf52e"
+    },
+    "source-csv": {
+      "href": "https://datos.transporte.gob.ar/dataset/62b3fe5f-ffe6-4d8f-9d59-bfabe75d1ee8/resource/eb54e49e-9a5a-4614-91f4-526c650d0105/download/aeropuertos_detalle.csv",
+      "type": "text/csv",
+      "title": "aeropuertos_detalle.csv (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-ckan-record": {
+      "href": "https://datos.gob.ar/api/3/action/package_show?id=transporte-lista-aeropuertos",
+      "type": "application/json",
+      "title": "CKAN record of the dataset (licence, dates, resource metadata)",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ar-anac-airports/collection.json",
+      "type": "application/json",
+      "title": "Argentina aerodromes and heliports (Lista de Aeropuertos)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ar-anac-airports.png",
+      "type": "image/png",
+      "title": "Argentina aerodromes and heliports (Lista de Aeropuertos) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://datos.gob.ar/dataset/transporte-lista-aeropuertos",
+      "type": "text/html",
+      "title": "Lista de Aeropuertos (aeropuertos_detalle.csv), Secretaría de Transporte, Argentina (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "rel": "related",
+      "href": "https://datos.gob.ar/dataset/transporte-aerodromos",
+      "type": "text/html",
+      "title": "Aeródromos (UNLP survey, licence 'other-open'; not mirrored)"
+    },
+    {
+      "rel": "related",
+      "href": "https://datos.gob.ar/dataset/transporte-aeropuertos",
+      "type": "text/html",
+      "title": "Aeropuertos (ORSNA, 2017, licence 'other-open'; not mirrored)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ar-anac-airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Argentina Lista de Aeropuertos, PMTiles (layer: ar-anac-airports)",
+      "pmtiles:layers": [
+        "ar-anac-airports"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/ar-anac-airports/collection.json",
+      "type": "text/html",
+      "title": "Argentina aerodromes and heliports (Lista de Aeropuertos) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "aeropuertos_detalle.csv, last modified 2022-06-15"
+}

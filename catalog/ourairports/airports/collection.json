@@ -1,0 +1,501 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "ourairports/airports",
+  "title": "Airports (OurAirports)",
+  "description": "Every place a pilot can land in [OurAirports](https://ourairports.com/): 86,416 airports, private strips, heliports, seaplane bases, balloonports and closed fields in 247 countries and territories, as points. OurAirports is a community-edited database run by David Megginson and released to the public domain; it is rebuilt every night. Each row carries the ICAO, IATA, GPS and national codes, the OurAirports type, whether the airport has scheduled airline service, elevation, and the municipality it serves. This catalog adds runway summaries from the [runways](../runways/README.md) collection (longest open runway, best surface, lighting) and counts of [frequencies](../frequencies/README.md) and [navaids](../navaids/README.md). The `id` column is the stable key. Read the [AGENTS.md](AGENTS.md) guide for join keys to FAA, Wikidata and OpenStreetMap, and for the quirks of the type and code columns.",
+  "license": "other",
+  "keywords": [
+    "airports",
+    "airstrips",
+    "heliports",
+    "seaplane bases",
+    "aerodromes",
+    "ICAO",
+    "IATA",
+    "OurAirports",
+    "aviation",
+    "public domain"
+  ],
+  "providers": [
+    {
+      "name": "OurAirports",
+      "description": "Community-edited airport database run by David Megginson since 2007. Producer and publisher of the nightly CSV data dump.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ourairports.com/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "OurAirports (https://ourairports.com/), public domain",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.876999,
+          -90.0,
+          179.9757,
+          83.091029
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:19:17Z",
+  "table:row_count": 86416,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "int64",
+      "description": "OurAirports internal integer id. The data dictionary says it stays the same even if the airport's codes change, so it is the stable key: runways and frequencies join on it as `airport_ref`. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "ident",
+      "type": "string",
+      "description": "The text identifier in the OurAirports URL (`https://ourairports.com/airports/<ident>/`). The ICAO code where one exists, otherwise a local code, otherwise a generated code of the form `<ISO2>-<4 digits>`; it can change when codes change, so prefer `id` for joins. Navaids join on it as `associated_airport`. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "OurAirports category: large_airport, medium_airport, small_airport, heliport, seaplane_base, balloonport or closed. The data uses `closed`, although the data dictionary lists `closed_airport`. Definitions are in the [map legend](https://ourairports.com/help/) and in this collection's README; OurAirports publishes no traffic threshold and no definition for balloonport. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Official name, usually including a word like 'Airport' or 'Airstrip'. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "elevation_ft",
+      "type": "int32",
+      "description": "Elevation above mean sea level, in feet (not metres). Null for 14,973 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "continent",
+      "type": "string",
+      "description": "Continent code: AF, AN, AS, EU, NA (North America, not null), OC, SA. OurAirports sets it per airport; 896 airports differ from their country's continent. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "iso_country",
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country code; a few unofficial codes such as XK (Kosovo). Joins to OurAirports countries.csv `code`. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "country_name",
+      "type": "string",
+      "description": "Joined from OurAirports countries.csv `name` on `iso_country`."
+    },
+    {
+      "name": "iso_region",
+      "type": "string",
+      "description": "Country code, hyphen, subdivision code; ISO 3166-2 where possible, custom codes otherwise, and `<ISO2>-U-A` for airports in no region (for example offshore platforms). Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "region_name",
+      "type": "string",
+      "description": "Joined from OurAirports regions.csv `name` on `iso_region`."
+    },
+    {
+      "name": "municipality",
+      "type": "string",
+      "description": "The main municipality the airport serves, which may not be where it sits. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "scheduled_service",
+      "type": "boolean",
+      "description": "True where the airport 'currently has scheduled airline service'. Stored as boolean; the source is the text yes/no. OurAirports does not say how or when the flag is checked. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "icao_code",
+      "type": "string",
+      "description": "Four-letter ICAO location indicator, if the airport has one. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "iata_code",
+      "type": "string",
+      "description": "Three-letter IATA code, if the airport has one. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "gps_code",
+      "type": "string",
+      "description": "The code aviation GPS databases typically use. Matches icao_code where one exists, but OurAirports warns it is not guaranteed to be globally unique. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "local_code",
+      "type": "string",
+      "description": "National code, given only when it differs from gps_code, icao_code and iata_code. Mostly the FAA location identifier of US airports, which makes it the join key to FAA NASR `ARPT_ID`. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "home_link",
+      "type": "string",
+      "description": "URL of the airport's own website. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "wikipedia_link",
+      "type": "string",
+      "description": "URL of the airport's Wikipedia article. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "keywords",
+      "type": "string",
+      "description": "Comma-separated extra search terms: former names, alternate codes, names in other languages, nearby destinations. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "ourairports_url",
+      "type": "string",
+      "description": "Derived. The airport's page on OurAirports, `https://ourairports.com/airports/<ident>/`, where anyone can see its comments, edit it or file a problem report."
+    },
+    {
+      "name": "elevation_m",
+      "type": "float64",
+      "description": "Derived. elevation_ft × 0.3048, rounded to 0.1 m."
+    },
+    {
+      "name": "ident_is_generated",
+      "type": "boolean",
+      "description": "Derived. True where ident has the shape of an OurAirports generated code (`^[A-Z]{2}-[0-9]{4}$`), not a code used outside OurAirports."
+    },
+    {
+      "name": "code_class",
+      "type": "string",
+      "description": "Derived. Which public codes the airport carries: 'ICAO and IATA', 'ICAO only', 'IATA only', 'GPS or local code only' (gps_code or local_code but neither ICAO nor IATA), 'OurAirports ident only'."
+    },
+    {
+      "name": "runway_count",
+      "type": "int32",
+      "description": "Derived. Number of rows in the OurAirports runways collection with this airport_ref (runways, helipads and water lanes; closed ones included). 0 where OurAirports lists none."
+    },
+    {
+      "name": "open_runway_count",
+      "type": "int32",
+      "description": "Derived. As runway_count, excluding runways flagged closed."
+    },
+    {
+      "name": "longest_runway_ft",
+      "type": "int32",
+      "description": "Derived. Longest length_ft among this airport's open runways. Null where no open runway has a length."
+    },
+    {
+      "name": "longest_runway_m",
+      "type": "float64",
+      "description": "Derived. longest_runway_ft × 0.3048, rounded to 1 m."
+    },
+    {
+      "name": "best_surface",
+      "type": "string",
+      "description": "Derived. The best surface among the airport's open runways, from the runways collection's surface_class: 'paved' if any open runway is paved, else 'unpaved', else 'water', else 'other or unknown' (mixed, unmapped or blank surfaces only), else 'no runway data'. Partly inferred from undocumented surface codes: see surface_class in the runways collection."
+    },
+    {
+      "name": "has_lighted_runway",
+      "type": "boolean",
+      "description": "Derived. True where at least one open runway has lighted = 1. Null where the airport has no runway rows."
+    },
+    {
+      "name": "frequency_count",
+      "type": "int32",
+      "description": "Derived. Number of rows in the OurAirports frequencies collection for this airport_ref."
+    },
+    {
+      "name": "navaid_count",
+      "type": "int32",
+      "description": "Derived. Number of OurAirports navaids whose associated_airport equals this ident."
+    },
+    {
+      "name": "type_rank",
+      "type": "int32",
+      "description": "Derived. Drawing priority used to build the tiles: large_airport 7, medium_airport 6, small_airport 5, seaplane_base 4, heliport 3, balloonport 2, closed 1."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84) from the source columns longitude_deg and latitude_deg, which are dropped from this file."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./airports.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OurAirports airports, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 6254198,
+      "file:checksum": "122095f0e1811b7b873686bed9991d73c494ffcc9c3e5c04843c33afb2ba9dd0057d",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 86416
+    },
+    "pmtiles": {
+      "href": "./airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OurAirports airports, PMTiles (layer: airports)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 30492821,
+      "file:checksum": "1220e75e8cf1b649e68fa514dd4c2f220854cf471309ed2c4e9a7d07c1c3938858aa",
+      "pmtiles:layers": [
+        "airports"
+      ]
+    },
+    "style-airport-type": {
+      "href": "./styles/airport-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Airport type",
+      "description": "OurAirports' own category: red large airports, orange medium, blue small, green seaplane bases, purple heliports, yellow balloonports and grey closed fields. Large and medium airports are drawn bigger and on top.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 3002,
+      "file:checksum": "12200504a7dea217246053549964ef4bd552ed2618fdb23ce1c7be8b950d5d240559"
+    },
+    "style-scheduled-service": {
+      "href": "./styles/scheduled-service.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Scheduled airline service",
+      "description": "Only the airports OurAirports flags as having scheduled airline service today, coloured by type; every other airport is a faint grey dot.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3753,
+      "file:checksum": "122086a80bb10e631201e88b923438dc84961ad4c4032c9349e6e692e821117f8062"
+    },
+    "style-longest-runway": {
+      "href": "./styles/longest-runway.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Longest open runway (feet)",
+      "description": "Light-to-dark red steps by the length of each airport's longest open runway: under 3,000 ft, 3,000-4,999, 5,000-7,999, 8,000-9,999, 10,000-11,999 and 12,000 ft or more. Airports with no runway length are a small grey layer underneath.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3190,
+      "file:checksum": "12207ca6d1b1bcee497cb4d91e352300398fa0b36d4303d43c5c29974f1461ccbb89"
+    },
+    "style-runway-surface": {
+      "href": "./styles/runway-surface.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Best runway surface",
+      "description": "Indigo airports have at least one paved open runway, brown ones only unpaved strips, blue ones only water lanes; lilac airports have runways of unclassified surface and grey ones have no runway rows at all.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2106,
+      "file:checksum": "1220f7a52de8f574a80a110ce42d0d274a2b91229f981364fc16996cb4f4a810f14e"
+    },
+    "style-elevation": {
+      "href": "./styles/elevation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Elevation (metres)",
+      "description": "Green-to-brown steps by field elevation: below 250 m, 250-499, 500-999, 1,000-1,999, 2,000-2,999, 3,000-3,999 and 4,000 m or more. Airports with no elevation are a grey layer underneath.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2747,
+      "file:checksum": "1220ab9f7b917fa873237fce607308c74a0f4de54b7bee390d5babcb624f9fd3ae91"
+    },
+    "style-codes": {
+      "href": "./styles/codes.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Which codes an airport has",
+      "description": "Dark blue airports carry both an ICAO and an IATA code, mid blue ICAO only, gold IATA only, light blue only a GPS or national code, grey only an OurAirports-generated ident.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2211,
+      "file:checksum": "1220a95ad4416216de5b91e9848d8cc2f65253697bdfcd79f9896dc23b66a4451e0e"
+    },
+    "style-heliports-seaplanes": {
+      "href": "./styles/heliports-seaplanes.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Heliports, seaplane bases and balloonports",
+      "description": "Only the non-runway landing sites: purple heliports, green seaplane bases and yellow balloonports. Closed sites and runway airports are hidden.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1975,
+      "file:checksum": "1220aeb5fec2acda63b66becf072b57e89f0cba160436a3460a888fbe169494cb62c"
+    },
+    "style-closed": {
+      "href": "./styles/closed.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Closed airports by continent",
+      "description": "The fields OurAirports lists as no longer operational, coloured by continent; every open site is hidden.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2146,
+      "file:checksum": "12202b9fa56529521f192173edbc3be380ac0e365aa3594036c4c3b8468ee5cbb6a8"
+    },
+    "style-major-airports-labelled": {
+      "href": "./styles/major-airports-labelled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Large and medium airports with codes",
+      "description": "Large and medium airports only, coloured by type and labelled with the IATA code (or ICAO where there is no IATA) from zoom 4 and the name from zoom 8.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3973,
+      "file:checksum": "12208f90f5dbb295ca2dc2634284e852db590ed160354ef680ef7d6787c3c2e5aa2a"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 262783,
+      "file:checksum": "1220289e9191b8a4e4613ca4e3f3589c1a4277f4ceade31ac6fbfa044c8418f31fbf"
+    },
+    "source-airports-csv": {
+      "href": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+      "type": "text/csv",
+      "title": "airports.csv, OurAirports nightly dump (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-countries-csv": {
+      "href": "https://davidmegginson.github.io/ourairports-data/countries.csv",
+      "type": "text/csv",
+      "title": "countries.csv, OurAirports country names joined in (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-regions-csv": {
+      "href": "https://davidmegginson.github.io/ourairports-data/regions.csv",
+      "type": "text/csv",
+      "title": "regions.csv, OurAirports subdivision names joined in (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-data-dictionary": {
+      "href": "https://ourairports.com/help/data-dictionary.html",
+      "type": "text/html",
+      "title": "OurAirports data dictionary",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OurAirports"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/collection.json",
+      "type": "application/json",
+      "title": "Airports (OurAirports)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/airports.png",
+      "type": "image/png",
+      "title": "Airports (OurAirports) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "OurAirports open data downloads (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "Public domain (OurAirports terms of use)"
+    },
+    {
+      "rel": "related",
+      "href": "https://github.com/davidmegginson/ourairports-data",
+      "type": "text/html",
+      "title": "OurAirports data repository on GitHub (daily commits)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./airports.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OurAirports airports, PMTiles (layer: airports)",
+      "pmtiles:layers": [
+        "airports"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/collection.json",
+      "type": "text/html",
+      "title": "Airports (OurAirports) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:snapshot": "2026-12-02"
+}

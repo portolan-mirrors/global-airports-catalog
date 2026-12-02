@@ -1,0 +1,46 @@
+{
+  "version": 8,
+  "name": "Distance to scheduled service",
+  "metadata": {
+    "portolan:collection": "derived/airport-access"
+  },
+  "sources": {
+    "airport-access": {
+      "type": "vector",
+      "url": "pmtiles://../airport-access.pmtiles",
+      "attribution": "Derived from OurAirports and Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "cells",
+      "type": "fill",
+      "source": "airport-access",
+      "source-layer": "airport-access",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "dist_scheduled_km"
+          ],
+          "#fde725",
+          25,
+          "#a0da39",
+          50,
+          "#4ac16d",
+          100,
+          "#1fa187",
+          200,
+          "#277f8e",
+          400,
+          "#365c8d",
+          800,
+          "#46327e"
+        ],
+        "fill-opacity": 0.78,
+        "fill-outline-color": "rgba(0,0,0,0)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "version": 8,
+  "name": "Airfield surfaces",
+  "metadata": {
+    "portolan:collection": "openstreetmap/osm-airfield-features"
+  },
+  "sources": {
+    "osm-airfield-features": {
+      "type": "vector",
+      "url": "pmtiles://../osm-airfield-features.pmtiles",
+      "attribution": "© OpenStreetMap contributors (ODbL), via Overture Maps"
+    }
+  },
+  "layers": [
+    {
+      "id": "areas",
+      "type": "fill",
+      "source": "osm-airfield-features",
+      "source-layer": "osm-airfield-features",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Polygon"
+        ]
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "surface_class"
+          ],
+          "paved",
+          "#3f007d",
+          "unpaved",
+          "#a6611a",
+          "water",
+          "#2c7fb8",
+          "other",
+          "#c2a5cf",
+          "not tagged",
+          "#bdbdbd",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.55,
+        "fill-outline-color": "rgba(40,40,40,0.5)"
+      }
+    },
+    {
+      "id": "lines",
+      "type": "line",
+      "source": "osm-airfield-features",
+      "source-layer": "osm-airfield-features",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-sort-key": [
+          "get",
+          "class_rank"
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "surface_class"
+          ],
+          "paved",
+          "#3f007d",
+          "unpaved",
+          "#a6611a",
+          "water",
+          "#2c7fb8",
+          "other",
+          "#c2a5cf",
+          "not tagged",
+          "#bdbdbd",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.6
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "runway",
+            1.2,
+            0.4
+          ],
+          12,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "runway",
+            6,
+            "taxiway",
+            2.5,
+            1.5
+          ],
+          15,
+          [
+            "match",
+            [
+              "get",
+              "class"
+            ],
+            "runway",
+            28,
+            "taxiway",
+            10,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "points",
+      "type": "circle",
+      "source": "osm-airfield-features",
+      "source-layer": "osm-airfield-features",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ]
+      ],
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "surface_class"
+          ],
+          "paved",
+          "#3f007d",
+          "unpaved",
+          "#a6611a",
+          "water",
+          "#2c7fb8",
+          "other",
+          "#c2a5cf",
+          "not tagged",
+          "#bdbdbd",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          14,
+          5
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "surface_class"
+          ],
+          "paved",
+          "rgba(255,255,255,0.85)",
+          "unpaved",
+          "rgba(255,255,255,0.85)",
+          "water",
+          "rgba(20,20,20,0.6)",
+          "other",
+          "rgba(20,20,20,0.6)",
+          "not tagged",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
+    }
+  ]
+}

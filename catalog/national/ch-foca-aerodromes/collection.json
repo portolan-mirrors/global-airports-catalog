@@ -1,0 +1,404 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/ch-foca-aerodromes",
+  "title": "Aerodromes of Switzerland (FOCA)",
+  "description": "The 87 aerodromes and heliports of Switzerland in the Federal Office of Civil Aviation's (FOCA, BAZL) layer 'Civil and military aerodromes', as points. FOCA classifies each in four languages (public-use aerodrome, private airfield, military, joint civil-military, water aerodrome, heliport) and, for airfields, says whether the runway is paved. This catalog adds English-derived classes for type, surface and access, and a join to OurAirports. FOCA states that the layer is not an official aeronautical data publication. Open use, source must be provided.",
+  "license": "other",
+  "keywords": [
+    "airports",
+    "aerodromes",
+    "heliports",
+    "Switzerland",
+    "FOCA",
+    "BAZL",
+    "ICAO",
+    "opendata.swiss"
+  ],
+  "providers": [
+    {
+      "name": "Federal Office of Civil Aviation FOCA (BAZL)",
+      "description": "Swiss federal civil aviation authority. Publishes the list of civil and military aerodromes and heliports as open government data via geo.admin.ch and opendata.swiss.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.bazl.admin.ch/bazl/en/home.html"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Federal Office of Civil Aviation FOCA (BAZL), 'Civil and military aerodromes', https://opendata.swiss/en/dataset/zivile-und-militarische-flugplatze",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          6.109519,
+          46.003615,
+          9.884081,
+          47.69035
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-03-19T00:00:00Z",
+          "2026-03-19T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:43:02Z",
+  "table:row_count": 87,
+  "table:columns": [
+    {
+      "name": "icao",
+      "type": "string",
+      "description": "Source column `ICAO`. Four-letter location code, filled for every row and unique. Includes private fields and heliports, which OurAirports often lists under other codes. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Source column `NAME`. Name of the aerodrome or heliport. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "type_d",
+      "type": "string",
+      "description": "Source column `TYPE_D`. Type in German. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "type_f",
+      "type": "string",
+      "description": "Source column `TYPE_F`. Type in French. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "type_i",
+      "type": "string",
+      "description": "Source column `TYPE_I`. Type in Italian. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "type_e",
+      "type": "string",
+      "description": "Source column `TYPE_E`. Type in English, e.g. 'Airfield (private); Paved runway'. A category, then after a semicolon a runway surface where one is given. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "description": "Source column `LOCATION`. Place name associated with the aerodrome. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "canton",
+      "type": "string",
+      "description": "Source column `CANTON`. Two-letter canton abbreviation. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "elevation",
+      "type": "float64",
+      "description": "Source column `ELEVATION`. Elevation; null for some rows. The unit is not documented; values (197 to 2,230) read as metres above sea level. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "arp_east",
+      "type": "float64",
+      "description": "Source column `ARP_EAST`. Easting in the Swiss LV95 grid (EPSG:2056); the name suggests the aerodrome reference point. FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "arp_north",
+      "type": "float64",
+      "description": "Source column `ARP_NORTH`. Northing in LV95 (EPSG:2056). FOCA publishes no data dictionary for this layer; the meaning is read from the values."
+    },
+    {
+      "name": "type_class",
+      "type": "string",
+      "description": "Derived. The part of `type_e` before the first semicolon: Heliport, 'Airfield (private)', 'Aerodrome, available for public use', Military, 'Civil and military, joint', 'Civil and military, joint, available for public use' or Wateraerodrome."
+    },
+    {
+      "name": "runway_surface",
+      "type": "string",
+      "description": "Derived. 'Paved' or 'Unpaved' from the text after the semicolon in `type_e` ('Paved runway', 'Unpaved runway'); 'Not stated' where there is none (heliports, public-use aerodromes)."
+    },
+    {
+      "name": "access",
+      "type": "string",
+      "description": "Derived from `type_e` wording: 'Available for public use' (text contains 'available for public use'), 'Private' ('private'), 'Military' (starts with 'Military'), 'Civil and military (joint)', or 'Not stated' (heliports and water aerodromes)."
+    },
+    {
+      "name": "is_heliport",
+      "type": "boolean",
+      "description": "Derived. True where `type_e` is 'Heliport'."
+    },
+    {
+      "name": "point_lon",
+      "type": "float64",
+      "description": "Derived. Longitude (CRS84) of the point, from the layer's EPSG:2056 geometry."
+    },
+    {
+      "name": "point_lat",
+      "type": "float64",
+      "description": "Derived. Latitude (CRS84) of the point."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matched OurAirports airport, or null. Rule: `icao` equals the OurAirports ident, icao_code or gps_code; else an OurAirports point of a compatible type (heliport with heliport, anything else with non-heliports) within 150 m; else the nearest compatible point within 5 km. An OurAirports row is used once by the position rules."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matched OurAirports airport."
+    },
+    {
+      "name": "ourairports_match",
+      "type": "string",
+      "description": "Derived. Which rule matched: 'icao code', 'within 150 m', 'nearest within 5 km', or null."
+    },
+    {
+      "name": "ourairports_distance_m",
+      "type": "float64",
+      "description": "Derived. Distance in metres from the matched OurAirports point (for code matches, how far the two sources put the same code apart)."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "Derived. OurAirports `type` of the matched airport."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84), the source EPSG:2056 point reprojected."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./ch-foca-aerodromes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "FOCA aerodromes, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 15530,
+      "file:checksum": "122030d42921f17fbea210568c3f7627f95df92ea6e3d1e4999a8324a58d46afe0c4",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 87
+    },
+    "pmtiles": {
+      "href": "./ch-foca-aerodromes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FOCA aerodromes, PMTiles (layer: ch-foca-aerodromes)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 77415,
+      "file:checksum": "1220cb511593e6b274632b54b2392b5118406ef2fe586068293d4dc3ebab76a10572",
+      "pmtiles:layers": [
+        "ch-foca-aerodromes"
+      ]
+    },
+    "style-type": {
+      "href": "./styles/type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of aerodrome",
+      "description": "FOCA's English type: purple heliports, blue private airfields, red aerodromes available for public use, dark grey military, orange civil-military joint, dark gold joint and public, green water aerodrome.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2288,
+      "file:checksum": "1220972caf4e0bb0406deeaa25bc7141c7241a19c37451431b7c201896a593114e50"
+    },
+    "style-runway-surface": {
+      "href": "./styles/runway-surface.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway surface",
+      "description": "Indigo aerodromes have a paved runway, brown an unpaved one; grey rows state no surface (heliports and public-use aerodromes).",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1707,
+      "file:checksum": "1220a291bd1c8cd9bb298f151fc44ce042ba5ac39b3b82fbe7ba5a4c87af2e992d3a"
+    },
+    "style-access": {
+      "href": "./styles/access.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Public, private or military",
+      "description": "Red aerodromes are available for public use, blue are private, dark grey military, orange civil-military joint; grey rows (heliports, water aerodrome) say nothing about access.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1950,
+      "file:checksum": "12209db3c55648991981e9eab28024c210155cc31612231ecea489e11d649d314a2d"
+    },
+    "style-elevation": {
+      "href": "./styles/elevation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Elevation (metres, unit undocumented)",
+      "description": "Green-to-brown steps by `elevation`: below 400, 400-599, 600-899, 900-1,299, 1,300-1,799 and 1,800 or more. Rows with no elevation are grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2528,
+      "file:checksum": "12209abe0b410c81ab2bc940b979d4d85cc3120aa0b20277435ca3b6d5a14d70b18e"
+    },
+    "style-ourairports-match": {
+      "href": "./styles/ourairports-match.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Match to OurAirports",
+      "description": "Green where the FOCA ICAO code is also an OurAirports code, light blue matched by position within 150 m, orange nearest within 5 km; grey rows have no OurAirports counterpart.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2392,
+      "file:checksum": "1220b826fd350d43d6121e256b03d431ff03837a03d0a7228233724eac153000230c"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 25079,
+      "file:checksum": "12200486476263c4ef3b062b5367047264f18f1d4bdf04c3b9549eb7702b3756027a"
+    },
+    "source-gpkg": {
+      "href": "https://data.geo.admin.ch/ch.bazl.flugplaetze-heliports/flugplaetze-heliports/flugplaetze-heliports_2056.gpkg",
+      "type": "application/geopackage+sqlite3",
+      "title": "flugplaetze-heliports_2056.gpkg (original, EPSG:2056)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-stac-collection": {
+      "href": "https://data.geo.admin.ch/api/stac/v1/collections/ch.bazl.flugplaetze-heliports",
+      "type": "application/json",
+      "title": "geo.admin.ch STAC collection ch.bazl.flugplaetze-heliports",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "source-geocat-record": {
+      "href": "https://www.geocat.ch/geonetwork/srv/eng/catalog.search#/metadata/4fbaa79b-688f-4060-9afd-b1c5b2147ee2",
+      "type": "text/html",
+      "title": "geocat.ch metadata record (terms of use)",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ch-foca-aerodromes/collection.json",
+      "type": "application/json",
+      "title": "Aerodromes of Switzerland (FOCA)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/ch-foca-aerodromes.png",
+      "type": "image/png",
+      "title": "Aerodromes of Switzerland (FOCA) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://opendata.swiss/en/dataset/zivile-und-militarische-flugplatze",
+      "type": "text/html",
+      "title": "FOCA (BAZL) Civil and military aerodromes, geo.admin.ch (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendata.swiss/en/terms-of-use/",
+      "type": "text/html",
+      "title": "opendata.swiss terms of use: Open use. Must provide the source. (OPEN BY)"
+    },
+    {
+      "rel": "related",
+      "href": "https://www.bazl.admin.ch/de/zivile-und-militaerische-flugplaetze",
+      "type": "text/html",
+      "title": "FOCA page on civil and military aerodromes (German)"
+    },
+    {
+      "rel": "related",
+      "href": "https://map.geo.admin.ch/?lang=en&layers=ch.bazl.flugplaetze-heliports",
+      "type": "text/html",
+      "title": "Layer on map.geo.admin.ch"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ch-foca-aerodromes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "FOCA aerodromes, PMTiles (layer: ch-foca-aerodromes)",
+      "pmtiles:layers": [
+        "ch-foca-aerodromes"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/ch-foca-aerodromes/collection.json",
+      "type": "text/html",
+      "title": "Aerodromes of Switzerland (FOCA) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "geo.admin.ch item flugplaetze-heliports, updated 2026-03-18 (STAC item datetime 2026-03-19)",
+  "airports:source_edition": "2026-03-18"
+}

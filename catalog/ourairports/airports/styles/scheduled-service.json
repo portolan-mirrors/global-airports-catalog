@@ -1,0 +1,199 @@
+{
+  "version": 8,
+  "name": "Airports with scheduled airline service",
+  "metadata": {
+    "portolan:collection": "ourairports/airports"
+  },
+  "sources": {
+    "airports": {
+      "type": "vector",
+      "url": "pmtiles://../airports.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "scheduled",
+      "type": "circle",
+      "source": "airports",
+      "source-layer": "airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "large_airport",
+          "#b2182b",
+          "medium_airport",
+          "#ef8a62",
+          "small_airport",
+          "#2166ac",
+          "seaplane_base",
+          "#1b9e77",
+          "heliport",
+          "#7b3294",
+          "closed",
+          "#9e9e9e",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "match",
+            [
+              "get",
+              "type"
+            ],
+            "large_airport",
+            3.2,
+            "medium_airport",
+            2.2,
+            1.1
+          ],
+          5,
+          [
+            "match",
+            [
+              "get",
+              "type"
+            ],
+            "large_airport",
+            5.5,
+            "medium_airport",
+            4,
+            2.2
+          ],
+          9,
+          [
+            "match",
+            [
+              "get",
+              "type"
+            ],
+            "large_airport",
+            8,
+            "medium_airport",
+            6,
+            3.8
+          ],
+          13,
+          [
+            "match",
+            [
+              "get",
+              "type"
+            ],
+            "large_airport",
+            11,
+            "medium_airport",
+            8.5,
+            6
+          ]
+        ],
+        "circle-opacity": 0.95,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "type"
+          ],
+          "large_airport",
+          "rgba(255,255,255,0.85)",
+          "medium_airport",
+          "rgba(20,20,20,0.6)",
+          "small_airport",
+          "rgba(255,255,255,0.85)",
+          "seaplane_base",
+          "rgba(20,20,20,0.6)",
+          "heliport",
+          "rgba(255,255,255,0.85)",
+          "closed",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "type_rank"
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "scheduled_service"
+        ],
+        true
+      ]
+    },
+    {
+      "id": "context",
+      "type": "circle",
+      "source": "airports",
+      "source-layer": "airports",
+      "paint": {
+        "circle-color": "#bdbdbd",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.8,
+          6,
+          1.6,
+          10,
+          3
+        ],
+        "circle-opacity": 0.45
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "type_rank"
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "==",
+          [
+            "get",
+            "scheduled_service"
+          ],
+          true
+        ]
+      ]
+    }
+  ]
+}

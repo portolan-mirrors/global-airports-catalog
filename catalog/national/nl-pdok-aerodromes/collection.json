@@ -1,0 +1,339 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "national/nl-pdok-aerodromes",
+  "title": "Aerodrome areas of the Netherlands (PDOK / Kadaster)",
+  "description": "26 aerodrome-area polygons of the Netherlands from PDOK's INSPIRE 'Vervoersnetwerken' (transport networks) service, which Kadaster fills from TOP10NL, part of the national topographic register (BRT). Each row has only a name, an identifier and a version date, so airports are matched to OurAirports by position. It covers the larger Dutch airports and military airbases only. Public Domain Mark 1.0: no known copyright restrictions, no attribution duty.",
+  "license": "other",
+  "keywords": [
+    "airports",
+    "aerodromes",
+    "Netherlands",
+    "PDOK",
+    "Kadaster",
+    "TOP10NL",
+    "INSPIRE",
+    "polygons"
+  ],
+  "providers": [
+    {
+      "name": "Kadaster",
+      "description": "Dutch land registry and mapping agency. Produces and manages the Basisregistratie Topografie (BRT), including TOP10NL, from which the INSPIRE transport networks service is filled; served through PDOK.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.kadaster.nl/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "Kadaster, BRT TOP10NL via PDOK (INSPIRE Vervoersnetwerken), Public Domain Mark 1.0",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          3.721987,
+          50.898552,
+          7.042247,
+          53.454176
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2021-09-01T00:00:00Z",
+          "2025-06-01T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:43:10Z",
+  "table:row_count": 26,
+  "table:columns": [
+    {
+      "name": "local_id",
+      "type": "int64",
+      "description": "Source column `local_id`. Local identifier of the object within its `namespace` (INSPIRE-style identifier). PDOK documents no meaning beyond the field name."
+    },
+    {
+      "name": "namespace",
+      "type": "string",
+      "description": "Source column `namespace`. Identifier namespace; here always 'nl-top10nl-tn' (read as: TOP10NL transport network). PDOK documents no meaning beyond the field name."
+    },
+    {
+      "name": "geographical_name",
+      "type": "string",
+      "description": "Source column `geographical_name`. Name of the aerodrome, e.g. 'Schiphol'. Two places can be joined with '|', as in 'Kempen|Budel'. PDOK documents no meaning beyond the field name."
+    },
+    {
+      "name": "begin_lifespan_version",
+      "type": "timestamp",
+      "description": "Source column `begin_lifespan_version`. INSPIRE attribute for the date and time from which this version of the object exists in the data set; here always the first of a month. PDOK documents no meaning beyond the field name."
+    },
+    {
+      "name": "edition_year",
+      "type": "string",
+      "description": "Derived. Calendar year of `begin_lifespan_version`, as text."
+    },
+    {
+      "name": "area_ha",
+      "type": "float64",
+      "description": "Derived. Polygon area in hectares on a local equirectangular projection (error well under 1 %)."
+    },
+    {
+      "name": "point_lon",
+      "type": "float64",
+      "description": "Derived. Longitude of a point guaranteed to lie on the polygon (shapely `representative_point`)."
+    },
+    {
+      "name": "point_lat",
+      "type": "float64",
+      "description": "Derived. Latitude of the same point."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. `id` of the matched OurAirports airport, or null. The source has no code, so: an OurAirports land-airport or closed point inside the polygon, else the nearest within 5 km; the larger OurAirports type wins ties, and an OurAirports row is used once."
+    },
+    {
+      "name": "ourairports_ident",
+      "type": "string",
+      "description": "Derived. `ident` of the matched OurAirports airport."
+    },
+    {
+      "name": "ourairports_name",
+      "type": "string",
+      "description": "Derived. `name` of the matched OurAirports airport, for checking the match by eye."
+    },
+    {
+      "name": "ourairports_match",
+      "type": "string",
+      "description": "Derived. 'inside polygon' or 'nearest within 5 km', or null."
+    },
+    {
+      "name": "ourairports_distance_m",
+      "type": "float64",
+      "description": "Derived. Distance in metres from the matched OurAirports point to the polygon (0 when inside)."
+    },
+    {
+      "name": "ourairports_type",
+      "type": "string",
+      "description": "Derived. OurAirports `type` of the matched airport."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Polygon (WKB, OGC:CRS84) as served by PDOK in EPSG:4326."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax)."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./nl-pdok-aerodromes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "PDOK aerodrome areas, GeoParquet (polygons)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 75531,
+      "file:checksum": "1220766e0a965c2bb7738fb6f1ced58ce57298b20400ccd12a2acda597c1f15796a9",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 26
+    },
+    "pmtiles": {
+      "href": "./nl-pdok-aerodromes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "PDOK aerodrome areas, PMTiles (layer: nl-pdok-aerodromes)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 23120,
+      "file:checksum": "12205f7f74008fae448301b3aed1e86a4d442093b427a932fd1580f1868cd3ec6a9b",
+      "pmtiles:layers": [
+        "nl-pdok-aerodromes"
+      ]
+    },
+    "style-ourairports-type": {
+      "href": "./styles/ourairports-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of the matched OurAirports airport",
+      "description": "Colour is the OurAirports type of the airport each polygon was matched to by position: red large, orange medium, blue small, grey closed. Unmatched polygons are pale grey. PDOK itself gives no type.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2668,
+      "file:checksum": "12200ebc819779f7469632bb8cb681c97889580767ae3b786afa92f05415e9b84034"
+    },
+    "style-area": {
+      "href": "./styles/area.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Polygon area (hectares)",
+      "description": "Light-to-dark red steps by polygon area: under 50 ha, 50-99, 100-199, 200-399, 400-999 and 1,000 ha or more.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1604,
+      "file:checksum": "1220f010ac556cc9d110f804993eb384bc6406c7f787aebccd0ca411b570a89e04bd"
+    },
+    "style-edition-year": {
+      "href": "./styles/edition-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Year of the object's current version",
+      "description": "Colour by the year of `begin_lifespan_version`: pale green 2021, teal 2023, cyan 2024, dark blue 2025.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1576,
+      "file:checksum": "12204bef62f184ccd7de52fcc60ccabe7cfcf983938c60cd8c1a7ddb290da94157ad"
+    },
+    "style-ourairports-match": {
+      "href": "./styles/ourairports-match.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Match to OurAirports",
+      "description": "Blue polygons contain an OurAirports airport point, orange ones were matched to the nearest within 5 km; grey ones have no counterpart.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2517,
+      "file:checksum": "12200419103e4437bd4da674757ff22ece6f15381a3d9f5bca083181a5bf7c773818"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 25676,
+      "file:checksum": "1220385ea899a345a895c96edda90e7101d3a02c48aba39cdda7338dd0c9f8de466a"
+    },
+    "source-ogcapi-items": {
+      "href": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/collections/aerodromearea/items?f=json",
+      "type": "application/geo+json",
+      "title": "aerodromearea items, OGC API Features (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-ogcapi-collection": {
+      "href": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/collections/aerodromearea?f=json",
+      "type": "application/json",
+      "title": "aerodromearea collection description",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National aviation authorities"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nl-pdok-aerodromes/collection.json",
+      "type": "application/json",
+      "title": "Aerodrome areas of the Netherlands (PDOK / Kadaster)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/nl-pdok-aerodromes.png",
+      "type": "image/png",
+      "title": "Aerodrome areas of the Netherlands (PDOK / Kadaster) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/collections/aerodromearea",
+      "type": "text/html",
+      "title": "PDOK Vervoersnetwerken (INSPIRE geharmoniseerd), collection aerodromearea (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "type": "text/html",
+      "title": "Public Domain Mark 1.0"
+    },
+    {
+      "rel": "related",
+      "href": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/",
+      "type": "text/html",
+      "title": "PDOK Vervoersnetwerken (INSPIRE geharmoniseerd) landing page"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./nl-pdok-aerodromes.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "PDOK aerodrome areas, PMTiles (layer: nl-pdok-aerodromes)",
+      "pmtiles:layers": [
+        "nl-pdok-aerodromes"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/nl-pdok-aerodromes/collection.json",
+      "type": "text/html",
+      "title": "Aerodrome areas of the Netherlands (PDOK / Kadaster) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "PDOK brt-vervoersnetwerken aerodromearea, collection updated 2026-11-20",
+  "airports:source_edition": "2026-11-20"
+}

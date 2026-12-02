@@ -1,0 +1,99 @@
+{
+  "version": 8,
+  "name": "Match to OurAirports",
+  "metadata": {
+    "portolan:collection": "reference/natural-earth-airports"
+  },
+  "sources": {
+    "natural-earth-airports": {
+      "type": "vector",
+      "url": "pmtiles://../natural-earth-airports.pmtiles",
+      "attribution": "Made with Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "match",
+      "type": "circle",
+      "source": "natural-earth-airports",
+      "source-layer": "natural-earth-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "match_class"
+          ],
+          "high",
+          "#00796b",
+          "medium",
+          "#f9a825",
+          "no OurAirports match",
+          "#c62828",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          2.2,
+          4,
+          3.6,
+          8,
+          6
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "match_class"
+          ],
+          "high",
+          "rgba(255,255,255,0.85)",
+          "medium",
+          "rgba(20,20,20,0.6)",
+          "no OurAirports match",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "match_class"
+          ],
+          "no OurAirports match",
+          5,
+          "medium",
+          4,
+          1
+        ]
+      }
+    }
+  ]
+}

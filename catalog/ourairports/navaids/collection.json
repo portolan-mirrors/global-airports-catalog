@@ -1,0 +1,436 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "ourairports/navaids",
+  "title": "Navaids (OurAirports)",
+  "description": "The 11,008 radio navigation aids in [OurAirports](https://ourairports.com/): NDBs, VORs, DMEs, TACANs and their combinations in 231 countries, as points. OurAirports is a community-edited database run by David Megginson and released to the public domain; it is rebuilt every night. **OurAirports does not document the columns of this file**, so every column description here says what the name and the observed values show and no more. This catalog adds the associated airport's name and type, the frequency in MHz for the VHF types, and flags for the placeholder frequencies. Join to the [airports](../airports/README.md) collection on `associated_airport = ident`. Read the [AGENTS.md](AGENTS.md) guide for quirks and tested queries.",
+  "license": "other",
+  "keywords": [
+    "navaids",
+    "radio navigation",
+    "VOR",
+    "NDB",
+    "DME",
+    "TACAN",
+    "OurAirports",
+    "aviation",
+    "public domain"
+  ],
+  "providers": [
+    {
+      "name": "OurAirports",
+      "description": "Community-edited airport database run by David Megginson since 2007. Producer and publisher of the nightly CSV data dump.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ourairports.com/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "OurAirports (https://ourairports.com/), public domain",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.880997,
+          -89.995201,
+          179.315002,
+          82.525803
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:32:21Z",
+  "table:row_count": 11008,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "int64",
+      "description": "Integer id of the navaid, unique in this file. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. It is the key of this table: `ident` is not unique."
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "description": "OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. The values look like `Williams_Harbour_NDB_CA`: a name, a type and a country code joined by underscores. 657 values appear on more than one row."
+    },
+    {
+      "name": "ident",
+      "type": "string",
+      "description": "The navaid's short identifier, for example `1A` or a three-letter VOR code. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. It is not unique: 4,986 rows share an identifier with another row. Use `id`."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "The navaid's name, for example `Williams Harbour`. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. 4 names carry a bracketed 'Closed' note such as `Bindook (Closed May 2016)`; OurAirports has no closed flag for navaids."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "The navaid type: NDB, VOR-DME, VORTAC, TACAN, VOR, DME, NDB-DME. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. The standard meanings are in the README table, from the FAA Aeronautical Information Manual ([chapter 1 section 1](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html))."
+    },
+    {
+      "name": "frequency_khz",
+      "type": "int32",
+      "description": "Frequency in kilohertz, going by the column name. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. NDB rows hold values from 100 to 1,290, which read as kHz; VOR, VOR-DME, VORTAC, DME and TACAN rows hold 108,000 to 135,500, which is 108.0 to 135.5 MHz. 4 rows hold `-1` (placeholder, not a frequency). See `frequency_mhz` and `frequency_flag`."
+    },
+    {
+      "name": "elevation_ft",
+      "type": "int32",
+      "description": "Elevation in feet, going by the column name; whether it is above mean sea level is not stated. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Null for 3,843 rows."
+    },
+    {
+      "name": "iso_country",
+      "type": "string",
+      "description": "Country code. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Every value matches a `code` in OurAirports countries.csv (ISO 3166-1 alpha-2, with some unofficial codes)."
+    },
+    {
+      "name": "dme_frequency_khz",
+      "type": "int32",
+      "description": "Frequency in kilohertz of the DME part, going by the column name. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Filled on 4,081 rows, all of them types that name or include a DME or TACAN; values run from 11,495 to 135,500."
+    },
+    {
+      "name": "dme_channel",
+      "type": "string",
+      "description": "DME channel, going by the column name, in the form `070X` (three digits and X or Y). OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Filled on 4,084 rows, none of them NDB or VOR."
+    },
+    {
+      "name": "dme_latitude_deg",
+      "type": "float64",
+      "description": "Latitude of the DME, going by the column name, in decimal degrees. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Filled on only 225 rows, which suggests it is given where the DME is not at the navaid's own position, but OurAirports does not say so."
+    },
+    {
+      "name": "dme_longitude_deg",
+      "type": "float64",
+      "description": "Longitude of the DME, going by the column name, in decimal degrees. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Filled on 225 rows, the same ones as dme_latitude_deg."
+    },
+    {
+      "name": "dme_elevation_ft",
+      "type": "int32",
+      "description": "Elevation of the DME in feet, going by the column name. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Filled on 214 rows."
+    },
+    {
+      "name": "slaved_variation_deg",
+      "type": "float64",
+      "description": "A variation in degrees, going by the column name. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Filled on 3,205 rows, none of them NDB or NDB-DME; values run from -155.011 to 166.009."
+    },
+    {
+      "name": "magnetic_variation_deg",
+      "type": "float64",
+      "description": "Magnetic variation in degrees, going by the column name. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Values run from -149.447 to 144.431; the sign convention is not stated, but the values are negative in Brazil and Ireland and positive in Australia and Russia, which is the usual convention of east positive and west negative. Null for 8 rows."
+    },
+    {
+      "name": "usage_type",
+      "type": "string",
+      "description": "Renamed from the source column `usageType` (camel case) to snake case. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. The values are BOTH, TERMINAL, LO, RNAV and HI; null for 27 rows. The FAA AIM describes VOR service volumes as Terminal, Low and High ([AIM 1-1-8](https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html)), which TERMINAL, LO and HI resemble by name, but OurAirports does not say they mean the same."
+    },
+    {
+      "name": "power",
+      "type": "string",
+      "description": "OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. The values are HIGH, MEDIUM, LOW and UNKNOWN; null for 27 rows. Nothing in the data says what HIGH, MEDIUM and LOW are measured in or against."
+    },
+    {
+      "name": "associated_airport",
+      "type": "string",
+      "description": "The `ident` of an OurAirports airport, going by the values: all 7,375 filled values equal an airports `ident`. OurAirports does not document this column: the [data dictionary](https://ourairports.com/help/data-dictionary.html) does not describe navaids.csv, and the [data page](https://ourairports.com/data/) calls the file only a list of 'worldwide radio navigation aids'. Null for 3,633 rows. Prefer `airport_id` for joins, because `ident` can change."
+    },
+    {
+      "name": "airport_id",
+      "type": "int64",
+      "description": "Derived. Joined from the airports collection: `id` of the airport whose `ident` equals associated_airport. Null where associated_airport is null."
+    },
+    {
+      "name": "airport_name",
+      "type": "string",
+      "description": "Derived. Joined from the airports collection: the `name` of the associated airport."
+    },
+    {
+      "name": "airport_type",
+      "type": "string",
+      "description": "Derived. Joined from the airports collection: the OurAirports `type` of the associated airport (large_airport, medium_airport, small_airport, heliport, closed and so on)."
+    },
+    {
+      "name": "frequency_mhz",
+      "type": "float64",
+      "description": "Derived. frequency_khz / 1000 for types VOR, VOR-DME, VORTAC, DME and TACAN where frequency_khz is between 108,000 and 137,000 (108 to 137 MHz, the band their values occupy). Null for NDB and NDB-DME, whose frequencies are kHz values, and for the rows `frequency_flag` marks."
+    },
+    {
+      "name": "frequency_flag",
+      "type": "string",
+      "description": "Derived. 'placeholder -1' where frequency_khz is -1; 'outside VHF band' where the type is VOR, VOR-DME, VORTAC, DME or TACAN and frequency_khz is positive but outside 108,000 to 137,000 (1 rows; a typing error is likely, which is this catalog's reading); null otherwise."
+    },
+    {
+      "name": "has_associated_airport",
+      "type": "boolean",
+      "description": "Derived. True where associated_airport is not null."
+    },
+    {
+      "name": "airport_association",
+      "type": "string",
+      "description": "Derived. 'associated airport' where associated_airport is not null, 'no associated airport' otherwise. A text form so map legends carry readable class names."
+    },
+    {
+      "name": "has_dme_data",
+      "type": "boolean",
+      "description": "Derived. True where dme_frequency_khz or dme_channel is filled. This says the row carries DME fields, not that the DME is in service."
+    },
+    {
+      "name": "dme_data",
+      "type": "string",
+      "description": "Derived. 'DME fields given' where has_dme_data is true, 'no DME fields' otherwise. A text form for map legends."
+    },
+    {
+      "name": "type_rank",
+      "type": "int32",
+      "description": "Derived. Drawing priority used to build the tiles: VOR-DME 7, VORTAC 6, VOR 5, TACAN 4, DME 3, NDB-DME 2, NDB 1. The order is this catalog's choice, so that the VOR family appears at low zooms and NDBs at high ones."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. Point (WKB, OGC:CRS84) from the source columns longitude_deg and latitude_deg, which are dropped from this file (none is null, out of range or at 0,0)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax); for a point it repeats the coordinates."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./navaids.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OurAirports navaids, GeoParquet (points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 580081,
+      "file:checksum": "122029c6a29e6fe436ec48ea117489954f1ba34a5d551b2c0583187c0bebf0a2df32",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 11008
+    },
+    "pmtiles": {
+      "href": "./navaids.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OurAirports navaids, PMTiles (layer: navaids)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 8294893,
+      "file:checksum": "12206cd93e00e85833720578c5a13ee0b78fa6e362460adc6667501cbede9c58cceb",
+      "pmtiles:layers": [
+        "navaids"
+      ]
+    },
+    "style-navaid-type": {
+      "href": "./styles/navaid-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Navaid type",
+      "description": "OurAirports' type value: magenta VOR-DME, violet VORTAC, blue VOR, green TACAN, gold DME, orange NDB-DME and dark grey NDB. The VOR family and TACAN are larger and drawn on top; NDBs, the most numerous type, are the small grey dots.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2676,
+      "file:checksum": "122030bd30e48a18d2da7fbcc32f5cd7232397c4b972a5a4de7169ac2db0b187da75"
+    },
+    "style-usage-type": {
+      "href": "./styles/usage-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Usage type (as given)",
+      "description": "The `usage_type` values BOTH, TERMINAL, LO, HI and RNAV in five colours. OurAirports does not document what they mean, so the legend shows the raw values. Navaids with no usage type are small grey dots underneath.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3204,
+      "file:checksum": "1220964dba0598167c65bec2edf53ebc5c83d13f9da6e435b27d337501aefb694c20"
+    },
+    "style-power": {
+      "href": "./styles/power.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Power (as given)",
+      "description": "The `power` values LOW, MEDIUM, HIGH and UNKNOWN as a pale-to-dark brown ramp, grey for UNKNOWN. OurAirports does not document the column, so the legend shows the raw values. Navaids with no power value are small grey dots underneath.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3090,
+      "file:checksum": "1220a78a06baa9459e9b019666a4b85b5da5921c1c6fa1a27e83ebee31d690a1b7d5"
+    },
+    "style-airport-association": {
+      "href": "./styles/airport-association.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Linked to an airport",
+      "description": "Teal navaids name an associated airport (a join to airports `ident`); amber ones do not.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2312,
+      "file:checksum": "122023578305f1c19be8c6fa3f98ca149071dbccd6f5816d0ab8e2b3e68787f4ea0c"
+    },
+    "style-magnetic-variation": {
+      "href": "./styles/magnetic-variation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Magnetic variation (degrees)",
+      "description": "Diverging blue-to-red steps of `magnetic_variation_deg`: blues are negative (west, by the usual convention), reds positive (east). Steps at -30, -15, -5, 0, 5, 15 and 30 degrees. Navaids with no value are small grey dots underneath.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3381,
+      "file:checksum": "12200f0dadb28b81f2968a5eafcb06b7c82768cd96ce74fe04f2d856cdf8b3bd1883"
+    },
+    "style-dme": {
+      "href": "./styles/dme.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Has DME fields",
+      "description": "Red navaids carry a DME frequency or channel in OurAirports; blue-grey ones carry none. Having the fields does not say the DME works.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2253,
+      "file:checksum": "1220125e2704d62d8655762d66111af2eacb019171bbb4063dcf16750235058761fe"
+    },
+    "style-vor-labelled": {
+      "href": "./styles/vor-labelled.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "VOR family with frequencies",
+      "description": "VOR, VOR-DME, VORTAC and TACAN only, coloured by type and labelled with the identifier from zoom 6 and the frequency in MHz from zoom 8. NDBs and DMEs are hidden.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4223,
+      "file:checksum": "1220645450664b0a34ad7cdb4a9da6c529550c68dc2668b38d9ee574b1b8f79afb51"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 187123,
+      "file:checksum": "122059dd7a174d7659ffab023b089188de3d52f0818b9964e79c19e0d75137da24ed"
+    },
+    "source-navaids-csv": {
+      "href": "https://davidmegginson.github.io/ourairports-data/navaids.csv",
+      "type": "text/csv",
+      "title": "navaids.csv, OurAirports nightly dump (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-data-dictionary": {
+      "href": "https://ourairports.com/help/data-dictionary.html",
+      "type": "text/html",
+      "title": "OurAirports data dictionary",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OurAirports"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/navaids/collection.json",
+      "type": "application/json",
+      "title": "Navaids (OurAirports)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/navaids.png",
+      "type": "image/png",
+      "title": "Navaids (OurAirports) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "OurAirports open data downloads (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "Public domain (OurAirports terms of use)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./navaids.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OurAirports navaids, PMTiles (layer: navaids)",
+      "pmtiles:layers": [
+        "navaids"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/navaids/collection.json",
+      "type": "text/html",
+      "title": "Navaids (OurAirports) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:snapshot": "2026-12-02"
+}

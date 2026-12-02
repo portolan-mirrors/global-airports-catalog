@@ -1,0 +1,148 @@
+{
+  "version": 8,
+  "name": "IGN runways by elevation",
+  "metadata": {
+    "portolan:collection": "national/fr-ign-runways"
+  },
+  "sources": {
+    "fr-ign-runways": {
+      "type": "vector",
+      "url": "pmtiles://../fr-ign-runways.pmtiles",
+      "attribution": "IGN – BD TOPO® (Licence Ouverte 2.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-z",
+      "type": "fill",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "fill-color": "#d0d0d0",
+        "fill-opacity": 0.8
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "elevation_m"
+        ]
+      ]
+    },
+    {
+      "id": "no-z-outline",
+      "type": "line",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "line-color": "#d0d0d0",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "elevation_m"
+        ]
+      ]
+    },
+    {
+      "id": "elevation",
+      "type": "fill",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "elevation_m"
+          ],
+          "#4eb3d3",
+          0,
+          "#e5f5e0",
+          50,
+          "#c7e9c0",
+          150,
+          "#a1d99b",
+          300,
+          "#d9c38c",
+          600,
+          "#b5835a",
+          1000,
+          "#8c510a",
+          1500,
+          "#543005"
+        ],
+        "fill-opacity": 0.9
+      },
+      "filter": [
+        "has",
+        "elevation_m"
+      ]
+    },
+    {
+      "id": "elevation-outline",
+      "type": "line",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "elevation_m"
+          ],
+          "#4eb3d3",
+          0,
+          "#e5f5e0",
+          50,
+          "#c7e9c0",
+          150,
+          "#a1d99b",
+          300,
+          "#d9c38c",
+          600,
+          "#b5835a",
+          1000,
+          "#8c510a",
+          1500,
+          "#543005"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "has",
+        "elevation_m"
+      ]
+    }
+  ]
+}

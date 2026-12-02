@@ -1,0 +1,91 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "openstreetmap",
+  "title": "OpenStreetMap",
+  "description": "Aviation features mapped in [OpenStreetMap](https://www.openstreetmap.org/), taken from the [Overture Maps](https://overturemaps.org/) base theme, which republishes OSM in GeoParquet. OSM adds what point lists cannot: aerodrome outlines, runway and taxiway geometry, helipads, aprons and terminals, and many remote strips that are in no other open dataset. All of it is under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), which requires attribution and share-alike for derived databases. That is why it is a subcatalog of its own.",
+  "updated": "2026-12-02T16:53:17Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap"
+    },
+    {
+      "rel": "icon",
+      "href": "../_assets/icons/openstreetmap.png",
+      "type": "image/png",
+      "title": "OpenStreetMap icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "OpenStreetMap README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "OpenStreetMap agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://wiki.openstreetmap.org/wiki/Key:aeroway",
+      "type": "text/html",
+      "title": "OpenStreetMap (source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/catalog.json",
+      "type": "text/html",
+      "title": "OpenStreetMap in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./osm-aerodromes/collection.json",
+      "type": "application/json",
+      "title": "Aerodromes (OpenStreetMap)"
+    },
+    {
+      "rel": "child",
+      "href": "./osm-airfield-features/collection.json",
+      "type": "application/json",
+      "title": "Runways, taxiways and aprons (OpenStreetMap)"
+    }
+  ]
+}

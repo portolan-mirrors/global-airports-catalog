@@ -1,0 +1,187 @@
+{
+  "version": 8,
+  "name": "Magnetic variation",
+  "metadata": {
+    "portolan:collection": "ourairports/navaids"
+  },
+  "sources": {
+    "navaids": {
+      "type": "vector",
+      "url": "pmtiles://../navaids.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "variation",
+      "type": "circle",
+      "source": "navaids",
+      "source-layer": "navaids",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "magnetic_variation_deg"
+          ],
+          "#053061",
+          -30,
+          "#2166ac",
+          -15,
+          "#67a9cf",
+          -5,
+          "#d1e5f0",
+          0,
+          "#fddbc7",
+          5,
+          "#ef8a62",
+          15,
+          "#b2182b",
+          30,
+          "#67001f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            1.0,
+            4,
+            1.8
+          ],
+          5,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            1.8,
+            4,
+            3
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            3,
+            4,
+            4.5
+          ],
+          13,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            5,
+            4,
+            7
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "magnetic_variation_deg"
+          ],
+          "rgba(255,255,255,0.85)",
+          -30,
+          "rgba(255,255,255,0.85)",
+          -15,
+          "rgba(20,20,20,0.6)",
+          -5,
+          "rgba(20,20,20,0.6)",
+          0,
+          "rgba(20,20,20,0.6)",
+          5,
+          "rgba(20,20,20,0.6)",
+          15,
+          "rgba(255,255,255,0.85)",
+          30,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "type_rank"
+        ]
+      },
+      "filter": [
+        "has",
+        "magnetic_variation_deg"
+      ]
+    },
+    {
+      "id": "no-data",
+      "type": "circle",
+      "source": "navaids",
+      "source-layer": "navaids",
+      "paint": {
+        "circle-color": "#bdbdbd",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.8,
+          6,
+          1.6,
+          10,
+          3
+        ],
+        "circle-opacity": 0.45
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "type_rank"
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "magnetic_variation_deg"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "version": 8,
+  "name": "IGN aerodromes by altitude",
+  "metadata": {
+    "portolan:collection": "national/fr-ign-aerodromes"
+  },
+  "sources": {
+    "fr-ign-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../fr-ign-aerodromes.pmtiles",
+      "attribution": "IGN – BD TOPO® (Licence Ouverte 2.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-altitude",
+      "type": "fill",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "fill-color": "#d6d6d6",
+        "fill-opacity": 0.55
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "altitude"
+        ]
+      ]
+    },
+    {
+      "id": "no-altitude-outline",
+      "type": "line",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "line-color": "#d6d6d6",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "altitude"
+        ]
+      ]
+    },
+    {
+      "id": "altitude",
+      "type": "fill",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "altitude"
+          ],
+          "#4eb3d3",
+          0,
+          "#e5f5e0",
+          100,
+          "#c7e9c0",
+          250,
+          "#a1d99b",
+          500,
+          "#d9c38c",
+          1000,
+          "#b5835a",
+          1500,
+          "#8c510a",
+          2000,
+          "#543005"
+        ],
+        "fill-opacity": 0.8
+      },
+      "filter": [
+        "has",
+        "altitude"
+      ]
+    },
+    {
+      "id": "altitude-outline",
+      "type": "line",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "altitude"
+          ],
+          "#4eb3d3",
+          0,
+          "#e5f5e0",
+          100,
+          "#c7e9c0",
+          250,
+          "#a1d99b",
+          500,
+          "#d9c38c",
+          1000,
+          "#b5835a",
+          1500,
+          "#8c510a",
+          2000,
+          "#543005"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "has",
+        "altitude"
+      ]
+    }
+  ]
+}

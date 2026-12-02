@@ -1,0 +1,226 @@
+{
+  "_comment": "One entry per collection. 'group' is the subcatalog. Every per-source fact the generated metadata states (providers, license, attribution, citation, source page) lives here and nowhere else. 'built': true means a builder exists at tools/collections/build_<id>.py and the collection is published. See docs/HANDOFF.md for the planned entries that are not built yet.",
+  "_groups_comment": "Subcatalogs are split by source and license, not by theme, so that a reader never mixes a public-domain table with a share-alike one by accident. The derived group says per collection which licenses its inputs carry.",
+  "groups": [
+    {
+      "slug": "ourairports",
+      "title": "OurAirports",
+      "source_page": "https://ourairports.com/data/",
+      "description": "The global spine of this catalog. [OurAirports](https://ourairports.com/) is a community-edited, public-domain database of every place a pilot can land: large and small airports, private strips, heliports, seaplane bases, balloonports and closed fields, with ICAO, IATA, GPS and local codes. It is rebuilt every night. This subcatalog mirrors all four spatial tables: [airports](airports/README.md), [runways](runways/README.md), [navaids](navaids/README.md) and [radio frequencies](frequencies/README.md). The OurAirports `id` and `ident` join all four. Because the data is public domain, these collections can be combined with anything else here without license friction."
+    },
+    {
+      "slug": "openstreetmap",
+      "title": "OpenStreetMap",
+      "source_page": "https://wiki.openstreetmap.org/wiki/Key:aeroway",
+      "description": "Aviation features mapped in [OpenStreetMap](https://www.openstreetmap.org/), taken from the [Overture Maps](https://overturemaps.org/) base theme, which republishes OSM in GeoParquet. OSM adds what point lists cannot: aerodrome outlines, runway and taxiway geometry, helipads, aprons and terminals, and many remote strips that are in no other open dataset. All of it is under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), which requires attribution and share-alike for derived databases. That is why it is a subcatalog of its own."
+    },
+    {
+      "slug": "national",
+      "title": "National aviation authorities",
+      "source_page": "https://www.icao.int/safety/information-management/Pages/AIS-AIM.aspx",
+      "description": "Authoritative registers published by national aviation authorities and mapping agencies under open licences. These are the official records of which aerodromes exist, who may use them and what their runways are, for the countries that publish them openly. Coverage is uneven: most States publish their aeronautical information only in an AIP, not as open data. The [catalog README](../README.md) lists the sources that were assessed and rejected, with the reason."
+    },
+    {
+      "slug": "reference",
+      "title": "Reference and traffic",
+      "source_page": "https://www.wikidata.org/wiki/Q1248784",
+      "description": "Identifier and importance data that is not itself a list of aerodromes: [Wikidata](https://www.wikidata.org/) airport items with their codes and passenger counts, the curated [Natural Earth](https://www.naturalearthdata.com/) airports for small-scale maps, and open passenger statistics from statistical offices. Use these to label, rank and filter the other collections."
+    },
+    {
+      "slug": "derived",
+      "title": "Derived: cross-source products",
+      "source_page": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "description": "Products this catalog computes by combining the other collections: a crosswalk that links the same airport across sources, the gaps where one source has an airport that another lacks, and an accessibility grid. Each collection states which inputs it uses and which license it therefore carries."
+    }
+  ],
+  "collections": [
+    {
+      "id": "airports",
+      "group": "ourairports",
+      "built": true,
+      "source_cache": "ourairports",
+      "source_name": "OurAirports open data downloads",
+      "source_page": "https://ourairports.com/data/",
+      "license": "other",
+      "license_title": "Public domain (OurAirports terms of use)",
+      "license_url": "https://ourairports.com/data/",
+      "license_note": "OurAirports states on its data page that all data is released to the public domain and comes with no guarantee of accuracy or fitness for use. Credit is requested but not required. STAC has no SPDX identifier for an unlicensed public-domain dedication, so `license` is `other` with this link.",
+      "attribution": "OurAirports (https://ourairports.com/), public domain",
+      "citation": "Megginson, D. and contributors. OurAirports open data, airports.csv. https://ourairports.com/data/",
+      "providers": [
+        {
+          "name": "OurAirports",
+          "description": "Community-edited airport database run by David Megginson since 2007. Producer and publisher of the nightly CSV data dump.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://ourairports.com/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-airports-csv",
+          "href": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+          "type": "text/csv",
+          "title": "airports.csv, OurAirports nightly dump (original)"
+        },
+        {
+          "key": "source-countries-csv",
+          "href": "https://davidmegginson.github.io/ourairports-data/countries.csv",
+          "type": "text/csv",
+          "title": "countries.csv, OurAirports country names joined in (original)"
+        },
+        {
+          "key": "source-regions-csv",
+          "href": "https://davidmegginson.github.io/ourairports-data/regions.csv",
+          "type": "text/csv",
+          "title": "regions.csv, OurAirports subdivision names joined in (original)"
+        },
+        {
+          "key": "source-data-dictionary",
+          "href": "https://ourairports.com/help/data-dictionary.html",
+          "type": "text/html",
+          "title": "OurAirports data dictionary",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "rel": "related",
+          "href": "https://github.com/davidmegginson/ourairports-data",
+          "type": "text/html",
+          "title": "OurAirports data repository on GitHub (daily commits)"
+        }
+      ]
+    },
+    {
+      "id": "runways",
+      "group": "ourairports",
+      "built": true,
+      "source_cache": "ourairports",
+      "source_name": "OurAirports open data downloads",
+      "source_page": "https://ourairports.com/data/",
+      "license": "other",
+      "license_title": "Public domain (OurAirports terms of use)",
+      "license_url": "https://ourairports.com/data/",
+      "license_note": "OurAirports states on its data page that all data is released to the public domain and comes with no guarantee of accuracy or fitness for use.",
+      "attribution": "OurAirports (https://ourairports.com/), public domain",
+      "citation": "Megginson, D. and contributors. OurAirports open data, runways.csv. https://ourairports.com/data/",
+      "providers": [
+        {
+          "name": "OurAirports",
+          "description": "Community-edited airport database run by David Megginson since 2007. Producer and publisher of the nightly CSV data dump.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://ourairports.com/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-runways-csv",
+          "href": "https://davidmegginson.github.io/ourairports-data/runways.csv",
+          "type": "text/csv",
+          "title": "runways.csv, OurAirports nightly dump (original)"
+        },
+        {
+          "key": "source-data-dictionary",
+          "href": "https://ourairports.com/help/data-dictionary.html",
+          "type": "text/html",
+          "title": "OurAirports data dictionary",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navaids",
+      "group": "ourairports",
+      "built": true,
+      "source_cache": "ourairports",
+      "source_name": "OurAirports open data downloads",
+      "source_page": "https://ourairports.com/data/",
+      "license": "other",
+      "license_title": "Public domain (OurAirports terms of use)",
+      "license_url": "https://ourairports.com/data/",
+      "license_note": "OurAirports states on its data page that all data is released to the public domain and comes with no guarantee of accuracy or fitness for use.",
+      "attribution": "OurAirports (https://ourairports.com/), public domain",
+      "citation": "Megginson, D. and contributors. OurAirports open data, navaids.csv. https://ourairports.com/data/",
+      "providers": [
+        {
+          "name": "OurAirports",
+          "description": "Community-edited airport database run by David Megginson since 2007. Producer and publisher of the nightly CSV data dump.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://ourairports.com/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-navaids-csv",
+          "href": "https://davidmegginson.github.io/ourairports-data/navaids.csv",
+          "type": "text/csv",
+          "title": "navaids.csv, OurAirports nightly dump (original)"
+        },
+        {
+          "key": "source-data-dictionary",
+          "href": "https://ourairports.com/help/data-dictionary.html",
+          "type": "text/html",
+          "title": "OurAirports data dictionary",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frequencies",
+      "group": "ourairports",
+      "built": true,
+      "source_cache": "ourairports",
+      "source_name": "OurAirports open data downloads",
+      "source_page": "https://ourairports.com/data/",
+      "license": "other",
+      "license_title": "Public domain (OurAirports terms of use)",
+      "license_url": "https://ourairports.com/data/",
+      "license_note": "OurAirports states on its data page that all data is released to the public domain and comes with no guarantee of accuracy or fitness for use.",
+      "attribution": "OurAirports (https://ourairports.com/), public domain",
+      "citation": "Megginson, D. and contributors. OurAirports open data, airport-frequencies.csv. https://ourairports.com/data/",
+      "providers": [
+        {
+          "name": "OurAirports",
+          "description": "Community-edited airport database run by David Megginson since 2007. Producer and publisher of the nightly CSV data dump.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://ourairports.com/"
+        }
+      ],
+      "source_assets": [
+        {
+          "key": "source-frequencies-csv",
+          "href": "https://davidmegginson.github.io/ourairports-data/airport-frequencies.csv",
+          "type": "text/csv",
+          "title": "airport-frequencies.csv, OurAirports nightly dump (original)"
+        },
+        {
+          "key": "source-data-dictionary",
+          "href": "https://ourairports.com/help/data-dictionary.html",
+          "type": "text/html",
+          "title": "OurAirports data dictionary",
+          "roles": [
+            "metadata"
+          ]
+        }
+      ]
+    }
+  ]
+}

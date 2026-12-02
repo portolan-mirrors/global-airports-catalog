@@ -1,0 +1,136 @@
+{
+  "version": 8,
+  "name": "IGN aerodromes matched to OurAirports",
+  "metadata": {
+    "portolan:collection": "national/fr-ign-aerodromes"
+  },
+  "sources": {
+    "fr-ign-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../fr-ign-aerodromes.pmtiles",
+      "attribution": "IGN – BD TOPO® (Licence Ouverte 2.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "unmatched",
+      "type": "fill",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "fill-color": "#d6d6d6",
+        "fill-opacity": 0.6
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "ourairports_match"
+        ]
+      ]
+    },
+    {
+      "id": "unmatched-outline",
+      "type": "line",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "line-color": "#d6d6d6",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "ourairports_match"
+        ]
+      ]
+    },
+    {
+      "id": "matched",
+      "type": "fill",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "ourairports_match"
+          ],
+          "icao code",
+          "#1b7837",
+          "inside polygon",
+          "#2166ac",
+          "within 150 m",
+          "#67a9cf",
+          "nearest within 5 km",
+          "#ef8a62",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.8
+      },
+      "filter": [
+        "has",
+        "ourairports_match"
+      ]
+    },
+    {
+      "id": "matched-outline",
+      "type": "line",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "ourairports_match"
+          ],
+          "icao code",
+          "#1b7837",
+          "inside polygon",
+          "#2166ac",
+          "within 150 m",
+          "#67a9cf",
+          "nearest within 5 km",
+          "#ef8a62",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      },
+      "filter": [
+        "has",
+        "ourairports_match"
+      ]
+    }
+  ]
+}

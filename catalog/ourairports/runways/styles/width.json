@@ -1,0 +1,176 @@
+{
+  "version": 8,
+  "name": "Runway width",
+  "metadata": {
+    "portolan:collection": "ourairports/runways"
+  },
+  "sources": {
+    "runways": {
+      "type": "vector",
+      "url": "pmtiles://../runways.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "legend",
+      "type": "fill",
+      "source": "runways",
+      "source-layer": "runways",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "metadata": {
+        "portolan:note": "Draws nothing. Carries the colour classes so the browser can build a legend; line layers get none."
+      },
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "width_m"
+          ],
+          "#fcc5c0",
+          10,
+          "#fa9fb5",
+          20,
+          "#f768a1",
+          30,
+          "#c51b8a",
+          45,
+          "#7a0177",
+          60,
+          "#49006a"
+        ],
+        "fill-opacity": 0
+      }
+    },
+    {
+      "id": "width",
+      "type": "line",
+      "source": "runways",
+      "source-layer": "runways",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "width_m"
+          ],
+          "#fcc5c0",
+          10,
+          "#fa9fb5",
+          20,
+          "#f768a1",
+          30,
+          "#c51b8a",
+          45,
+          "#7a0177",
+          60,
+          "#49006a"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0.6,
+          8,
+          [
+            "step",
+            [
+              "get",
+              "width_m"
+            ],
+            1,
+            45,
+            1.8
+          ],
+          12,
+          [
+            "step",
+            [
+              "get",
+              "width_m"
+            ],
+            2,
+            30,
+            3.5,
+            45,
+            5
+          ],
+          16,
+          [
+            "step",
+            [
+              "get",
+              "width_m"
+            ],
+            4,
+            30,
+            8,
+            45,
+            12
+          ]
+        ],
+        "line-opacity": 0.9
+      },
+      "filter": [
+        "has",
+        "width_m"
+      ]
+    },
+    {
+      "id": "no-data",
+      "type": "line",
+      "source": "runways",
+      "source-layer": "runways",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#c4c4c4",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0.6,
+          8,
+          1.2,
+          11,
+          2.2,
+          14,
+          4,
+          17,
+          8
+        ],
+        "line-opacity": 0.6
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "width_m"
+        ]
+      ]
+    }
+  ]
+}

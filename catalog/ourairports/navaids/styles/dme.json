@@ -1,0 +1,125 @@
+{
+  "version": 8,
+  "name": "Navaids with DME fields",
+  "metadata": {
+    "portolan:collection": "ourairports/navaids"
+  },
+  "sources": {
+    "navaids": {
+      "type": "vector",
+      "url": "pmtiles://../navaids.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "dme",
+      "type": "circle",
+      "source": "navaids",
+      "source-layer": "navaids",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "dme_data"
+          ],
+          "DME fields given",
+          "#d1495b",
+          "no DME fields",
+          "#8d99ae",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            1.0,
+            4,
+            1.8
+          ],
+          5,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            1.8,
+            4,
+            3
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            3,
+            4,
+            4.5
+          ],
+          13,
+          [
+            "step",
+            [
+              "get",
+              "type_rank"
+            ],
+            5,
+            4,
+            7
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "dme_data"
+          ],
+          "DME fields given",
+          "rgba(20,20,20,0.6)",
+          "no DME fields",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "type_rank"
+        ]
+      }
+    }
+  ]
+}

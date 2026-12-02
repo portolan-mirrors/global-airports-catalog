@@ -1,0 +1,174 @@
+{
+  "version": 8,
+  "name": "Longest open runway",
+  "metadata": {
+    "portolan:collection": "ourairports/airports"
+  },
+  "sources": {
+    "airports": {
+      "type": "vector",
+      "url": "pmtiles://../airports.pmtiles",
+      "attribution": "OurAirports (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "runway-length",
+      "type": "circle",
+      "source": "airports",
+      "source-layer": "airports",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "longest_runway_ft"
+          ],
+          "#fff5eb",
+          3000,
+          "#facba6",
+          5000,
+          "#f59e72",
+          8000,
+          "#e8604b",
+          10000,
+          "#c0303f",
+          12000,
+          "#7a0c3b"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "longest_runway_ft"
+            ],
+            0.9,
+            8000,
+            2.2,
+            10000,
+            3
+          ],
+          6,
+          [
+            "step",
+            [
+              "get",
+              "longest_runway_ft"
+            ],
+            2,
+            8000,
+            4,
+            10000,
+            5.5
+          ],
+          11,
+          [
+            "step",
+            [
+              "get",
+              "longest_runway_ft"
+            ],
+            4,
+            8000,
+            7,
+            10000,
+            9
+          ]
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "longest_runway_ft"
+          ],
+          "rgba(20,20,20,0.6)",
+          3000,
+          "rgba(20,20,20,0.6)",
+          5000,
+          "rgba(20,20,20,0.6)",
+          8000,
+          "rgba(20,20,20,0.6)",
+          10000,
+          "rgba(255,255,255,0.85)",
+          12000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "longest_runway_ft"
+        ]
+      },
+      "filter": [
+        "has",
+        "longest_runway_ft"
+      ]
+    },
+    {
+      "id": "context",
+      "type": "circle",
+      "source": "airports",
+      "source-layer": "airports",
+      "paint": {
+        "circle-color": "#bdbdbd",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.8,
+          6,
+          1.6,
+          10,
+          3
+        ],
+        "circle-opacity": 0.45
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "type_rank"
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "longest_runway_ft"
+        ]
+      ]
+    }
+  ]
+}

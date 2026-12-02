@@ -1,0 +1,111 @@
+{
+  "version": 8,
+  "name": "Humanitarian use",
+  "metadata": {
+    "portolan:collection": "national/humanitarian-airstrips"
+  },
+  "sources": {
+    "humanitarian-airstrips": {
+      "type": "vector",
+      "url": "pmtiles://../humanitarian-airstrips.pmtiles",
+      "attribution": "Humanitarian Data Exchange: MAF, WFP, UNHAS, Logistics Cluster and partners (CC BY / CC0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "use",
+      "type": "circle",
+      "source": "humanitarian-airstrips",
+      "source-layer": "humanitarian-airstrips",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "humanitarian_use"
+          ],
+          "Hub",
+          "#b2182b",
+          "Connection",
+          "#ef8a62",
+          "Upon Request",
+          "#67a9cf",
+          "No",
+          "#bdbdbd",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.6,
+          4,
+          2.6,
+          8,
+          4.5,
+          12,
+          7
+        ],
+        "circle-opacity": 0.95,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "humanitarian_use"
+          ],
+          "Hub",
+          "rgba(255,255,255,0.85)",
+          "Connection",
+          "rgba(20,20,20,0.6)",
+          "Upon Request",
+          "rgba(20,20,20,0.6)",
+          "No",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "humanitarian_use"
+          ],
+          "Hub",
+          4,
+          "Connection",
+          3,
+          "Upon Request",
+          2,
+          1
+        ]
+      },
+      "filter": [
+        "has",
+        "humanitarian_use"
+      ]
+    }
+  ]
+}

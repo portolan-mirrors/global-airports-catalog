@@ -1,0 +1,196 @@
+{
+  "version": 8,
+  "name": "Part 139 certification",
+  "metadata": {
+    "portolan:collection": "national/us-faa-airports"
+  },
+  "sources": {
+    "us-faa-airports": {
+      "type": "vector",
+      "url": "pmtiles://../us-faa-airports.pmtiles",
+      "attribution": "FAA NASR (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "context",
+      "type": "circle",
+      "source": "us-faa-airports",
+      "source-layer": "us-faa-airports",
+      "paint": {
+        "circle-color": "#b7bec5",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          0.7,
+          6,
+          1.3,
+          10,
+          2.5
+        ],
+        "circle-opacity": 0.5
+      },
+      "layout": {
+        "circle-sort-key": 0
+      },
+      "filter": [
+        "!",
+        [
+          "!=",
+          [
+            "get",
+            "far_139_certificate"
+          ],
+          "None"
+        ]
+      ]
+    },
+    {
+      "id": "part139",
+      "type": "circle",
+      "source": "us-faa-airports",
+      "source-layer": "us-faa-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "far_139_class"
+          ],
+          "I",
+          "#ffba08",
+          "II",
+          "#f48c06",
+          "III",
+          "#dc2f02",
+          "IV",
+          "#6a040f",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "tile_rank"
+            ],
+            1.1,
+            3,
+            1.8,
+            4,
+            2.6,
+            6,
+            3.4
+          ],
+          5,
+          [
+            "step",
+            [
+              "get",
+              "tile_rank"
+            ],
+            1.6,
+            3,
+            2.4,
+            4,
+            3.4,
+            6,
+            5
+          ],
+          9,
+          [
+            "step",
+            [
+              "get",
+              "tile_rank"
+            ],
+            2.6,
+            3,
+            3.6,
+            4,
+            5,
+            6,
+            7
+          ],
+          13,
+          [
+            "step",
+            [
+              "get",
+              "tile_rank"
+            ],
+            5,
+            3,
+            6.5,
+            4,
+            8,
+            6,
+            11
+          ]
+        ],
+        "circle-opacity": 0.92,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "far_139_class"
+          ],
+          "I",
+          "rgba(20,20,20,0.6)",
+          "II",
+          "rgba(20,20,20,0.6)",
+          "III",
+          "rgba(255,255,255,0.85)",
+          "IV",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      },
+      "filter": [
+        "!=",
+        [
+          "get",
+          "far_139_certificate"
+        ],
+        "None"
+      ]
+    }
+  ]
+}

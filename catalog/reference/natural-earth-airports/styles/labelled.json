@@ -1,0 +1,283 @@
+{
+  "version": 8,
+  "name": "Natural Earth airports labelled",
+  "metadata": {
+    "portolan:collection": "reference/natural-earth-airports"
+  },
+  "sources": {
+    "natural-earth-airports": {
+      "type": "vector",
+      "url": "pmtiles://../natural-earth-airports.pmtiles",
+      "attribution": "Made with Natural Earth (public domain)"
+    }
+  },
+  "layers": [
+    {
+      "id": "rank",
+      "type": "circle",
+      "source": "natural-earth-airports",
+      "source-layer": "natural-earth-airports",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "scalerank"
+          ],
+          "#3f007d",
+          3,
+          "#54278f",
+          4,
+          "#6a51a3",
+          5,
+          "#807dba",
+          6,
+          "#9e9ac8",
+          7,
+          "#bcbddc",
+          8,
+          "#d4d3e8",
+          9,
+          "#e9e7f2"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          [
+            "step",
+            [
+              "get",
+              "scalerank"
+            ],
+            3.4,
+            3,
+            2.8,
+            5,
+            2.2,
+            7,
+            1.6,
+            9,
+            1.2
+          ],
+          4,
+          [
+            "step",
+            [
+              "get",
+              "scalerank"
+            ],
+            6.0,
+            3,
+            5.2,
+            5,
+            4.4,
+            7,
+            3.4,
+            9,
+            2.8
+          ],
+          8,
+          [
+            "step",
+            [
+              "get",
+              "scalerank"
+            ],
+            9,
+            3,
+            8,
+            5,
+            7,
+            7,
+            6,
+            9,
+            5
+          ]
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "scalerank"
+          ],
+          "rgba(255,255,255,0.85)",
+          3,
+          "rgba(255,255,255,0.85)",
+          4,
+          "rgba(255,255,255,0.85)",
+          5,
+          "rgba(20,20,20,0.6)",
+          6,
+          "rgba(20,20,20,0.6)",
+          7,
+          "rgba(20,20,20,0.6)",
+          8,
+          "rgba(20,20,20,0.6)",
+          9,
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "draw_priority"
+        ]
+      }
+    },
+    {
+      "id": "labels-major",
+      "type": "symbol",
+      "source": "natural-earth-airports",
+      "source-layer": "natural-earth-airports",
+      "minzoom": 3,
+      "filter": [
+        "<=",
+        [
+          "get",
+          "scalerank"
+        ],
+        4
+      ],
+      "layout": {
+        "text-field": [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "coalesce",
+            [
+              "get",
+              "iata_code"
+            ],
+            [
+              "get",
+              "gps_code"
+            ],
+            ""
+          ],
+          7,
+          [
+            "coalesce",
+            [
+              "get",
+              "name_en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-anchor": "top",
+        "symbol-sort-key": [
+          "get",
+          "scalerank"
+        ]
+      },
+      "paint": {
+        "text-color": "#2d0a4e",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "labels-minor",
+      "type": "symbol",
+      "source": "natural-earth-airports",
+      "source-layer": "natural-earth-airports",
+      "minzoom": 5,
+      "filter": [
+        ">",
+        [
+          "get",
+          "scalerank"
+        ],
+        4
+      ],
+      "layout": {
+        "text-field": [
+          "step",
+          [
+            "zoom"
+          ],
+          [
+            "coalesce",
+            [
+              "get",
+              "iata_code"
+            ],
+            [
+              "get",
+              "gps_code"
+            ],
+            ""
+          ],
+          7,
+          [
+            "coalesce",
+            [
+              "get",
+              "name_en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 10,
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-anchor": "top",
+        "symbol-sort-key": [
+          "get",
+          "scalerank"
+        ]
+      },
+      "paint": {
+        "text-color": "#4a2a6e",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.2
+      }
+    }
+  ],
+  "glyphs": "https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf"
+}

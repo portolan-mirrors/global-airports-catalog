@@ -1,0 +1,415 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "openstreetmap/osm-airfield-features",
+  "title": "Runways, taxiways and aprons (OpenStreetMap)",
+  "description": "The inside of the world's airfields as mapped in [OpenStreetMap](https://www.openstreetmap.org/): 527,293 runways, taxiways, taxilanes, stopways, aprons, helipads, gates and launch pads, as lines, areas and points, from the [Overture Maps](https://overturemaps.org/) base theme. Each feature keeps its OSM tags (runway designator, surface, width), a derived paved/unpaved surface class and length, and a link to the [OSM aerodrome](../osm-aerodromes/README.md) outline it lies in, and through it to [OurAirports](../../ourairports/airports/README.md). © OpenStreetMap contributors, under the ODbL. Read the [AGENTS.md](AGENTS.md) guide before you query.",
+  "license": "ODbL-1.0",
+  "keywords": [
+    "runways",
+    "taxiways",
+    "aprons",
+    "helipads",
+    "airport gates",
+    "OpenStreetMap",
+    "Overture",
+    "ODbL"
+  ],
+  "providers": [
+    {
+      "name": "OpenStreetMap contributors",
+      "description": "Volunteers who map runways, taxiways, aprons, helipads and gates in OpenStreetMap.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "name": "Overture Maps Foundation",
+      "description": "Republishes OpenStreetMap features in the Overture schema as GeoParquet each month.",
+      "roles": [
+        "processor"
+      ],
+      "url": "https://overturemaps.org/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors (ODbL), via Overture Maps Foundation",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.881275,
+          -79.785036,
+          179.95222,
+          83.091993
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2007-04-14T00:00:00Z",
+          "2026-11-18T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:50:07Z",
+  "table:row_count": 527293,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Overture feature id. Not yet stable across releases for base-theme features; prefer osm_type + osm_id."
+    },
+    {
+      "name": "osm_type",
+      "type": "string",
+      "description": "Derived. node, way or relation, from Overture's sources[1].record_id."
+    },
+    {
+      "name": "osm_id",
+      "type": "int64",
+      "description": "Derived. OpenStreetMap element id."
+    },
+    {
+      "name": "osm_version",
+      "type": "int32",
+      "description": "Derived. OpenStreetMap element version Overture read."
+    },
+    {
+      "name": "osm_url",
+      "type": "string",
+      "description": "Derived. Link to the element on openstreetmap.org."
+    },
+    {
+      "name": "osm_updated",
+      "type": "timestamp",
+      "description": "When the element was last edited in OSM (Overture sources[1].update_time)."
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "description": "Overture class: `runway`: [aeroway=runway](https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Drunway): the strip aircraft take off from and land on; a line along the centreline, or an area. `stopway`: [aeroway=stopway](https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Dstopway): the area beyond a runway end for an aborted take-off. `taxiway`: [aeroway=taxiway](https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Dtaxiway): the path between runways and aprons. `taxilane`: [aeroway=taxilane](https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Dtaxilane): a taxi path inside an apron, leading to stands. `apron`: [aeroway=apron](https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Dapron): where aircraft park, load and refuel. `helipad`: [aeroway=helipad](https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Dhelipad): a landing area for helicopters. `airport_gate`: [aeroway=gate](https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Dgate): a boarding gate, usually a point. `launchpad`: A launch pad; Overture classifies these under airport infrastructure (OSM aeroway=launchpad or similar)."
+    },
+    {
+      "name": "aeroway",
+      "type": "string",
+      "description": "The OSM aeroway tag. [Key:aeroway](https://wiki.openstreetmap.org/wiki/Key:aeroway)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Overture names.primary (OSM name)."
+    },
+    {
+      "name": "ref",
+      "type": "string",
+      "description": "OSM `ref`: for a runway, its designator such as `09L/27R`; for a taxiway its letter; for a gate its number."
+    },
+    {
+      "name": "surface",
+      "type": "string",
+      "description": "Overture `surface`, else the OSM `surface` tag. [Key:surface](https://wiki.openstreetmap.org/wiki/Key:surface)."
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "description": "OSM `width` tag, metres by OSM convention; free text."
+    },
+    {
+      "name": "length",
+      "type": "string",
+      "description": "OSM `length` tag, where mapped; free text."
+    },
+    {
+      "name": "ele",
+      "type": "string",
+      "description": "OSM `ele` tag."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "OSM `operator` tag."
+    },
+    {
+      "name": "level",
+      "type": "int32",
+      "description": "Overture `level`: relative vertical order (bridges, roofs)."
+    },
+    {
+      "name": "source_tags",
+      "type": "map<string,string>",
+      "description": "OSM tags Overture passed through, as a key-value map."
+    },
+    {
+      "name": "surface_class",
+      "type": "string",
+      "description": "Derived. paved, unpaved, water, other or 'not tagged', grouping OSM surface values as the [Key:surface](https://wiki.openstreetmap.org/wiki/Key:surface) page does into paved and unpaved: paved = asphalt, concrete, paved, concrete_plates, paving_stones, bitumen, sett, metal, chipseal and similar; unpaved = grass, unpaved, ground, dirt, gravel, compacted, sand, earth, fine_gravel, mud, salt, ice, snow, clay, laterite, coral and similar."
+    },
+    {
+      "name": "geometry_kind",
+      "type": "string",
+      "description": "Derived. 'line', 'area' or 'point'."
+    },
+    {
+      "name": "length_m",
+      "type": "float64",
+      "description": "Derived. Length of a line on the WGS84 ellipsoid (ST_Length_Spheroid), metres. Null for areas and points."
+    },
+    {
+      "name": "area_m2",
+      "type": "float64",
+      "description": "Derived. Area of an area feature on the WGS84 ellipsoid, m². Null otherwise."
+    },
+    {
+      "name": "edit_year",
+      "type": "int32",
+      "description": "Derived. Year of osm_updated."
+    },
+    {
+      "name": "aerodrome_osm_type",
+      "type": "string",
+      "description": "Derived. osm_type of the OSM aerodrome outline (from osm-aerodromes) this feature intersects; when it intersects several, the smallest."
+    },
+    {
+      "name": "aerodrome_osm_id",
+      "type": "int64",
+      "description": "Derived. osm_id of that aerodrome."
+    },
+    {
+      "name": "aerodrome_name",
+      "type": "string",
+      "description": "Derived. Name of that aerodrome."
+    },
+    {
+      "name": "ourairports_id",
+      "type": "int64",
+      "description": "Derived. The aerodrome's OurAirports id, carried over from osm-aerodromes."
+    },
+    {
+      "name": "class_rank",
+      "type": "int32",
+      "description": "Derived. Drawing order: runway 8, stopway 7, apron 6, taxiway 5, helipad 4, taxilane 3, airport_gate 2, launchpad 1."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "The OSM element's geometry as Overture publishes it (OGC:CRS84)."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./osm-airfield-features.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OpenStreetMap airfield features, GeoParquet (lines, areas, points)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 75834985,
+      "file:checksum": "1220418d6564b53e9f1edc2000935c4b0122c99d6b9a9739519492814c9478275952",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 527293
+    },
+    "pmtiles": {
+      "href": "./osm-airfield-features.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OpenStreetMap airfield features, PMTiles (layer: osm-airfield-features)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 119066123,
+      "file:checksum": "12203f29d2486390493e0d5d9924e10c9852ee1c9ca1309778e6e39bd6e3b243f7ff",
+      "pmtiles:layers": [
+        "osm-airfield-features"
+      ]
+    },
+    "style-class": {
+      "href": "./styles/class.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Feature type",
+      "description": "Black runways, grey stopways, amber taxiways and pale taxilanes, lavender aprons, magenta helipads, green gates and red launch pads. The legend lists every class; lines carry the same colours.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 4910,
+      "file:checksum": "1220c6e75611197a38a03f2658b2ff61ae51250adb86a716c00162f7d31bbe07d622"
+    },
+    "style-surface": {
+      "href": "./styles/surface.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Surface (paved or unpaved)",
+      "description": "Purple features are tagged with a paved surface (asphalt, concrete, ...), brown with an unpaved one (grass, gravel, dirt, ...), blue water; lilac is any other value and grey has no surface tag.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4361,
+      "file:checksum": "1220f0d8eb5cfc93af6da21ca8cd2b3ea75915d09eccc6e03275b4a597b6aea783ed"
+    },
+    "style-runways-surface": {
+      "href": "./styles/runways-surface.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runways only, by surface",
+      "description": "Only runways and stopways, coloured by surface as in the surface style, so the paved and grass strips of an airfield stand out.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4974,
+      "file:checksum": "1220f08fefd89b74147e65e07e2902b99f720b5fb04361b226428434d19a351b728a"
+    },
+    "style-linked": {
+      "href": "./styles/linked.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Inside a mapped aerodrome outline",
+      "description": "Green features lie inside an OpenStreetMap aerodrome outline; red ones do not, which usually means the aerodrome is mapped only as a point, or not at all.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4071,
+      "file:checksum": "1220a5410da4c5129e09da9c50f603e826bb4a46caf6bf68e4ebaaffb7b4ca0c0a3b"
+    },
+    "style-last-edited": {
+      "href": "./styles/last-edited.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Year last edited in OpenStreetMap",
+      "description": "Pale green to dark blue by the year of the latest edit: before 2014, 2014-2017, 2018-2020, 2021-2022, 2023-2024, 2025, 2026.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 4411,
+      "file:checksum": "122020f2cc0620884b7d179168e7ede00fc63a10b48e2b3b4639c4c8a6af07044627"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 62094,
+      "file:checksum": "1220e2f86fcd763366722198edcda628a81c231da4a90b9f9251f6ef7961c536905f"
+    },
+    "source-overture-schema": {
+      "href": "https://docs.overturemaps.org/schema/reference/base/infrastructure",
+      "type": "text/html",
+      "title": "Overture infrastructure schema reference",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-airfield-features/collection.json",
+      "type": "application/json",
+      "title": "Runways, taxiways and aprons (OpenStreetMap)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/osm-airfield-features.png",
+      "type": "image/png",
+      "title": "Runways, taxiways and aprons (OpenStreetMap) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://docs.overturemaps.org/guides/base/infrastructure/",
+      "type": "text/html",
+      "title": "Overture Maps base theme, infrastructure type, subtype airport (from OpenStreetMap) (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "type": "text/html",
+      "title": "Open Database License 1.0"
+    },
+    {
+      "rel": "related",
+      "href": "https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Drunway",
+      "type": "text/html",
+      "title": "OpenStreetMap wiki: Tag:aeroway=runway"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./osm-airfield-features.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OpenStreetMap airfield features, PMTiles (layer: osm-airfield-features)",
+      "pmtiles:layers": [
+        "osm-airfield-features"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-airfield-features/collection.json",
+      "type": "text/html",
+      "title": "Runways, taxiways and aprons (OpenStreetMap) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:source_release": "Overture 2026-11-18.0",
+  "airports:overture_release": "2026-11-18.0"
+}

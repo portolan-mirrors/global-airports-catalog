@@ -1,0 +1,461 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "ourairports/runways",
+  "title": "Runways (OurAirports)",
+  "description": "The 49,928 runways, helipads and water lanes in [OurAirports](https://ourairports.com/), one row each, with the 18,688 that have coordinates for both ends (no more than 20 km apart) drawn as lines (37.4%); the other 31,240 rows are kept with a null geometry. OurAirports is a community-edited database run by David Megginson and released to the public domain; it is rebuilt every night. Each row has the stated length, width and surface, whether the runway is lit or closed, and per-end identifiers, elevations, headings and displaced thresholds. This catalog adds the airport's name, type and country, metric lengths and widths, a normalised surface class (derived from free text, partly inferred), the length measured between the end points for quality control, and a compass sector for the runway axis. Join to the [airports](../airports/README.md) collection on `airport_ref = id`. Read the [AGENTS.md](AGENTS.md) guide for quirks and tested queries.",
+  "license": "other",
+  "keywords": [
+    "runways",
+    "helipads",
+    "airports",
+    "airstrips",
+    "aerodromes",
+    "surface",
+    "OurAirports",
+    "aviation",
+    "public domain"
+  ],
+  "providers": [
+    {
+      "name": "OurAirports",
+      "description": "Community-edited airport database run by David Megginson since 2007. Producer and publisher of the nightly CSV data dump.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ourairports.com/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Republishes open airport and aerodrome data as cloud-native GeoParquet and PMTiles with documentation, map styles and cross-source crosswalks. Converts formats, builds geometry from each source's own coordinates and renames columns to snake_case; derived columns are marked 'Derived.' in their descriptions.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/global-airports-catalog"
+    }
+  ],
+  "attribution": "OurAirports (https://ourairports.com/), public domain",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.881256,
+          -89.99498,
+          179.343002,
+          82.522797
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-12-02T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-02T16:27:43Z",
+  "table:row_count": 49928,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "int64",
+      "description": "OurAirports internal integer id of the runway. It stays the same even if the runway numbering changes, so it is the key of this table. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "airport_ref",
+      "type": "int64",
+      "description": "Foreign key to the airports collection `id`. Every row matches an airport (0 orphans in this snapshot). Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "airport_ident",
+      "type": "string",
+      "description": "Foreign key to the airports collection `ident`, the text identifier used in the OurAirports URL. `ident` can change when an airport's codes change, so prefer `airport_ref` for joins. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "length_ft",
+      "type": "int32",
+      "description": "Length of the full runway surface in feet, including displaced thresholds and overrun areas. Null for 366 rows; 0 for 6. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "width_ft",
+      "type": "int32",
+      "description": "Width of the runway surface in feet. Null for 3,128 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "surface",
+      "type": "string",
+      "description": "Code for the runway surface type, as typed by OurAirports contributors. OurAirports says this is 'not yet a controlled vocabulary' and lists ASP, TURF, CON, GRS, GRE, WATER and UNK as examples without defining them. This file keeps the raw text (669 distinct strings, mixed case and languages); see `surface_class` for a normalised reading. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "lighted",
+      "type": "boolean",
+      "description": "True if the runway is lighted at night. Stored as boolean; the source is 1/0 (the data dictionary notes that airports use yes/no where runways use 1/0). Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "closed",
+      "type": "boolean",
+      "description": "True if the runway is currently closed. Stored as boolean; the source is 1/0. A closed runway can belong to an airport that is open. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "le_ident",
+      "type": "string",
+      "description": "Identifier of the low-numbered end of the runway, for example `09` or `H1` for a helipad. OurAirports does not say how identifiers are formed; the data also holds values such as `N` and `S`. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "le_latitude_deg",
+      "type": "float64",
+      "description": "Latitude of the centre of the low-numbered end of the runway, in decimal degrees, if available. Null for 31,096 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "le_longitude_deg",
+      "type": "float64",
+      "description": "Longitude of the centre of the low-numbered end of the runway, in decimal degrees, if available. Null for 31,110 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "le_elevation_ft",
+      "type": "int32",
+      "description": "Elevation above mean sea level of the low-numbered end, in feet. Null for 36,539 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "le_heading_degt",
+      "type": "float64",
+      "description": "Heading of the low-numbered end in degrees true, not magnetic. Renamed from the source column `le_heading_degT` (lower case; the T means true). Null for 34,768 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "le_displaced_threshold_ft",
+      "type": "int32",
+      "description": "Length of the displaced threshold at the low-numbered end, in feet, if any. Null for 46,776 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "he_ident",
+      "type": "string",
+      "description": "Identifier of the high-numbered end of the runway, for example `27`. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "he_latitude_deg",
+      "type": "float64",
+      "description": "Latitude of the centre of the high-numbered end of the runway, in decimal degrees, if available. Null for 31,222 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "he_longitude_deg",
+      "type": "float64",
+      "description": "Longitude of the centre of the high-numbered end of the runway, in decimal degrees, if available. Null for 31,220 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "he_elevation_ft",
+      "type": "int32",
+      "description": "Elevation above mean sea level of the high-numbered end, in feet. Null for 36,773 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "he_heading_degt",
+      "type": "float64",
+      "description": "Heading of the high-numbered end in degrees true, not magnetic. Renamed from the source column `he_heading_degT`. Null for 33,006 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "he_displaced_threshold_ft",
+      "type": "int32",
+      "description": "Length of the displaced threshold at the high-numbered end, in feet, if any. Null for 46,820 rows. Source: [data dictionary](https://ourairports.com/help/data-dictionary.html)."
+    },
+    {
+      "name": "airport_name",
+      "type": "string",
+      "description": "Derived. Joined from the airports collection: the `name` of the airport this runway belongs to (airports.id = airport_ref)."
+    },
+    {
+      "name": "airport_type",
+      "type": "string",
+      "description": "Derived. Joined from the airports collection: the OurAirports `type` of the airport (large_airport, medium_airport, small_airport, heliport, seaplane_base, balloonport or closed). It is the type of the airport, not of the runway."
+    },
+    {
+      "name": "iso_country",
+      "type": "string",
+      "description": "Derived. Joined from the airports collection: the ISO 3166-1 alpha-2 country code of the airport."
+    },
+    {
+      "name": "surface_class",
+      "type": "string",
+      "description": "Derived. A normalised reading of the free-text `surface` column, which OurAirports says is 'not yet a controlled vocabulary'. The text is upper-cased and split into letter tokens; condition suffixes such as -G/-F/-P are ignored. Spelled-out words decide first: ASPHALT, ASPH, CONCRETE, CONC, PAVED, BITUMEN, TARMAC = paved; TURF, GRASS, GRVL, GRAVEL, DIRT, SAND, CLAY, EARTH, SOD = unpaved; WATER = water. Otherwise the short codes ASP and CON = paved, GRS, GRE, GVL, GRV = unpaved, WAT = water; OurAirports does not define these codes, so rows classified from them are lower confidence (see surface_class_basis). Both paved and unpaved tokens = mixed. Empty = unknown. Anything else (single letters, UNK, PEM, BIT, MATS and so on) = unmapped, because no published definition exists. Values: paved, unpaved, water, mixed, unknown, unmapped."
+    },
+    {
+      "name": "surface_class_basis",
+      "type": "string",
+      "description": "Derived. How surface_class was decided: 'spelled-out word', 'inferred abbreviation' (ASP, CON, GRS, GRE, GVL, GRV, WAT; lower confidence), 'no surface given' or 'not classified'."
+    },
+    {
+      "name": "length_m",
+      "type": "float64",
+      "description": "Derived. length_ft × 0.3048, rounded to 1 m. Null where length_ft is null."
+    },
+    {
+      "name": "width_m",
+      "type": "float64",
+      "description": "Derived. width_ft × 0.3048, rounded to 0.1 m. Null where width_ft is null."
+    },
+    {
+      "name": "length_from_ends_m",
+      "type": "float64",
+      "description": "Derived, for quality control. The great-circle (haversine) distance in metres between the two runway-end points, on a sphere of radius 6,371,008.8 m, rounded to 1 m. Null where either end has no coordinates (it is still given where the ends are too far apart to draw). It measures the drawn line, so it is the length between the end centres, which can legitimately differ from length_ft (displaced thresholds and overruns are in length_ft)."
+    },
+    {
+      "name": "length_mismatch",
+      "type": "boolean",
+      "description": "Derived, for quality control. True where length_ft is above 0, the line exists, and length_from_ends_m is more than 2 times or less than 0.5 times length_ft × 0.3048; false where both exist and the ratio is inside that range; null otherwise. The thresholds are this catalog's choice, not OurAirports'. A mismatch points at a wrong length or wrong end coordinates, but this file cannot say which."
+    },
+    {
+      "name": "lighting",
+      "type": "string",
+      "description": "Derived. 'lit' where lighted is true, 'unlit' where false. A text form of lighted so map legends carry readable class names."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Derived. 'closed' where closed is true, 'open' where false. A text form of closed so map legends carry readable class names."
+    },
+    {
+      "name": "orientation_sector",
+      "type": "string",
+      "description": "Derived. The runway axis in eight compass sectors, from the heading in degrees true: the axis is coalesce(le_heading_degt, he_heading_degt) modulo 180, rounded to the nearest 22.5 degrees. Values: 'N-S' (axis within 11.25 degrees of 0/180), 'NNE-SSW', 'NE-SW', 'ENE-WSW', 'E-W', 'ESE-WNW', 'SE-NW', 'SSE-NNW'. A runway is bidirectional, so the two ends share one axis. Null where neither heading is given. True north, not magnetic."
+    },
+    {
+      "name": "geometry_source",
+      "type": "string",
+      "description": "Derived. 'runway end coordinates' where the geometry was built from both ends' latitude and longitude; null where the geometry is null."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Derived. LineString (WKB, OGC:CRS84) from (le_longitude_deg, le_latitude_deg) to (he_longitude_deg, he_latitude_deg). Null for 31,240 of 49,928 rows: where either end has no coordinates, and where the two ends are more than 20 km apart (2 rows), which no runway is (the longest stated length is about 9 km), so those coordinates are wrong; they stay in the le_/he_ columns. The four end columns are kept as plain attributes."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. GeoParquet 1.1 bounding-box covering column (xmin, ymin, xmax, ymax). Null where the geometry is null."
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./runways.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "OurAirports runways, GeoParquet (lines; null geometry where an end has no coordinates)",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3034723,
+      "file:checksum": "12201e7d9f8ba14a3720d6dfce949d2aa777ef01b620074b72591db6367d7d286e8f",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 49928
+    },
+    "pmtiles": {
+      "href": "./runways.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OurAirports runways, PMTiles (layer: runways)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 25513131,
+      "file:checksum": "12206c2b9adba2ac9cafb9b7dc9889adfe3f8ed3b8f7e7d090f33245cd7926dcdf5d",
+      "pmtiles:layers": [
+        "runways"
+      ]
+    },
+    "style-runway-surface": {
+      "href": "./styles/runway-surface.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway surface class",
+      "description": "Dark navy paved runways, green unpaved (turf, grass, gravel, dirt, sand), cyan water lanes, amber mixed surfaces, rose surfaces the catalog could not classify and light grey where no surface is given. The class is derived from free text and partly inferred from the abbreviations ASP and CON, which OurAirports does not define. The browser legend comes from an invisible helper layer, because it builds none from line colours.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 2079,
+      "file:checksum": "122021b31ac6ceb8db4cc856a5cbbee45ff2414252dc18510d641720b6d7b4adad39"
+    },
+    "style-length": {
+      "href": "./styles/length.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway length (metres)",
+      "description": "Yellow-to-navy steps by runway length: under 500 m, 500-999, 1,000-1,499, 1,500-1,999, 2,000-2,999, 3,000-3,999 and 4,000 m or more, with longer runways drawn thicker. Lines with no stated length are thin grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3266,
+      "file:checksum": "1220b57daf5e5c08c4d6e287cb02bbd0bdec3b0891788b97809c6eb19bacc4724bd5"
+    },
+    "style-lighting": {
+      "href": "./styles/lighting.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Lit and unlit runways",
+      "description": "Amber lines are runways OurAirports flags as lighted for night use, slate lines are unlit. Lit runways are drawn on top.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2331,
+      "file:checksum": "1220d93ebffc1331f4a5eaaec0b1f23ac3ce6af192e000980bb2aea2cba4ff762bb1"
+    },
+    "style-closed": {
+      "href": "./styles/closed.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Open and closed runways",
+      "description": "Teal solid lines are open runways; red dashed lines are runways OurAirports flags as currently closed, including closed runways at airports that are still open.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2396,
+      "file:checksum": "12203de0537a713123f676092e062e83963016fb916bcd1f4b53bde1f31b10dc94bc"
+    },
+    "style-orientation": {
+      "href": "./styles/orientation.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway orientation (true heading)",
+      "description": "Eight hues round a colour wheel, one per compass sector of the runway axis from N-S to SSE-NNW, from the true heading OurAirports gives for either end. Runways with no heading are thin grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2985,
+      "file:checksum": "12201751d68615abc5e66023d5eabeb23c54d7afbdb44415b7ace10224fbe4e9c2b7"
+    },
+    "style-width": {
+      "href": "./styles/width.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Runway width (metres)",
+      "description": "Pink-to-purple steps by runway width: under 10 m, 10-19, 20-29, 30-44, 45-59 and 60 m or more, with wider runways drawn thicker. Lines with no width are thin grey.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 3118,
+      "file:checksum": "1220b2bfb3afc9b429411895265195bcca132c5bf5f5566ee9ba3d6c01252bed2fb1"
+    },
+    "style-airport-type": {
+      "href": "./styles/airport-type.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Type of the parent airport",
+      "description": "Each runway coloured by the OurAirports type of its airport: vermilion large airports, orange medium, blue small, green seaplane bases, pink heliports, sky blue balloonports and grey closed airports.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2221,
+      "file:checksum": "1220d43f508b5bb1e2a2e7990b0092edf2a043a9a74115886eb8d1364163d8a8edc6"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail rendered from the default style",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 27003,
+      "file:checksum": "1220aa4a3687687ce7e4571eecef155af47f8e19542998313db4da5643760508ef47"
+    },
+    "source-runways-csv": {
+      "href": "https://davidmegginson.github.io/ourairports-data/runways.csv",
+      "type": "text/csv",
+      "title": "runways.csv, OurAirports nightly dump (original)",
+      "roles": [
+        "source"
+      ]
+    },
+    "source-data-dictionary": {
+      "href": "https://ourairports.com/help/data-dictionary.html",
+      "type": "text/html",
+      "title": "OurAirports data dictionary",
+      "roles": [
+        "metadata"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Global airports and airstrips"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "OurAirports"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/runways/collection.json",
+      "type": "application/json",
+      "title": "Runways (OurAirports)"
+    },
+    {
+      "rel": "icon",
+      "href": "../../_assets/icons/runways.png",
+      "type": "image/png",
+      "title": "Runways (OurAirports) icon"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "OurAirports open data downloads (original source)"
+    },
+    {
+      "rel": "license",
+      "href": "https://ourairports.com/data/",
+      "type": "text/html",
+      "title": "Public domain (OurAirports terms of use)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./runways.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "OurAirports runways, PMTiles (layer: runways)",
+      "pmtiles:layers": [
+        "runways"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/runways/collection.json",
+      "type": "text/html",
+      "title": "Runways (OurAirports) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/global-airports-catalog/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/global-airports-catalog",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "airports:snapshot": "2026-12-02"
+}

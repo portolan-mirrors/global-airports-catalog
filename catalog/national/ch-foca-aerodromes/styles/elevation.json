@@ -1,0 +1,133 @@
+{
+  "version": 8,
+  "name": "Swiss aerodromes by elevation",
+  "metadata": {
+    "portolan:collection": "national/ch-foca-aerodromes"
+  },
+  "sources": {
+    "ch-foca-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../ch-foca-aerodromes.pmtiles",
+      "attribution": "Federal Office of Civil Aviation FOCA (BAZL), Civil and military aerodromes"
+    }
+  },
+  "layers": [
+    {
+      "id": "no-elevation",
+      "type": "circle",
+      "source": "ch-foca-aerodromes",
+      "source-layer": "ch-foca-aerodromes",
+      "paint": {
+        "circle-color": "#c8c8c8",
+        "circle-opacity": 0.9,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          3,
+          9,
+          6,
+          13,
+          9
+        ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "elevation"
+        ]
+      ]
+    },
+    {
+      "id": "elevation",
+      "type": "circle",
+      "source": "ch-foca-aerodromes",
+      "source-layer": "ch-foca-aerodromes",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "elevation"
+          ],
+          "#4eb3d3",
+          0,
+          "#e5f5e0",
+          400,
+          "#c7e9c0",
+          600,
+          "#a1d99b",
+          900,
+          "#d9c38c",
+          1300,
+          "#b5835a",
+          1800,
+          "#8c510a"
+        ],
+        "circle-opacity": 0.9,
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          3,
+          9,
+          6,
+          13,
+          9
+        ],
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "elevation"
+          ],
+          "rgba(20,20,20,0.6)",
+          0,
+          "rgba(20,20,20,0.6)",
+          400,
+          "rgba(20,20,20,0.6)",
+          600,
+          "rgba(20,20,20,0.6)",
+          900,
+          "rgba(20,20,20,0.6)",
+          1300,
+          "rgba(20,20,20,0.6)",
+          1800,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "has",
+        "elevation"
+      ]
+    }
+  ]
+}

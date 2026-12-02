@@ -1,0 +1,80 @@
+{
+  "version": 8,
+  "name": "IGN aerodromes by use",
+  "metadata": {
+    "portolan:collection": "national/fr-ign-aerodromes"
+  },
+  "sources": {
+    "fr-ign-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../fr-ign-aerodromes.pmtiles",
+      "attribution": "IGN – BD TOPO® (Licence Ouverte 2.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "usage",
+      "type": "fill",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "usage"
+          ],
+          "Civil",
+          "#2e7d32",
+          "Militaire",
+          "#8c1d18",
+          "Civil et militaire",
+          "#d98c1f",
+          "Privé",
+          "#6a5acd",
+          "#d9d9d9"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "usage-outline",
+      "type": "line",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "usage"
+          ],
+          "Civil",
+          "#2e7d32",
+          "Militaire",
+          "#8c1d18",
+          "Civil et militaire",
+          "#d98c1f",
+          "Privé",
+          "#6a5acd",
+          "#d9d9d9"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    }
+  ]
+}

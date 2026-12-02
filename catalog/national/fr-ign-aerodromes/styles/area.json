@@ -1,0 +1,88 @@
+{
+  "version": 8,
+  "name": "IGN aerodromes by area",
+  "metadata": {
+    "portolan:collection": "national/fr-ign-aerodromes"
+  },
+  "sources": {
+    "fr-ign-aerodromes": {
+      "type": "vector",
+      "url": "pmtiles://../fr-ign-aerodromes.pmtiles",
+      "attribution": "IGN – BD TOPO® (Licence Ouverte 2.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "area",
+      "type": "fill",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "#fff5eb",
+          0.01,
+          "#fde0c5",
+          1,
+          "#facba6",
+          10,
+          "#f59e72",
+          50,
+          "#e8604b",
+          200,
+          "#c0303f",
+          1000,
+          "#7a0c3b"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "area-outline",
+      "type": "line",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "#fff5eb",
+          0.01,
+          "#fde0c5",
+          1,
+          "#facba6",
+          10,
+          "#f59e72",
+          50,
+          "#e8604b",
+          200,
+          "#c0303f",
+          1000,
+          "#7a0c3b"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.4,
+          10,
+          0.8,
+          14,
+          1.4
+        ]
+      }
+    }
+  ]
+}

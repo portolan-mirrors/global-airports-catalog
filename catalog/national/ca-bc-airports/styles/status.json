@@ -1,0 +1,93 @@
+{
+  "version": 8,
+  "name": "BC Airports by Transport Canada status",
+  "metadata": {
+    "portolan:collection": "national/ca-bc-airports"
+  },
+  "sources": {
+    "ca-bc-airports": {
+      "type": "vector",
+      "url": "pmtiles://../ca-bc-airports.pmtiles",
+      "attribution": "Contains information licensed under the Open Government Licence – British Columbia."
+    }
+  },
+  "layers": [
+    {
+      "id": "status",
+      "type": "circle",
+      "source": "ca-bc-airports",
+      "source-layer": "ca-bc-airports",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "aerodrome_status_class"
+          ],
+          "Certified",
+          "#264653",
+          "Registered",
+          "#e9c46a",
+          "not certified or registered",
+          "#c9ced6",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          1.8,
+          5,
+          3.2,
+          9,
+          5,
+          13,
+          7.5
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "aerodrome_status_class"
+          ],
+          "Certified",
+          "rgba(255,255,255,0.85)",
+          "Registered",
+          "rgba(20,20,20,0.6)",
+          "not certified or registered",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "get",
+          "tile_rank"
+        ]
+      }
+    }
+  ]
+}
