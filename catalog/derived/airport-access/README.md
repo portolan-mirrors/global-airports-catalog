@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
 
-How far every piece of land is from an airport. An [H3](https://h3geo.org/) grid at resolution 5 (590,432 cells of about 250 km² each) covers the land, and each cell records the straight-line distance to the nearest airport of four kinds: any open runway airport, one with a paved runway of at least 1,500 m, one with scheduled airline service, and a large airport, with the ident of that airport and the count of airports within 50 and 100 km. Computed from the [OurAirports airports](../../ourairports/airports/README.md) collection, so it is public domain and inherits that collection's completeness: a remote strip missing from OurAirports makes its area look farther than it is. Distances are great-circle, not travel time. Read the [AGENTS.md](AGENTS.md) guide for recipes.
+How far every piece of land is from an airport. An [H3](https://h3geo.org/) grid at resolution 5 (590,432 cells of about 250 km² each) covers the land, and each cell records the straight-line distance to the nearest airport of four kinds: any open land airport, one with a paved runway of at least 1,500 m, one with scheduled airline service, and a large airport, with the ident of that airport and the count of airports within 50 and 100 km. Computed from the [OurAirports airports](../../ourairports/airports/README.md) collection, so it is public domain and inherits that collection's completeness: a remote strip missing from OurAirports makes its area look farther than it is. Distances are great-circle, not travel time. Read the [AGENTS.md](AGENTS.md) guide for recipes.
 
 ## What a row is
 
@@ -13,7 +13,7 @@ cell centre with a haversine nearest-neighbour search on a sphere of radius
 
 | Nearest… | Airports in the target set | Land within 100 km (excl. Antarctica) | Farthest cell (excl. Antarctica) |
 |---|---:|---:|---:|
-| any open runway airport | 48,072 | 81.6% | 2,771 km |
+| any open land airport | 48,072 | 81.6% | 2,771 km |
 | paved runway of 1,500 m or more | 6,362 | 48.9% | 3,850 km |
 | scheduled airline service | 4,328 | 44.4% | 3,825 km |
 | large airport | 1,174 | 16.2% | 3,876 km |
@@ -59,9 +59,9 @@ Column meanings: `table:columns` in the same file, and the
 |---|---|
 | Distance to scheduled airline service (default) | Yellow cells are close to an airport with scheduled airline service, dark purple ones far from it: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more. |
 | Distance to a paved runway of 1,500 m or more | Pale cells are close to an open airport with a paved runway of at least 1,500 m, dark ones far: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more. |
-| Distance to any runway airport | Pale green cells are close to an open land airport of any size, dark blue ones far: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more. |
+| Distance to any open land airport | Pale green cells are close to an open land airport of any size (OurAirports large, medium or small airport), dark blue ones far: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more. |
 | Distance to a large airport | Pale orange cells are close to an OurAirports large airport, dark brown ones far: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more. |
-| Runway airports within 50 km | How many open land airports lie within 50 km of the cell centre: none (grey), 1, 2-4, 5-9, 10-24, 25-49, 50 or more (dark red). |
+| Open land airports within 50 km | How many open land airports (large, medium or small) lie within 50 km of the cell centre: none (grey), 1, 2-4, 5-9, 10-24, 25-49, 50 or more (dark red). |
 
 ## Source and license
 

@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-airports/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
 
-The FAA's official register of US landing facilities as points: 19,451 airports, heliports, seaplane bases, gliderports, ultralight parks and balloonports in the 50 states and the US territories, read from the [NASR 28-day subscription](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/) cycle effective 2026-11-26. Each row is one FAA Form 5010 airport master record: location identifier, ownership, public or private use, status, elevation, control tower, Part 139 certification and federal agreements, with every coded column expanded into a plain-text companion column. Joined from other FAA files: the airport's role and hub size in the National Plan of Integrated Airport Systems (NPIAS 2025-2029) and its 2025 passenger boardings; and a derived `ourairports_id` that links to the [OurAirports collection](../../ourairports/airports/README.md). Runways are in the [us-faa-runways](../us-faa-runways/README.md) collection, joined on `site_no`. Phone numbers and contacts are not included. Read the [AGENTS.md](AGENTS.md) guide for join keys and tested queries.
+The FAA's official register of US landing facilities as points: 19,451 airports, heliports, seaplane bases, gliderports, ultralight parks and balloonports (US states and territories: 19,304; outside the US: 147, mostly CA 82, BS 26, MH 14, included by the FAA for border-region cartography), read from the [NASR 28-day subscription](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/) cycle effective 2026-11-26. Each row is one FAA Form 5010 airport master record: location identifier, ownership, public or private use, status, elevation, control tower, Part 139 certification and federal agreements, with every coded column expanded into a plain-text companion column. Joined from other FAA files: the airport's role and hub size in the National Plan of Integrated Airport Systems (NPIAS 2025-2029) and its 2025 passenger boardings; and a derived `ourairports_id` that links to the [OurAirports collection](../../ourairports/airports/README.md). Runways are in the [us-faa-runways](../us-faa-runways/README.md) collection, joined on `site_no` and `site_type_code` together. Phone numbers and contacts are not included. Read the [AGENTS.md](AGENTS.md) guide for join keys and tested queries.
 
 Snapshot: NASR cycle effective **2026-11-26** (rows carry `eff_date`). The FAA publishes a new cycle every
 28 days; NPIAS 2025-2029 and the CY2025 enplanements are fixed releases.
@@ -64,8 +64,10 @@ This gives `npias_svc_lvl`, `npias_hub`, `npias_role` and the derived `npias_cat
 | Medium hub | 32 |
 | Large hub | 31 |
 
-NASR's own `nasp_code` flags 3,294 facilities with `N`; `in_npias_code` reports that flag, and
-11 of those are not in the Appendix A list (`in_npias_code AND NOT in_npias_list`).
+NASR's own `nasp_code` flags 3,290 facilities with `N`; `in_npias_code` reports that flag. Of those,
+3,279 are in the Appendix A list and 11 are flagged but not in the list (`in_npias_code AND NOT in_npias_list`).
+The other 4 of the 3,283 list matches (`in_npias_list AND NOT in_npias_code`) are in the list but not flagged `N` in NASR.
+Use `in_npias_list` for plan membership; `in_npias_code` is NASR's own, older flag.
 
 **FAA CY2025 enplanements** ([FAA](https://www.faa.gov/airports/planning_capacity/passenger_allcargo_stats/passenger), the all-airports workbook) joins on `arpt_id` = `Locid`: 1,676 of the
 1,676 airport rows match (the sheet's six trailing summary rows are dropped; those with no rank). 1,676 matched airports carry
@@ -95,13 +97,23 @@ Among operational public-use airports the rate is 4,846 of 4,854 (99.8%). 315 op
 
 - NASR is the FAA's register, so it has the most complete US coverage of any open source here, including private
   strips and 5,720 heliports; it is not a list of every place a pilot has landed.
-- 147 rows are outside the US (Canadian, Bahamian and Pacific border fields included for cartography) and
-  147 rows have no `state_code`.
+- 147 rows have `country_code` other than `US` (CA 82, BS 26, MH 14, FM 5, TC 5, PR 3, PW 3, AN 2, AI 1, BM 1, GL 1, IO 1, MF 1, SH 1, VG 1) and
+  147 rows have no `state_code` (147 of them the non-US rows). The other 19,304 rows carry 59 distinct `state_code` values (states, the District of Columbia and territories; `country_code` `US`). Filter `country_code = 'US'` for US-only analysis.
+- `site_no` is not unique on its own: 1 value(s) repeat; for example `23747.31` is shared by 16XA (H, TX) and 9XS4 (A, TX). The pair (`site_no`, `site_type_code`) is unique across all 19,451 rows; join and key on the pair.
 - 2,727 rows (14.0%) have an `icao_id`. There is no IATA code in NASR; use `ourairports_id` to reach one.
 - 737 facilities have a control tower (`twr_type_code` other than NON-ATCT); 520 hold a full and
   0 a limited Part 139 certificate.
 - Phone numbers (`PHONE_NO`, `TOLL_FREE_NO`) and the `APT_CON` contact file are deliberately not republished.
 - Fuel codes missing from the layout's list are left as written; in this cycle: none.
+
+## Licence scope
+
+The public-domain reading (17 U.S.C. 105, works of the US government) applies to data the FAA authored. The FAA's own
+layer notice says the non-US facilities, "in particular the Canadian facilities, are included to facilitate cartographic
+requirements in border regions" and "should not be considered official source for non-US facilities" (see the
+[research dossier](https://github.com/portolan-mirrors/global-airports-catalog/blob/main/docs/research/us-faa.md)). The 147 rows with
+`country_code` other than `US` are therefore included for convenience, are not guaranteed complete or official, and
+should not be treated as FAA-authored authoritative data.
 
 ## Further reading
 

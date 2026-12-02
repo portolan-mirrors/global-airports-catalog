@@ -9,7 +9,7 @@
   ],
   "id": "reference/passenger-traffic",
   "title": "Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE)",
-  "description": "Annual passenger counts as one long table, 44,110 rows, one per airport, source, year and metric, from four open sources: Eurostat (EU and EFTA airports, avia_paoa), the US FAA (calendar-year enplanements), Statistics Canada (table 23-10-0253-01) and Australia's BITRE. The sources count different things (arrivals plus departures, or boardings only), so every row carries a `metric` and a `count_basis`, and the maps never put the two on one legend. Rows are matched to [OurAirports](../../ourairports/airports/README.md) and drawn at its point; unmatched rows stay in the table without a geometry. UK and Brazil are not included (licence unconfirmed).",
+  "description": "Annual passenger counts as one long table, 44,109 rows, one per airport, source, year and metric, from four open sources: Eurostat (EU and EFTA airports, avia_paoa), the US FAA (calendar-year enplanements), Statistics Canada (table 23-10-0253-01) and Australia's BITRE. The sources count different things (arrivals plus departures, or boardings only), so every row carries a `metric` and a `count_basis`, and the maps never put the two on one legend. Rows are matched to [OurAirports](../../ourairports/airports/README.md) and drawn at its point; unmatched rows stay in the table without a geometry. There is no current UK data (Eurostat's UK series end in 2019; the UK CAA's licence is unconfirmed) and Brazil is not included (licence pending).",
   "license": "other",
   "keywords": [
     "airports",
@@ -90,8 +90,8 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:23:28Z",
-  "table:row_count": 44110,
+  "updated": "2026-12-02T17:38:43Z",
+  "table:row_count": 44109,
   "table:columns": [
     {
       "name": "row_id",
@@ -136,7 +136,7 @@
     {
       "name": "value",
       "type": "int64",
-      "description": "The published count of passengers for that airport, year and metric. Unrounded as published (Statistics Canada and Eurostat values are whole numbers)."
+      "description": "The published count of passengers for that airport, year and metric. Unrounded as published (Statistics Canada and Eurostat values are whole numbers). Zero is a published zero, not a missing value: cells the sources mark unavailable or suppressed carry no number and are not rows (see the README, 'Zeros and missing values'). Null only where the row's own flag says suppressed or unavailable (none in this release)."
     },
     {
       "name": "value_flag",
@@ -201,12 +201,12 @@
     {
       "name": "ourairports_match_rule",
       "type": "string",
-      "description": "Derived. The rule that matched the source key. Code sources: Candidates come from code equality (ICAO, FAA LID, IATA) and from equality of the English Wikipedia URL, in this order: `icao_code` (source ICAO = OurAirports icao_code); `ident` (source ICAO = OurAirports ident); `gps_code` (source ICAO = OurAirports gps_code); `local_code` (source FAA LID = OurAirports local_code); `faa_ident` (source FAA LID = OurAirports ident); `faa_k_gps_code` ('K' + source FAA LID = OurAirports gps_code); `faa_k_icao` ('K' + source FAA LID = OurAirports icao_code or ident); `iata_code` (source IATA = OurAirports iata_code); `wikipedia_link` (source English Wikipedia URL = OurAirports wikipedia_link). A candidate is accepted when the two points are within 5 km (`high`), or within 20 km with a normalised-name Jaro-Winkler similarity of at least 0.70 (`medium`); where the source has no coordinate the candidate is accepted unchecked (`unchecked`). Where several OurAirports rows are accepted, the one on which most rules agree wins, then the best confidence, then the best rule, then the nearest, then a row that is not closed. A record with no accepted candidate falls back to the nearest OurAirports row of a compatible family (airport, heliport, seaplane base) within 500 m with similarity at least 0.85, or within 1 km with similarity at least 0.90 (`spatial_name`, `medium`). Names are lower-cased, stripped of accents and of words such as international, airport, airfield, regional and municipal before comparing. The thresholds are the research dossier's proposals from one snapshot and are not validated against labelled pairs. Name sources: `name_exact` (normalised names equal), `municipality_exact`, `name_similar` (name contained in or Jaro-Winkler 0.95 or more) within the same country and, for Canada, province; or `manual_name_table` (a hand-checked entry in the builder)."
+      "description": "Derived. The rule that matched the source key. Code sources: the first rule of `refmatch.RULES` that finds the candidate (`icao_code` (source ICAO = OurAirports icao_code); `ident` (source ICAO = OurAirports ident); `gps_code` (source ICAO = OurAirports gps_code); `local_code` (source FAA LID = OurAirports local_code); `faa_ident` (source FAA LID = OurAirports ident); `faa_k_gps_code` ('K' + source FAA LID = OurAirports gps_code); `faa_k_icao` ('K' + source FAA LID = OurAirports icao_code or ident)). Name sources: `name_exact` (normalised names equal), `municipality_exact`, `name_similar` (name contained in or Jaro-Winkler 0.95 or more) within the same country and, for Canada, province; or `manual_name_table` (a hand-checked entry in the builder)."
     },
     {
       "name": "ourairports_match_confidence",
       "type": "string",
-      "description": "Derived. For name matches: 'high' for an exact name, 'medium' otherwise and for manual entries. For code matches: 'unchecked', because the sources carry no coordinates to test the distance against. Null where unmatched."
+      "description": "Derived. For name matches: 'high' for an exact name, 'medium' otherwise and for manual entries. For code matches: always 'unchecked' - the code agrees, but the source rows carry no coordinates, so no distance or name check was run. Null where unmatched."
     },
     {
       "name": "is_latest_year",
@@ -267,10 +267,10 @@
       "roles": [
         "data"
       ],
-      "file:size": 931666,
-      "file:checksum": "12205f6f971196d0cec724406849ccbbc187dabaf85f8df7fa177c37a78534482f7c",
+      "file:size": 929920,
+      "file:checksum": "12200fcee61a16611770f94cc3dd297a49aac2017faa6b7ca0a4c63dd3b30b3feb2b",
       "table:primary_geometry": "geometry",
-      "table:row_count": 44110
+      "table:row_count": 44109
     },
     "pmtiles": {
       "href": "./passenger-traffic.pmtiles",
@@ -279,8 +279,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 2834973,
-      "file:checksum": "122041c326f3269ec741bcd1d142304f659519485ea2496106fbf7da59e778f259fb",
+      "file:size": 2834951,
+      "file:checksum": "1220e75afb237db210b0604f5b2b5419532b879e5735768c1a122b9ce3242f99c872",
       "pmtiles:layers": [
         "passenger-traffic"
       ]
@@ -323,7 +323,7 @@
       "href": "./styles/source.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Source",
-      "description": "Colour by publisher: Eurostat (indigo), FAA (orange), Statistics Canada (red), BITRE (teal). Coverage map: UK and most of Africa, Asia and South America are missing from these four sources.",
+      "description": "Colour by publisher: Eurostat (indigo), FAA (orange), Statistics Canada (red), BITRE (teal). Coverage map: the UK has only old Eurostat series, and most of Africa, Asia and South America are missing from these four sources.",
       "roles": [
         "style"
       ],

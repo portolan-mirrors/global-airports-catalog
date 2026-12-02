@@ -1,7 +1,8 @@
 # Agent guide: OpenStreetMap airfield features
 
 527,293 rows, mixed LineString/Polygon/Point geometry, GeoParquet 1.1, CRS84, bbox column,
-Hilbert-sorted. **ODbL 1.0** ("© OpenStreetMap contributors"); derived databases are ODbL too.
+Hilbert-sorted. **ODbL 1.0** ("© OpenStreetMap contributors"); share-alike applies to derivative databases; see the
+[OSMF community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines) (not legal advice).
 
 Data: `https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-airfield-features/osm-airfield-features.parquet`
 

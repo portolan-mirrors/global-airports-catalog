@@ -7,7 +7,7 @@
   "id": "ourairports",
   "title": "OurAirports",
   "description": "The global spine of this catalog. [OurAirports](https://ourairports.com/) is a community-edited, public-domain database of every place a pilot can land: large and small airports, private strips, heliports, seaplane bases, balloonports and closed fields, with ICAO, IATA, GPS and local codes. It is rebuilt every night. This subcatalog mirrors all four spatial tables: [airports](airports/README.md), [runways](runways/README.md), [navaids](navaids/README.md) and [radio frequencies](frequencies/README.md). The OurAirports `id` and `ident` join all four. Because the data is public domain, these collections can be combined with anything else here without license friction.",
-  "updated": "2026-12-02T17:26:55Z",
+  "updated": "2026-12-02T17:43:00Z",
   "links": [
     {
       "rel": "root",

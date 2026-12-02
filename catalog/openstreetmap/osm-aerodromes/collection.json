@@ -9,7 +9,7 @@
   ],
   "id": "openstreetmap/osm-aerodromes",
   "title": "Aerodromes (OpenStreetMap)",
-  "description": "Aerodromes, airstrips and heliports as mapped in [OpenStreetMap](https://www.openstreetmap.org/): 52,487 features, 25,092 of them with a drawn outline and the rest as points. Taken from the [Overture Maps](https://overturemaps.org/) base theme, which republishes OSM each month and classifies each aerodrome (international, regional, municipal, private, military, seaplane, airstrip, heliport). Each row keeps the OSM codes (icao, iata, faa), the wikidata link, the OSM element id and edit date, and a derived link to the matching [OurAirports](../../ourairports/airports/README.md) record. 12,976 features have no OurAirports record by code or within 2 km. Runways, taxiways, aprons and helipads are in [airfield features](../osm-airfield-features/README.md). © OpenStreetMap contributors, under the ODbL: anything joined to this table is ODbL too. Read the [AGENTS.md](AGENTS.md) guide before you query.",
+  "description": "Aerodromes, airstrips and heliports as mapped in [OpenStreetMap](https://www.openstreetmap.org/): 52,487 features, 25,092 of them with a drawn outline and the rest as points. Taken from the [Overture Maps](https://overturemaps.org/) base theme, which republishes OSM each month and classifies each aerodrome (international, regional, municipal, private, military, seaplane, airstrip, heliport). Each row keeps the OSM codes (icao, iata, faa), the wikidata link, the OSM element id and edit date, and a derived link to the matching [OurAirports](../../ourairports/airports/README.md) record. 12,976 features have no OurAirports record by code or within 2 km. Runways, taxiways, aprons and helipads are in [airfield features](../osm-airfield-features/README.md). © OpenStreetMap contributors, under the ODbL, whose share-alike terms can apply to databases derived from it (see the [OSMF community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines)). Read the [AGENTS.md](AGENTS.md) guide before you query.",
   "license": "ODbL-1.0",
   "keywords": [
     "airports",
@@ -69,7 +69,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:26:16Z",
+  "updated": "2026-12-02T17:35:47Z",
   "table:row_count": 52487,
   "table:columns": [
     {

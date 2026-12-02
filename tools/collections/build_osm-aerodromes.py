@@ -265,7 +265,8 @@ def description(f) -> str:
         "edit date, and a derived link to the matching [OurAirports](../../ourairports/airports/README.md) record. "
         f"{f['by_match'].get('none', 0):,} features have no OurAirports record by code or within 2 km. "
         "Runways, taxiways, aprons and helipads are in [airfield features](../osm-airfield-features/README.md). "
-        "© OpenStreetMap contributors, under the ODbL: anything joined to this table is ODbL too. "
+        "© OpenStreetMap contributors, under the ODbL, whose share-alike terms can apply to databases derived from it "
+        "(see the [OSMF community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines)). "
         "Read the [AGENTS.md](AGENTS.md) guide before you query."
     )
 
@@ -341,7 +342,8 @@ def agents_md(f, tiles) -> str:
 
 {f['n']:,} rows, mixed Polygon/MultiPolygon/Point (and a few LineString) geometry, GeoParquet 1.1,
 CRS84, bbox column, Hilbert-sorted. **ODbL 1.0**: attribute "© OpenStreetMap contributors"; a
-database you derive from this one must be offered under the ODbL.
+derivative database made from it is subject to the ODbL's share-alike terms; see the
+[OSMF community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines) for what counts as one (not legal advice).
 
 Data: `{url}`
 

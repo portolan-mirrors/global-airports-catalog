@@ -226,9 +226,13 @@ def xlsx_sheets(path: Path) -> list[str]:
     return [s.replace("&amp;", "&") for s in re.findall(r'<sheet [^>]*name="([^"]*)"', wb)]
 
 
+LOAD_STATS: dict = {}
+
+
 def load_faa(con, files: dict[int, Path]) -> int:
-    con.execute("""CREATE OR REPLACE TEMP TABLE t_faa (source VARCHAR, skey VARCHAR, sname VARCHAR, sregion VARCHAR,
-        year INTEGER, period VARCHAR, metric VARCHAR, value DOUBLE, flag VARCHAR, icao VARCHAR, iata VARCHAR, faa VARCHAR, extra VARCHAR)""")
+    con.execute("""CREATE OR REPLACE TEMP TABLE t_faa_raw (source VARCHAR, skey VARCHAR, sname VARCHAR, sregion VARCHAR,
+        year INTEGER, period VARCHAR, metric VARCHAR, value DOUBLE, flag VARCHAR, icao VARCHAR, iata VARCHAR, faa VARCHAR, extra VARCHAR,
+        rnk INTEGER)""")
     n = 0
     for y, f in sorted(files.items()):
         loaded = False
@@ -242,16 +246,28 @@ def load_faa(con, files: dict[int, Path]) -> int:
                 continue
             sl = next((c for c in cols if c in ("S/L", "Arpt Category")), None)
             hub = next((c for c in cols if c in ("Hub", "Hub Size")), None)
-            con.execute(f"""INSERT INTO t_faa
+            con.execute(f"""INSERT INTO t_faa_raw
                 SELECT 'faa_enplanements', trim("Locid"), trim("Airport Name"), trim("ST"), {y}, 'calendar year', 'enplanements',
                        try_cast("{ycol}" AS DOUBLE), NULL, NULL, NULL, trim("Locid"),
-                       {f'"{sl}"' if sl else "NULL"} || '/' || coalesce({f'"{hub}"' if hub else "NULL"}, '')
+                       {f'"{sl}"' if sl else "NULL"} || '/' || coalesce({f'"{hub}"' if hub else "NULL"}, ''),
+                       try_cast("Rank" AS INTEGER)
                 FROM read_xlsx('{f.as_posix()}', sheet='{sheet}', header=true, all_varchar=true)
                 WHERE regexp_matches(trim("Locid"), '^[A-Z0-9]{{3,4}}$') AND try_cast("{ycol}" AS DOUBLE) IS NOT NULL""")
             loaded = True
             break
         if not loaded:
             raise SystemExit(f"no enplanement sheet found in {f}")
+    # A Locid listed twice in one year's workbook is an artefact of the FAA sheet, not two airports: the series has one
+    # value per airport and year. Rule: keep the row with the larger enplanement count (ties: the better, i.e. lower, Rank).
+    # The kept row is the one whose prior-year column continues the previous year's published figure (checked for the
+    # one case seen, EWU 2022: 1,111 continues 652; the dropped row shows 1 against 0).
+    con.execute("""CREATE OR REPLACE TEMP TABLE faa_dupes AS
+        SELECT skey, year, list(value ORDER BY value DESC, rnk NULLS LAST) AS vals FROM t_faa_raw GROUP BY 1, 2 HAVING count(*) > 1""")
+    con.execute("""CREATE OR REPLACE TEMP TABLE t_faa AS
+        SELECT * EXCLUDE (rnk, rn) FROM (SELECT *, row_number() OVER (PARTITION BY skey, year ORDER BY value DESC, rnk NULLS LAST) AS rn
+                                         FROM t_faa_raw) WHERE rn = 1""")
+    LOAD_STATS["faa_dupes"] = con.execute("SELECT skey, year, vals FROM faa_dupes ORDER BY 1, 2").fetchall()
+    LOAD_STATS["faa_dropped"] = con.execute("SELECT (SELECT count(*) FROM t_faa_raw) - (SELECT count(*) FROM t_faa)").fetchone()[0]
     n = con.execute("SELECT count(*) FROM t_faa").fetchone()[0]
     return n
 
@@ -274,6 +290,8 @@ def load_eurostat(con, tsv_gz: Path, codes: Path) -> int:
     years = [c for c in cols[1:] if re.fullmatch(r"\d{4}\s*", c)]
     union = " UNION ALL ".join(
         f"""SELECT split_part("{keycol}", ',', 4) AS rep_airp, {int(c)} AS year, trim("{c}") AS cell FROM es_raw""" for c in years)
+    LOAD_STATS["es_na_cells"] = con.execute(
+        f"SELECT count(*) FROM ({union}) WHERE cell LIKE ':%'").fetchone()[0]
     con.execute(f"""CREATE OR REPLACE TEMP TABLE es_long AS
         SELECT rep_airp, year,
                try_cast(regexp_extract(cell, '^([0-9]+)', 1) AS DOUBLE) AS value,
@@ -308,6 +326,10 @@ def load_statcan(con, zpath: Path) -> int:
         FROM read_csv('{(d / '23100253.csv').as_posix()}', header=true, all_varchar=true)
         WHERE "Air passenger traffic" IN ('Total, passengers enplaned and deplaned', 'Passengers enplaned')
           AND GEO LIKE '%, %' AND VALUE IS NOT NULL AND VALUE <> ''""")
+    LOAD_STATS["sc_dropped"] = con.execute(f"""SELECT coalesce(nullif(STATUS, ''), '(blank)'), count(*)
+        FROM read_csv('{(d / '23100253.csv').as_posix()}', header=true, all_varchar=true)
+        WHERE "Air passenger traffic" IN ('Total, passengers enplaned and deplaned', 'Passengers enplaned')
+          AND GEO LIKE '%, %' AND (VALUE IS NULL OR VALUE = '') GROUP BY 1 ORDER BY 2 DESC""").fetchall()
     return con.execute("SELECT count(*) FROM t_statcan").fetchone()[0]
 
 
@@ -364,6 +386,13 @@ def name_match(con, source: str, country: str, overrides: dict[str, str], region
         con.execute("DELETE FROM nm_best WHERE skey = ?", [name])
         con.execute("INSERT INTO nm_best VALUES (?, ?, 'manual_name_table', 'medium', NULL)", [name, row[0]])
     con.execute(f"CREATE OR REPLACE TEMP TABLE nm_{source} AS SELECT * FROM nm_best")
+
+
+# A value is nulled when its own flag says it is suppressed, unavailable or too unreliable to publish. The sources
+# normally publish no number for such cells (Eurostat ':' and Statistics Canada 'x' and '..' have a blank value and are
+# dropped at load), so this is a guard: it nulls nothing in the current release and the README reports the count.
+NULL_FLAGS_SC = ("x", "..", "...", "F", "<LOD")
+NULL_FLAGS_ES = ("c", "z")
 
 
 def build_parquet(files: dict) -> dict:
@@ -431,6 +460,8 @@ def build_parquet(files: dict) -> dict:
     metric_case = "CASE d.metric " + " ".join(f"WHEN '{m}' THEN '{v['count_basis']}'" for m, v in meta.items()) + " END"
     lic_case = "CASE d.source " + " ".join(f"WHEN '{s}' THEN '{v['license']}'" for s, v in SOURCES.items()) + " END"
     att_case = "CASE d.source " + " ".join(f"WHEN '{s}' THEN '{v['attribution'].replace(chr(39), chr(39) * 2)}'" for s, v in SOURCES.items()) + " END"
+    NULL_FLAGS_SC_SQL = "(" + ", ".join(f"'{x}'" for x in NULL_FLAGS_SC) + ")"
+    NULL_FLAGS_ES_SQL = "(" + ", ".join(f"'{x}'" for x in NULL_FLAGS_ES) + ")"
     sql = f"""
     WITH j AS (
       SELECT d.*, k.sid, m.ourairports_id, m.match_rule, m.match_confidence
@@ -445,7 +476,10 @@ def build_parquet(files: dict) -> dict:
            w.source, {lic_case.replace('d.source', 'w.source')} AS source_license,
            {att_case.replace('d.source', 'w.source')} AS source_attribution,
            w.metric, {metric_case.replace('d.metric', 'w.metric')} AS count_basis,
-           w.year::INTEGER AS year, w.period, w.value::BIGINT AS value, w.flag AS value_flag,
+           w.year::INTEGER AS year, w.period,
+           CASE WHEN (w.source = 'statcan_23100253' AND w.flag IN {NULL_FLAGS_SC_SQL})
+                  OR (w.source = 'eurostat_avia_paoa' AND w.flag IN {NULL_FLAGS_ES_SQL}) THEN NULL ELSE w.value::BIGINT END AS value,
+           w.flag AS value_flag,
            w.skey AS source_airport_key, w.sname AS source_airport_name, w.sregion AS source_region,
            w.icao, w.iata, w.faa,
            w.ourairports_id, o.ident AS ourairports_ident, o.name AS ourairports_name,
@@ -472,7 +506,9 @@ def build_parquet(files: dict) -> dict:
     tmp.unlink()
     n = con.execute(f"SELECT count(*) FROM '{PARQUET}'").fetchone()[0]
     log(f"rows written {n}")
-    return {"rows": n, "match": mstats, "unlinked": unlinked, "loaded": {"eurostat": n_es, "faa": n_faa, "statcan": n_sc, "bitre": n_bi}}
+    nulled = con.execute(f"SELECT count(*) FROM '{PARQUET.as_posix()}' WHERE value IS NULL").fetchone()[0]
+    log(f"values nulled because of a suppression flag: {nulled}; faa duplicate workbook rows dropped: {LOAD_STATS['faa_dropped']}")
+    return {"rows": n, "match": mstats, "load": dict(LOAD_STATS), "nulled": nulled, "unlinked": unlinked, "loaded": {"eurostat": n_es, "faa": n_faa, "statcan": n_sc, "bitre": n_bi}}
 
 
 # ---------------------------------------------------------------------------
@@ -557,7 +593,7 @@ STYLES = [
     {"file": "change-vs-2019.json", "default": False, "title": "Change from 2019 to the latest year",
      "description": "Percentage change of a series' latest year against its own 2019 value (same source and metric), red for falls and blue for rises: below -75%, -75 to -50, -50 to -25, -25 to -5, within 5% (white), +5 to +25, +25 to +50, +50% or more. A ratio inside one series, so it can sit on one legend across sources, but the latest year differs by source and airport."},
     {"file": "source.json", "default": False, "title": "Source",
-     "description": "Colour by publisher: Eurostat (indigo), FAA (orange), Statistics Canada (red), BITRE (teal). Coverage map: UK and most of Africa, Asia and South America are missing from these four sources."},
+     "description": "Colour by publisher: Eurostat (indigo), FAA (orange), Statistics Canada (red), BITRE (teal). Coverage map: the UK has only old Eurostat series, and most of Africa, Asia and South America are missing from these four sources."},
     {"file": "latest-year.json", "default": False, "title": "Year of the latest figure",
      "description": "Grey: latest figure from before 2019. Blue shades: 2019, 2020 to 2021, 2022, 2023, 2024, 2025 or later. Airports whose series ended years ago are still on the other maps with their last figure."},
     {"file": "count-basis.json", "default": False, "title": "Counting basis",
@@ -626,7 +662,16 @@ def facts(info) -> dict:
         WHERE is_latest_year GROUP BY ALL ORDER BY 1, 2 DESC""")
     f["tile_rows"] = one(f"SELECT count(*) FROM '{p}' WHERE is_latest_year AND geometry IS NOT NULL")
     f["flags"] = rows(f"SELECT source, value_flag, count(*) FROM '{p}' WHERE value_flag IS NOT NULL GROUP BY ALL ORDER BY 1, 3 DESC")
-    f["uk_max"] = rows(f"SELECT count(DISTINCT source_airport_key), max(year) FROM '{p}' WHERE source = 'eurostat_avia_paoa' AND source_region = 'UK'")[0]
+    f["uk_max"] = rows(f"SELECT count(DISTINCT source_airport_key), max(year), count(*), min(year) FROM '{p}' WHERE source = 'eurostat_avia_paoa' AND source_region = 'UK'")[0]
+    f["dup_keys"] = one(f"SELECT count(*) FROM (SELECT 1 FROM '{p}' GROUP BY source, source_airport_key, metric, year HAVING count(*) > 1)")
+    f["zero_by_source"] = rows(f"SELECT source, count(*), count(*) FILTER (WHERE value_flag IS NOT NULL) FROM '{p}' WHERE value = 0 GROUP BY 1 ORDER BY 2 DESC")
+    f["zero_n"] = sum(r[1] for r in f["zero_by_source"])
+    f["zero_flags"] = rows(f"SELECT source, value_flag, count(*) FROM '{p}' WHERE value = 0 AND value_flag IS NOT NULL GROUP BY ALL ORDER BY 1, 3 DESC")
+    f["zero_drawn"] = one(f"SELECT count(*) FROM '{p}' WHERE value = 0 AND is_latest_year AND geometry IS NOT NULL")
+    f["zero_latest"] = one(f"SELECT count(*) FROM '{p}' WHERE value = 0 AND is_latest_year")
+    f["null_values"] = one(f"SELECT count(*) FROM '{p}' WHERE value IS NULL")
+    f["code_unchecked_keys"] = one(f"SELECT count(DISTINCT source_airport_key) FROM '{p}' WHERE ourairports_match_confidence = 'unchecked'")
+    f["spatial_name_keys"] = one(f"SELECT count(DISTINCT source_airport_key) FROM '{p}' WHERE ourairports_match_rule = 'spatial_name'")
     f["short_present"] = [r[0] for r in rows(f"SELECT DISTINCT source_short FROM '{p}'")]
     f["unmatched_top"] = rows(f"""SELECT source, source_airport_name, source_airport_key, max_by(year, value), max(value) FROM '{p}'
         WHERE ourairports_id IS NULL AND is_latest_year AND metric IN ('passengers_carried', 'enplanements', 'passengers_enplaned_deplaned', 'passenger_movements_rpt')
@@ -648,8 +693,11 @@ def description(f) -> str:
         f"Eurostat (EU and EFTA airports, avia_paoa), the US FAA (calendar-year enplanements), Statistics Canada (table 23-10-0253-01) and "
         f"Australia's BITRE. The sources count different things (arrivals plus departures, or boardings only), so every row carries a `metric` "
         f"and a `count_basis`, and the maps never put the two on one legend. Rows are matched to [OurAirports](../../ourairports/airports/README.md) "
-        f"and drawn at its point; unmatched rows stay in the table without a geometry. UK and Brazil are not included (licence unconfirmed)."
+        f"and drawn at its point; unmatched rows stay in the table without a geometry. There is no current UK data (Eurostat's UK series end in {f['uk_max'][1]}; the UK CAA's licence is unconfirmed) and Brazil is not included (licence pending)."
     )
+
+
+CODE_RULES = "; ".join(f"`{r}` ({d})" for r, d in refmatch.RULES if r not in ("iata_code", "wikipedia_link"))
 
 
 def colspec(f):
@@ -663,7 +711,7 @@ def colspec(f):
         ("count_basis", "string", "Derived. 'arrivals plus departures' or 'departures only (boardings)'. Two-way counts are roughly twice boardings for the same airport; never add or compare across the two."),
         ("year", "int32", "Reference year. Calendar year for Eurostat, FAA and Statistics Canada; for BITRE the year ended 30 June (`period` says which)."),
         ("period", "string", "'calendar year' or 'year ended 30 June'."),
-        ("value", "int64", "The published count of passengers for that airport, year and metric. Unrounded as published (Statistics Canada and Eurostat values are whole numbers)."),
+        ("value", "int64", "The published count of passengers for that airport, year and metric. Unrounded as published (Statistics Canada and Eurostat values are whole numbers). Zero is a published zero, not a missing value: cells the sources mark unavailable or suppressed carry no number and are not rows (see the README, 'Zeros and missing values'). Null only where the row's own flag says suppressed or unavailable (none in this release)."),
         ("value_flag", "string", f"The source's quality flag where it gives one. Eurostat: flags such as `p` (provisional) and `e` (estimated) trail the value in its TSV; Statistics Canada: its STATUS code (`E` use with caution, `F` too unreliable, `A`-`D` quality grades). Non-null on {sum(r[2] for r in f['flags']):,} rows. Not interpreted here."),
         ("source_airport_key", "string", "The key the source uses: Eurostat `REP_AIRP` code (country prefix, underscore, ICAO code, e.g. `DE_EDDF`; the prefix is Eurostat's, not ISO: `EL` Greece, `UK` United Kingdom); FAA Locid; Statistics Canada `GEO` string (name and province); BITRE `AIRPORT` name."),
         ("source_airport_name", "string", "The source's name for the airport: Eurostat's REP_AIRP label, FAA 'Airport Name', Statistics Canada GEO, BITRE AIRPORT."),
@@ -676,8 +724,8 @@ def colspec(f):
         ("ourairports_name", "string", "Derived. `name` of the matched OurAirports row."),
         ("ourairports_iata_code", "string", "Derived. `iata_code` of the matched OurAirports row."),
         ("ourairports_iso_country", "string", "Derived. `iso_country` of the matched OurAirports row."),
-        ("ourairports_match_rule", "string", f"Derived. The rule that matched the source key. Code sources: {refmatch.RULE_TEXT} Name sources: `name_exact` (normalised names equal), `municipality_exact`, `name_similar` (name contained in or Jaro-Winkler 0.95 or more) within the same country and, for Canada, province; or `manual_name_table` (a hand-checked entry in the builder)."),
-        ("ourairports_match_confidence", "string", "Derived. For name matches: 'high' for an exact name, 'medium' otherwise and for manual entries. For code matches: 'unchecked', because the sources carry no coordinates to test the distance against. Null where unmatched."),
+        ("ourairports_match_rule", "string", f"Derived. The rule that matched the source key. Code sources: the first rule of `refmatch.RULES` that finds the candidate ({CODE_RULES}). Name sources: `name_exact` (normalised names equal), `municipality_exact`, `name_similar` (name contained in or Jaro-Winkler 0.95 or more) within the same country and, for Canada, province; or `manual_name_table` (a hand-checked entry in the builder)."),
+        ("ourairports_match_confidence", "string", "Derived. For name matches: 'high' for an exact name, 'medium' otherwise and for manual entries. For code matches: always 'unchecked' - the code agrees, but the source rows carry no coordinates, so no distance or name check was run. Null where unmatched."),
         ("is_latest_year", "boolean", "Derived. True where `year` is the last year of this series, defined as the same source, metric and OurAirports airport (or the same source key where unmatched). A series that ended in 2012 has its 2012 row flagged."),
         ("series_latest_year", "int32", "Derived. The last year of the series, repeated on every row of it."),
         ("value_2019", "int64", "Derived. The same series' value for 2019, repeated on every row; null where the series has no 2019 row."),
@@ -706,7 +754,15 @@ def readme_body(f, tiles) -> str:
     ly_txt = "\n".join(f"  - {names[s]}: " + ", ".join(v[:8]) + (" ..." if len(v) > 8 else "") for s, v in ly.items())
     flags = "; ".join(f"{names[s]} `{fl}`: {n:,}" for s, fl, n in f["flags"]) or "none"
     metric_text = "\n\n".join(f"- **`{m}`** ({v['count_basis']}). {v['text']}" for m, v in METRICS.items())
-    uk_keys, uk_max = f["uk_max"]
+    uk_keys, uk_max = f["uk_max"][0], f["uk_max"][1]
+    zshort = {"eurostat_avia_paoa": "Eurostat", "faa_enplanements": "FAA", "statcan_23100253": "Statistics Canada", "bitre_airport_traffic": "BITRE"}
+    zero_txt = ", ".join(f"{zshort[s]} {n:,}" for s, n, _ in f["zero_by_source"])
+    zero_es_flag = next((n for s, n, fl in f["zero_by_source"] if s == "eurostat_avia_paoa"), 0)
+    zero_es_flag = next((n for s, fl, n in f["zero_flags"] if s == "eurostat_avia_paoa" and fl == "u"), 0)
+    u_pos = next((n for s, fl, n in f["flags"] if s == "eurostat_avia_paoa" and fl == "u"), 0) - zero_es_flag
+    sc_drop = ", ".join(f"status `{k}` {n:,}" for k, n in f["info"]["load"]["sc_dropped"]) or "none"
+    d = f["info"]["load"]["faa_dupes"]
+    faa_dupe_txt = "; ".join(f"FAA {k} {y} listed {len(v)} times ({', '.join(f'{int(x):,}' for x in v)})" for k, y, v in d) or "no FAA duplicates"
     top = "; ".join(f"{n} ({s}, {y}): {v:,}" for n, s, y, v in f["top_two_way"])
     return f"""
 {description(f)}
@@ -741,23 +797,43 @@ These are the producers' own words wherever they give a definition, and a statem
 
 ## Coverage gaps
 
-- **United Kingdom: none.** Eurostat's series for UK airports (prefix `UK`, {uk_keys:,} airports) ends in {uk_max}; the UK CAA publishes current data but its licence statement could not be confirmed, so it is not republished (listed as pending in the catalog's source assessment).
-- **Brazil: none.** ANAC's data is open in practice but the licence page could not be read by an automated client; pending.
+- **United Kingdom: no current data.** Eurostat's series for UK airports (prefix `UK`) are in the table ({uk_keys:,} airports, {f['uk_max'][2]:,} rows, {f['uk_max'][3]} to {uk_max}) but end in {uk_max}. The UK CAA publishes current data, but its licence statement could not be confirmed, so it is not republished (listed as pending in the catalog's source assessment).
+- **Brazil: not included.** ANAC's data is open in practice but the licence page could not be read by an automated client; the licence check is pending.
 - Eurostat reports airports of the EU, EFTA and some other European countries above its reporting threshold; the FAA covers US airports with commercial service (enplanements only); Statistics Canada and BITRE cover airports in their own countries. Nothing here for Asia, Africa, the Middle East or South America except Turkey in Eurostat.
 - Eurostat flags and Statistics Canada status codes are kept in `value_flag`: {flags}.
 - BITRE's annual file used is the year-ended-June table; its monthly file is not included.
 
+## Zeros and missing values
+
+{f['zero_n']:,} rows have `value = 0` ({zero_txt}); {f['zero_latest']:,} of them are a series' latest year and {f['zero_drawn']:,} of those are drawn on the maps (they take the lowest colour band, so a pale dot can mean zero). Each source was checked for how it marks a cell with no usable number:
+
+- **Eurostat**: `:` means not available or not disseminated, and carries no number; the builder drops those cells ({f['info']['load']['es_na_cells']:,} annual cells in the series read). A number with a flag keeps the flag. The zeros that remain are published zeros (a reporting country sent 0 passengers carried for that airport and year); {zero_es_flag} of them carry the flag `u` (low reliability), which flags {u_pos:,} non-zero values too. Eurostat's scope note says airports below 15 000 passenger units a year have no obligation to report, though some countries do; a zero is what the reporting country sent.
+- **Statistics Canada**: the table's symbol legend marks unavailable (`..`) and suppressed to meet confidentiality (`x`) cells with an empty value. This catalog drops every such cell ({sc_drop}) so none becomes a zero. A `0` with an empty STATUS is a published zero (the legend has a separate symbol `0s` for a value rounded to zero, which does not occur on these rows); those are kept.
+- **FAA**: rows whose count is blank or not a number are dropped at load, so they never become zeros. The zeros that remain are numeric `0` cells in the workbook (an airport listed with no boardings that year).
+- **BITRE**: the file leaves out airport-years it does not report, and gives `0` with `0` arrivals and departures where it does; those are kept.
+
+Nothing in this release was nulled: a guard sets `value` to null where the row's own flag says suppressed, unavailable or too unreliable to publish (Statistics Canada `x`, `..`, `...`, `F`, `<LOD`; Eurostat `c`, `z`); it nulled {f['null_values']:,} values. A zero here means the source published 0, not that the figure is unknown.
+
+## Duplicate keys
+
+The row key (`source`, `source_airport_key`, `metric`, `year`) is unique: {f['dup_keys']:,} duplicate keys. One was removed at load: {faa_dupe_txt}. Rule: where one FAA Locid is listed twice in a year's workbook, keep the row with the larger count (ties: the lower Rank). Checked when the rule was set: the larger row is also the one whose prior-year column agrees with the series' previous-year value in the earlier workbook, while the dropped row's prior-year column is 0. {f['info']['load']['faa_dropped']:,} workbook row(s) were dropped this way.
+
 ## Link to OurAirports
 
-`ourairports_id` is derived. Code-keyed sources (Eurostat by ICAO code, FAA by location identifier) go through the same ladder as the other reference collections: {refmatch.RULE_TEXT} The sources carry no coordinates, so these matches are `unchecked`: the code agrees but no distance could be tested. FAA keys are additionally required to land in a US state or territory, which removed a code collision (a US identifier that is also an ICAO code in Mexico).
-Name-keyed sources (Statistics Canada, BITRE) are matched on normalised names within the same country (and province for Canada): equal name, equal municipality, name contained in the OurAirports name (eight characters or more) or Jaro-Winkler 0.95 or more. A short table of manual matches in the builder covers names the rule cannot reach (renamed airports, names that differ from the OurAirports municipality); every entry was checked and the builder stops if a code does not exist.
+`ourairports_id` is derived. The geometry of a row is the matched OurAirports point; no source here publishes a position. Two procedures are used.
+
+**Code-keyed sources (Eurostat by the ICAO part of `REP_AIRP`, FAA by location identifier).** Candidates are OurAirports rows found by code equality, tried as: {CODE_RULES}. The source rows carry no coordinates, so the distance and name checks of `tools/refmatch.py` (5 km, or 20 km with name similarity 0.70) cannot run, and neither can its spatial fallback. Every candidate is therefore accepted and every code match is `unchecked`: {f['code_unchecked_keys']:,} source airports, none `high` or `medium`, and {f['spatial_name_keys']:,} by `spatial_name`. Where one source key has several candidate rows, the row on which most rules agree wins, then the better rule, then the larger OurAirports type, then the lower `id`. FAA keys must also land in the right country: the matched row's `iso_country` has to be `US`, or the territory named in the FAA `ST` column (PR, GU, VI, AS, MP); candidates elsewhere are discarded, which removed a code collision (a US identifier that is also an ICAO code in Mexico). Nothing else validates a code match.
+
+**Name-keyed sources (Statistics Canada, BITRE).** Candidates are OurAirports airports and seaplane bases of type small airport or larger, in the same country (and, for Canada, the same province). A name scores 1.0 when the normalised names are equal (`name_exact`, confidence `high`), 0.99 when equal to the OurAirports municipality (`municipality_exact`), 0.96 when the source name (eight characters or more) is contained in the OurAirports name, and otherwise its Jaro-Winkler similarity if that is 0.95 or more (`name_similar`); the last three are `medium`. The highest score wins, then a scheduled-service airport, then one with an ICAO or IATA code, then the larger type, then the lower `id`. A short table of manual matches in the builder (`manual_name_table`, `medium`) covers names the rule cannot reach (renamed airports, names that differ from the OurAirports municipality); every entry was checked and the builder stops if a code does not exist. No distance is tested for name matches either.
+
+The name and similarity thresholds are the research dossier's proposals from one snapshot and have not been checked against a labelled set. Normalisation lower-cases, removes accents and words such as international, airport, regional and municipal.
 If two source keys land on the same OurAirports airport and their years overlap, only the larger series keeps the link (they may be one airport reported twice); {len(f['info']['unlinked'])} key(s) were unlinked this way: {', '.join(k for _, k, _ in f['info']['unlinked'])}. If the years do not overlap they continue one series (a renamed airport).
 
 | Source | Rule | Source airports |
 |---|---|---:|
 {rule_tbl}
 
-The largest latest-year figures left unmatched: {unm}. Most unmatched Eurostat keys are old, closed or aggregate codes. Thresholds are the research dossier's proposals, not validated against a labelled set.
+The largest latest-year figures left unmatched: {unm}. Most unmatched Eurostat keys are old, closed or aggregate codes.
 Largest latest-year two-way figures: {top}.
 
 ## Source and license
@@ -812,7 +888,7 @@ Data: `{url}`
 - Geometry is the OurAirports point, so unmatched rows (`ourairports_id IS NULL`) have a null geometry and null `bbox`.
 - `ourairports_match_confidence = 'unchecked'` marks code matches (no coordinates in the source to test).
 - Two source keys can describe one airport (Eurostat lists EuroAirport Basel-Mulhouse under both `CH_LFSB` and `FR_LFSB` with the same name; Eurostat's documentation read here does not say whether the two are disjoint, so do not add them); where years overlap only the larger key is linked.
-- The UK is absent (see the README).
+- There is no current UK data: Eurostat's UK series end in {f['uk_max'][1]} (see the README).
 - Latitude and longitude: the geometry is (lon, lat). DuckDB spatial's `ST_Distance_Sphere` wants (lat, lon), so flip with `ST_FlipCoordinates`.
 
 ## Recipes (all tested against this release)

@@ -76,7 +76,7 @@ SOURCES = {
         label="WA Dept of Transport", key="CAST(objectid AS VARCHAR)", name="aerodrome_name", icao="NULL", iata="NULL",
         lon="ST_X(geometry)", lat="ST_Y(geometry)", kind="type"),
     "humanitarian-airstrips": dict(
-        label="HDX humanitarian", key="source_dataset || ':' || source_row", name="name", icao="icao_code",
+        label="HDX humanitarian", key="source_dataset || ':' || source_resource || ':' || source_row", name="name", icao="icao_code",
         iata="iata_code", lon="ST_X(geometry)", lat="ST_Y(geometry)", kind="facility_type"),
     "natural-earth-airports": dict(
         label="Natural Earth", key="CAST(ne_id AS VARCHAR)", name="name", icao="gps_code", iata="iata_code",
@@ -113,6 +113,10 @@ def gather(con) -> pd.DataFrame:
                   CAST({ex.get('faa_lid', 'NULL')} AS VARCHAR) AS faa_lid
                   FROM '{path}'"""
         df = con.execute(sql).df()
+        dup = df["record_key"].duplicated(keep=False)
+        if dup.any():
+            # A non-unique key would fan records out across entities in the merges below.
+            raise SystemExit(f"{cid}: record key {s['key']!r} is not unique ({int(dup.sum())} rows); fix SOURCES")
         log(f"  {cid}: {len(df):,} records, {df['ourairports_id'].notna().sum():,} linked to OurAirports")
         frames.append(df)
     return pd.concat(frames, ignore_index=True)
@@ -634,7 +638,7 @@ def main() -> int:
         ("source_count", "int64", "Derived. Number of sources that have this airport, counting OurAirports for OurAirports rows."),
         ("records", "list<struct>", "Derived. Every linked source record: struct(source collection id, record_key, name)."),
         ("record_count", "int64", "Derived. len(records)."),
-        ("candidate_kind", "string", "For candidates, the most frequent type/class value among the records, in the source's own vocabulary."),
+        ("candidate_kind", "string", "For candidates, the most frequent type/class value among the records, verbatim in the source's own vocabulary and language (for example 'Héliport', 'Helipuerto', 'ABORIGINAL AIRSTRIP'); not normalised across sources."),
         ("entity_kind_short", "string", "Derived. 'ourairports' or 'candidate' (for map styles)."),
         ("osm_linked", "string", "Derived. 'linked' or 'not linked' to an OSM aerodrome (for map styles)."),
         ("wikidata_linked", "string", "Derived. 'linked' or 'not linked' to a Wikidata QID (for map styles)."),
@@ -645,7 +649,7 @@ def main() -> int:
         ("gap", "string", "Derived. 'not in OurAirports' or 'not in OpenStreetMap'."),
         ("entity_id", "string", "Crosswalk entity_id."),
         ("name", "string", "Name, as in the crosswalk."),
-        ("kind", "string", "For 'not in OurAirports', the candidate's type in its source's vocabulary; for 'not in OpenStreetMap', the OurAirports type."),
+        ("kind", "string", "For 'not in OurAirports', the candidate's type verbatim in its source's vocabulary and language (not normalised: 'Héliport' and 'Heliport' are both present); for 'not in OpenStreetMap', the OurAirports type."),
         ("iso_country", "string", "OurAirports iso_country (null for candidates)."),
         ("icao_code", "string", "As in the crosswalk."), ("iata_code", "string", "As in the crosswalk."),
         ("found_in", "list<string>", "Source collections that have this airport (OurAirports not listed)."),

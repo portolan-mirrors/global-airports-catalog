@@ -86,7 +86,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:26:52Z",
+  "updated": "2026-12-02T17:42:57Z",
   "table:row_count": 103929,
   "table:columns": [
     {
@@ -177,7 +177,7 @@
     {
       "name": "candidate_kind",
       "type": "string",
-      "description": "For candidates, the most frequent type/class value among the records, in the source's own vocabulary."
+      "description": "For candidates, the most frequent type/class value among the records, verbatim in the source's own vocabulary and language (for example 'Héliport', 'Helipuerto', 'ABORIGINAL AIRSTRIP'); not normalised across sources."
     },
     {
       "name": "entity_kind_short",
@@ -213,8 +213,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 7361789,
-      "file:checksum": "12204c8ef651a5708c0190c5326d66a0fe51923911ba8d61d144184e013eb3106eea",
+      "file:size": 7364043,
+      "file:checksum": "12202035e223b517aadead53c78274ac7d4e4cc3f936f308ccbc57181ca8fc9138f5",
       "table:primary_geometry": "geometry",
       "table:row_count": 103929
     },
@@ -225,8 +225,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 23538771,
-      "file:checksum": "12201193a5e90a2f98f9cfb384821e60054f53bc5b6a4042931ee78edc7397508f12",
+      "file:size": 23546240,
+      "file:checksum": "122060f9a0a9395676446d860b61c12cfcc2290032a7ddd689dbe7ab1318b79339bd",
       "pmtiles:layers": [
         "airport-crosswalk"
       ]
@@ -294,8 +294,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 246936,
-      "file:checksum": "12201fb21d4a4b0cdb023b2e6cd89fe051d5dd674056676fabf5952dc58498afd179"
+      "file:size": 246925,
+      "file:checksum": "12207c04f43ce7b75568244b53a25fe5a74e578cd39c6b807a3b2046bc700560f6d3"
     }
   },
   "links": [

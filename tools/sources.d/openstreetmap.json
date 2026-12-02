@@ -11,21 +11,62 @@
       "license": "ODbL-1.0",
       "license_title": "Open Database License 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-      "license_note": "OpenStreetMap data is © OpenStreetMap contributors and available under the ODbL. Overture republishes it in its base theme under the same licence. Any database derived from this collection, including a join to another table, must also be offered under the ODbL; see the OSMF [licence FAQ](https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ) and [community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines).",
+      "license_note": "OpenStreetMap data is © OpenStreetMap contributors and available under the ODbL; Overture republishes it in its base theme under the same licence. The ODbL's share-alike applies to derivative databases: the parts that contain or are derived from OSM data. Whether a given combination with other data is a derivative database, a collective database or a produced work is set out in the OSMF [licence FAQ](https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ) and [community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines). This summary is not legal advice.",
       "attribution": "© OpenStreetMap contributors (ODbL), via Overture Maps Foundation",
       "citation": "OpenStreetMap contributors, via Overture Maps Foundation base theme release 2026-11-18.0, infrastructure features with subtype airport. https://www.openstreetmap.org/copyright",
       "release": "Overture 2026-11-18.0",
       "providers": [
-        {"name": "OpenStreetMap contributors", "description": "Volunteers who map aerodromes, runways and other aviation features in OpenStreetMap.", "roles": ["producer", "licensor"], "url": "https://www.openstreetmap.org/copyright"},
-        {"name": "Overture Maps Foundation", "description": "Republishes OpenStreetMap features in the Overture schema as GeoParquet each month; assigns the subtype and class this collection uses.", "roles": ["processor"], "url": "https://overturemaps.org/"}
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Volunteers who map aerodromes, runways and other aviation features in OpenStreetMap.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "name": "Overture Maps Foundation",
+          "description": "Republishes OpenStreetMap features in the Overture schema as GeoParquet each month; assigns the subtype and class this collection uses.",
+          "roles": [
+            "processor"
+          ],
+          "url": "https://overturemaps.org/"
+        }
       ],
       "source_assets": [
-        {"key": "source-overture-infrastructure", "href": "https://docs.overturemaps.org/getting-data/", "type": "text/html", "title": "Overture getting-data guide (the base/infrastructure GeoParquet on S3 and Azure is the input)", "roles": ["metadata"]},
-        {"key": "source-overture-schema", "href": "https://docs.overturemaps.org/schema/reference/base/infrastructure", "type": "text/html", "title": "Overture infrastructure schema reference", "roles": ["metadata"]}
+        {
+          "key": "source-overture-infrastructure",
+          "href": "https://docs.overturemaps.org/getting-data/",
+          "type": "text/html",
+          "title": "Overture getting-data guide (the base/infrastructure GeoParquet on S3 and Azure is the input)",
+          "roles": [
+            "metadata"
+          ]
+        },
+        {
+          "key": "source-overture-schema",
+          "href": "https://docs.overturemaps.org/schema/reference/base/infrastructure",
+          "type": "text/html",
+          "title": "Overture infrastructure schema reference",
+          "roles": [
+            "metadata"
+          ]
+        }
       ],
       "links": [
-        {"rel": "related", "href": "https://wiki.openstreetmap.org/wiki/Key:aeroway", "type": "text/html", "title": "OpenStreetMap wiki: Key:aeroway"},
-        {"rel": "related", "href": "https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Daerodrome", "type": "text/html", "title": "OpenStreetMap wiki: Tag:aeroway=aerodrome"}
+        {
+          "rel": "related",
+          "href": "https://wiki.openstreetmap.org/wiki/Key:aeroway",
+          "type": "text/html",
+          "title": "OpenStreetMap wiki: Key:aeroway"
+        },
+        {
+          "rel": "related",
+          "href": "https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Daerodrome",
+          "type": "text/html",
+          "title": "OpenStreetMap wiki: Tag:aeroway=aerodrome"
+        }
       ]
     },
     {
@@ -39,19 +80,47 @@
       "license": "ODbL-1.0",
       "license_title": "Open Database License 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-      "license_note": "OpenStreetMap data is © OpenStreetMap contributors and available under the ODbL. Overture republishes it under the same licence. Derived databases must be offered under the ODbL.",
+      "license_note": "OpenStreetMap data is © OpenStreetMap contributors and available under the ODbL; Overture republishes it in its base theme under the same licence. The ODbL's share-alike applies to derivative databases: the parts that contain or are derived from OSM data. Whether a given combination with other data is a derivative database, a collective database or a produced work is set out in the OSMF [licence FAQ](https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ) and [community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines). This summary is not legal advice.",
       "attribution": "© OpenStreetMap contributors (ODbL), via Overture Maps Foundation",
       "citation": "OpenStreetMap contributors, via Overture Maps Foundation base theme release 2026-11-18.0, infrastructure features with subtype airport. https://www.openstreetmap.org/copyright",
       "release": "Overture 2026-11-18.0",
       "providers": [
-        {"name": "OpenStreetMap contributors", "description": "Volunteers who map runways, taxiways, aprons, helipads and gates in OpenStreetMap.", "roles": ["producer", "licensor"], "url": "https://www.openstreetmap.org/copyright"},
-        {"name": "Overture Maps Foundation", "description": "Republishes OpenStreetMap features in the Overture schema as GeoParquet each month.", "roles": ["processor"], "url": "https://overturemaps.org/"}
+        {
+          "name": "OpenStreetMap contributors",
+          "description": "Volunteers who map runways, taxiways, aprons, helipads and gates in OpenStreetMap.",
+          "roles": [
+            "producer",
+            "licensor"
+          ],
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "name": "Overture Maps Foundation",
+          "description": "Republishes OpenStreetMap features in the Overture schema as GeoParquet each month.",
+          "roles": [
+            "processor"
+          ],
+          "url": "https://overturemaps.org/"
+        }
       ],
       "source_assets": [
-        {"key": "source-overture-schema", "href": "https://docs.overturemaps.org/schema/reference/base/infrastructure", "type": "text/html", "title": "Overture infrastructure schema reference", "roles": ["metadata"]}
+        {
+          "key": "source-overture-schema",
+          "href": "https://docs.overturemaps.org/schema/reference/base/infrastructure",
+          "type": "text/html",
+          "title": "Overture infrastructure schema reference",
+          "roles": [
+            "metadata"
+          ]
+        }
       ],
       "links": [
-        {"rel": "related", "href": "https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Drunway", "type": "text/html", "title": "OpenStreetMap wiki: Tag:aeroway=runway"}
+        {
+          "rel": "related",
+          "href": "https://wiki.openstreetmap.org/wiki/Tag:aeroway%3Drunway",
+          "type": "text/html",
+          "title": "OpenStreetMap wiki: Tag:aeroway=runway"
+        }
       ]
     }
   ]

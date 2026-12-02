@@ -9,7 +9,7 @@
   ],
   "id": "national/us-faa-airports",
   "title": "Airports and landing facilities (FAA NASR)",
-  "description": "The FAA's official register of US landing facilities as points: 19,451 airports, heliports, seaplane bases, gliderports, ultralight parks and balloonports in the 50 states and the US territories, read from the [NASR 28-day subscription](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/) cycle effective 2026-11-26. Each row is one FAA Form 5010 airport master record: location identifier, ownership, public or private use, status, elevation, control tower, Part 139 certification and federal agreements, with every coded column expanded into a plain-text companion column. Joined from other FAA files: the airport's role and hub size in the National Plan of Integrated Airport Systems (NPIAS 2025-2029) and its 2025 passenger boardings; and a derived `ourairports_id` that links to the [OurAirports collection](../../ourairports/airports/README.md). Runways are in the [us-faa-runways](../us-faa-runways/README.md) collection, joined on `site_no`. Phone numbers and contacts are not included. Read the [AGENTS.md](AGENTS.md) guide for join keys and tested queries.",
+  "description": "The FAA's official register of US landing facilities as points: 19,451 airports, heliports, seaplane bases, gliderports, ultralight parks and balloonports (US states and territories: 19,304; outside the US: 147, mostly CA 82, BS 26, MH 14, included by the FAA for border-region cartography), read from the [NASR 28-day subscription](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/) cycle effective 2026-11-26. Each row is one FAA Form 5010 airport master record: location identifier, ownership, public or private use, status, elevation, control tower, Part 139 certification and federal agreements, with every coded column expanded into a plain-text companion column. Joined from other FAA files: the airport's role and hub size in the National Plan of Integrated Airport Systems (NPIAS 2025-2029) and its 2025 passenger boardings; and a derived `ourairports_id` that links to the [OurAirports collection](../../ourairports/airports/README.md). Runways are in the [us-faa-runways](../us-faa-runways/README.md) collection, joined on `site_no` and `site_type_code` together. Phone numbers and contacts are not included. Read the [AGENTS.md](AGENTS.md) guide for join keys and tested queries.",
   "license": "other",
   "keywords": [
     "airports",
@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:26:26Z",
+  "updated": "2026-12-02T17:35:57Z",
   "table:row_count": 19451,
   "table:columns": [
     {

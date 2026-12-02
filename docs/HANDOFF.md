@@ -60,6 +60,13 @@ Builders were written partly by parallel agents. Shared helpers they added besid
 
 ## Known issues and next steps
 
+- An independent review pass (a separate agent re-running README numbers against the data) found
+  and the first session fixed: a non-unique humanitarian record key that fanned out in the
+  crosswalk (the crosswalk builder now refuses a non-unique key), overstated ODbL wording, an
+  FAA count, UK coverage wording, a duplicate FAA enplanement row, and the airport-access target
+  naming. Still open from that review: `candidate_kind`/`kind` are source-native strings, not
+  normalised; a few "not in OpenStreetMap" gaps are matching misses (for example KGSO).
+
 - Styles have been checked by `tests/test_styles.py` and by matplotlib thumbnails, not in the real
   data browser. Open each collection in the browser before publishing, especially the line styles
   (runways use an invisible `fill` layer to carry a legend, which is unproven in the browser).

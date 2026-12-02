@@ -32,7 +32,7 @@ collection under its group. A collection id is its path from the root, for examp
 | `national/us-faa-runways` | Runways (FAA NASR) | other | 23,215 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-runways/us-faa-runways.parquet` |
 | `reference/natural-earth-airports` | Natural Earth airports (1:10m) | other | 893 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/natural-earth-airports/natural-earth-airports.parquet` |
 | `reference/wikidata-airports` | Wikidata airports | CC0-1.0 | 38,735 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/wikidata-airports.parquet` |
-| `reference/passenger-traffic` | Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE) | other | 44,110 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.parquet` |
+| `reference/passenger-traffic` | Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE) | other | 44,109 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.parquet` |
 | `derived/airport-access` | Distance to the nearest airport (H3 grid) | other | 590,432 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/airport-access.parquet` |
 | `derived/airport-crosswalk` | Airport crosswalk across all sources | ODbL-1.0 | 103,929 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet` |
 | `derived/source-gaps` | Source gaps: airports missing from OurAirports or OpenStreetMap | ODbL-1.0 | 52,122 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet` |
@@ -55,7 +55,8 @@ The PMTiles files are for maps and carry a subset of columns; query the GeoParqu
 
 - **Licenses differ by collection.** Check `license` before you combine. Joining an
   ODbL collection (group `openstreetmap`, or any derived collection that says it uses
-  OSM) into another table makes the result a derived database under ODbL.
+  OSM) with another table can make the result a derivative database subject to the ODbL's share-alike
+  terms; see the [OSMF community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines). Not legal advice.
 - **The same airport appears in several sources.** Do not union collections and count:
   use `derived/airport-crosswalk` (when present) to deduplicate, or pick one source.
 - **Codes:** ICAO four-letter indicators and IATA three-letter codes are the common

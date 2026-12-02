@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "name": "Distance to any runway airport",
+  "name": "Distance to any open land airport",
   "metadata": {
     "portolan:collection": "derived/airport-access"
   },

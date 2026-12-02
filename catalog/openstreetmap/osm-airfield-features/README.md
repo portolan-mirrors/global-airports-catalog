@@ -110,7 +110,7 @@ Original files:
 
 Mirrored release: **Overture 2026-11-18.0**.
 
-License: [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). OpenStreetMap data is © OpenStreetMap contributors and available under the ODbL. Overture republishes it under the same licence. Derived databases must be offered under the ODbL.
+License: [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). OpenStreetMap data is © OpenStreetMap contributors and available under the ODbL; Overture republishes it in its base theme under the same licence. The ODbL's share-alike applies to derivative databases: the parts that contain or are derived from OSM data. Whether a given combination with other data is a derivative database, a collective database or a produced work is set out in the OSMF [licence FAQ](https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ) and [community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines). This summary is not legal advice.
 
 Attribution: *© OpenStreetMap contributors (ODbL), via Overture Maps Foundation*
 

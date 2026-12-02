@@ -57,7 +57,7 @@ are put in the same candidate (single linkage, so a chain of near points becomes
 | [ca-bc-airports](../../national/ca-bc-airports/README.md) | Open Government Licence - British Columbia | `CAST(sequence_id AS VARCHAR)` |
 | [ch-foca-aerodromes](../../national/ch-foca-aerodromes/README.md) | opendata.swiss terms of use: Open use. Must provide the source. (OPEN BY) | `icao` |
 | [fr-ign-aerodromes](../../national/fr-ign-aerodromes/README.md) | Licence Ouverte / Open Licence version 2.0 (Etalab) | `cleabs` |
-| [humanitarian-airstrips](../../national/humanitarian-airstrips/README.md) | Per dataset: CC BY (7 datasets) and Public Domain / CC0 (1 dataset), as stated on HDX | `source_dataset || ':' || source_row` |
+| [humanitarian-airstrips](../../national/humanitarian-airstrips/README.md) | Per dataset: CC BY (7 datasets) and Public Domain / CC0 (1 dataset), as stated on HDX | `source_dataset || ':' || source_resource || ':' || source_row` |
 | [natural-earth-airports](../../reference/natural-earth-airports/README.md) | Public domain (Natural Earth terms of use) | `CAST(ne_id AS VARCHAR)` |
 | [nl-pdok-aerodromes](../../national/nl-pdok-aerodromes/README.md) | Public Domain Mark 1.0 | `local_id` |
 | [osm-aerodromes](../../openstreetmap/osm-aerodromes/README.md) | Open Database License 1.0 | `osm_type || '/' || osm_id` |

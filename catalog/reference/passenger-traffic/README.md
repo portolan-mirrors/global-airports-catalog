@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
 
-Annual passenger counts as one long table, 44,110 rows, one per airport, source, year and metric, from four open sources: Eurostat (EU and EFTA airports, avia_paoa), the US FAA (calendar-year enplanements), Statistics Canada (table 23-10-0253-01) and Australia's BITRE. The sources count different things (arrivals plus departures, or boardings only), so every row carries a `metric` and a `count_basis`, and the maps never put the two on one legend. Rows are matched to [OurAirports](../../ourairports/airports/README.md) and drawn at its point; unmatched rows stay in the table without a geometry. UK and Brazil are not included (licence unconfirmed).
+Annual passenger counts as one long table, 44,109 rows, one per airport, source, year and metric, from four open sources: Eurostat (EU and EFTA airports, avia_paoa), the US FAA (calendar-year enplanements), Statistics Canada (table 23-10-0253-01) and Australia's BITRE. The sources count different things (arrivals plus departures, or boardings only), so every row carries a `metric` and a `count_basis`, and the maps never put the two on one legend. Rows are matched to [OurAirports](../../ourairports/airports/README.md) and drawn at its point; unmatched rows stay in the table without a geometry. There is no current UK data (Eurostat's UK series end in 2019; the UK CAA's licence is unconfirmed) and Brazil is not included (licence pending).
 
 ## What a row is
 
@@ -13,14 +13,14 @@ One number: the passengers an airport handled in one year, as one source counts 
 |---|---:|---:|---:|---|---:|
 | BITRE | 3,690 | 101 | 99 (98.0%) | 1986 to 2024 | 99.9% |
 | Eurostat avia_paoa | 12,646 | 854 | 788 (92.3%) | 1993 to 2025 | 95.6% |
-| FAA enplanements | 23,907 | 3,117 | 3,088 (99.1%) | 2011 to 2025 | 100.0% |
+| FAA enplanements | 23,906 | 3,117 | 3,088 (99.1%) | 2011 to 2025 | 100.0% |
 | Statistics Canada 23-10-0253-01 | 3,867 | 548 | 407 (74.3%) | 2008 to 2025 | 100.0% |
 
 | `metric` | Counts | Rows | Years |
 |---|---|---:|---|
 | `passenger_movements_rpt` | arrivals plus departures | 3,690 | 1986 to 2024 |
 | `passengers_carried` | arrivals plus departures | 12,646 | 1993 to 2025 |
-| `enplanements` | departures only (boardings) | 23,907 | 2011 to 2025 |
+| `enplanements` | departures only (boardings) | 23,906 | 2011 to 2025 |
 | `passengers_enplaned` | departures only (boardings) | 1,993 | 2008 to 2025 |
 | `passengers_enplaned_deplaned` | arrivals plus departures | 1,874 | 2008 to 2025 |
 
@@ -52,17 +52,37 @@ These are the producers' own words wherever they give a definition, and a statem
 
 ## Coverage gaps
 
-- **United Kingdom: none.** Eurostat's series for UK airports (prefix `UK`, 86 airports) ends in 2019; the UK CAA publishes current data but its licence statement could not be confirmed, so it is not republished (listed as pending in the catalog's source assessment).
-- **Brazil: none.** ANAC's data is open in practice but the licence page could not be read by an automated client; pending.
+- **United Kingdom: no current data.** Eurostat's series for UK airports (prefix `UK`) are in the table (86 airports, 1,353 rows, 1993 to 2019) but end in 2019. The UK CAA publishes current data, but its licence statement could not be confirmed, so it is not republished (listed as pending in the catalog's source assessment).
+- **Brazil: not included.** ANAC's data is open in practice but the licence page could not be read by an automated client; the licence check is pending.
 - Eurostat reports airports of the EU, EFTA and some other European countries above its reporting threshold; the FAA covers US airports with commercial service (enplanements only); Statistics Canada and BITRE cover airports in their own countries. Nothing here for Asia, Africa, the Middle East or South America except Turkey in Eurostat.
 - Eurostat flags and Statistics Canada status codes are kept in `value_flag`: Eurostat avia_paoa `u`: 3,385.
 - BITRE's annual file used is the year-ended-June table; its monthly file is not included.
 
+## Zeros and missing values
+
+2,330 rows have `value = 0` (Statistics Canada 1,906, Eurostat 411, FAA 10, BITRE 3); 911 of them are a series' latest year and 617 of those are drawn on the maps (they take the lowest colour band, so a pale dot can mean zero). Each source was checked for how it marks a cell with no usable number:
+
+- **Eurostat**: `:` means not available or not disseminated, and carries no number; the builder drops those cells (15,593 annual cells in the series read). A number with a flag keeps the flag. The zeros that remain are published zeros (a reporting country sent 0 passengers carried for that airport and year); 180 of them carry the flag `u` (low reliability), which flags 3,205 non-zero values too. Eurostat's scope note says airports below 15 000 passenger units a year have no obligation to report, though some countries do; a zero is what the reporting country sent.
+- **Statistics Canada**: the table's symbol legend marks unavailable (`..`) and suppressed to meet confidentiality (`x`) cells with an empty value. This catalog drops every such cell (status `x` 12,393, status `..` 486) so none becomes a zero. A `0` with an empty STATUS is a published zero (the legend has a separate symbol `0s` for a value rounded to zero, which does not occur on these rows); those are kept.
+- **FAA**: rows whose count is blank or not a number are dropped at load, so they never become zeros. The zeros that remain are numeric `0` cells in the workbook (an airport listed with no boardings that year).
+- **BITRE**: the file leaves out airport-years it does not report, and gives `0` with `0` arrivals and departures where it does; those are kept.
+
+Nothing in this release was nulled: a guard sets `value` to null where the row's own flag says suppressed, unavailable or too unreliable to publish (Statistics Canada `x`, `..`, `...`, `F`, `<LOD`; Eurostat `c`, `z`); it nulled 0 values. A zero here means the source published 0, not that the figure is unknown.
+
+## Duplicate keys
+
+The row key (`source`, `source_airport_key`, `metric`, `year`) is unique: 0 duplicate keys. One was removed at load: FAA EWU 2022 listed 2 times (1,111, 1). Rule: where one FAA Locid is listed twice in a year's workbook, keep the row with the larger count (ties: the lower Rank). Checked when the rule was set: the larger row is also the one whose prior-year column agrees with the series' previous-year value in the earlier workbook, while the dropped row's prior-year column is 0. 1 workbook row(s) were dropped this way.
+
 ## Link to OurAirports
 
-`ourairports_id` is derived. Code-keyed sources (Eurostat by ICAO code, FAA by location identifier) go through the same ladder as the other reference collections: Candidates come from code equality (ICAO, FAA LID, IATA) and from equality of the English Wikipedia URL, in this order: `icao_code` (source ICAO = OurAirports icao_code); `ident` (source ICAO = OurAirports ident); `gps_code` (source ICAO = OurAirports gps_code); `local_code` (source FAA LID = OurAirports local_code); `faa_ident` (source FAA LID = OurAirports ident); `faa_k_gps_code` ('K' + source FAA LID = OurAirports gps_code); `faa_k_icao` ('K' + source FAA LID = OurAirports icao_code or ident); `iata_code` (source IATA = OurAirports iata_code); `wikipedia_link` (source English Wikipedia URL = OurAirports wikipedia_link). A candidate is accepted when the two points are within 5 km (`high`), or within 20 km with a normalised-name Jaro-Winkler similarity of at least 0.70 (`medium`); where the source has no coordinate the candidate is accepted unchecked (`unchecked`). Where several OurAirports rows are accepted, the one on which most rules agree wins, then the best confidence, then the best rule, then the nearest, then a row that is not closed. A record with no accepted candidate falls back to the nearest OurAirports row of a compatible family (airport, heliport, seaplane base) within 500 m with similarity at least 0.85, or within 1 km with similarity at least 0.90 (`spatial_name`, `medium`). Names are lower-cased, stripped of accents and of words such as international, airport, airfield, regional and municipal before comparing. The thresholds are the research dossier's proposals from one snapshot and are not validated against labelled pairs. The sources carry no coordinates, so these matches are `unchecked`: the code agrees but no distance could be tested. FAA keys are additionally required to land in a US state or territory, which removed a code collision (a US identifier that is also an ICAO code in Mexico).
-Name-keyed sources (Statistics Canada, BITRE) are matched on normalised names within the same country (and province for Canada): equal name, equal municipality, name contained in the OurAirports name (eight characters or more) or Jaro-Winkler 0.95 or more. A short table of manual matches in the builder covers names the rule cannot reach (renamed airports, names that differ from the OurAirports municipality); every entry was checked and the builder stops if a code does not exist.
-If two source keys land on the same OurAirports airport and their years overlap, only the larger series keeps the link (they may be one airport reported twice); 2 key(s) were unlinked this way: FR_LFSB, Winnipeg, Manitoba. If the years do not overlap they continue one series (a renamed airport).
+`ourairports_id` is derived. The geometry of a row is the matched OurAirports point; no source here publishes a position. Two procedures are used.
+
+**Code-keyed sources (Eurostat by the ICAO part of `REP_AIRP`, FAA by location identifier).** Candidates are OurAirports rows found by code equality, tried as: `icao_code` (source ICAO = OurAirports icao_code); `ident` (source ICAO = OurAirports ident); `gps_code` (source ICAO = OurAirports gps_code); `local_code` (source FAA LID = OurAirports local_code); `faa_ident` (source FAA LID = OurAirports ident); `faa_k_gps_code` ('K' + source FAA LID = OurAirports gps_code); `faa_k_icao` ('K' + source FAA LID = OurAirports icao_code or ident). The source rows carry no coordinates, so the distance and name checks of `tools/refmatch.py` (5 km, or 20 km with name similarity 0.70) cannot run, and neither can its spatial fallback. Every candidate is therefore accepted and every code match is `unchecked`: 3,876 source airports, none `high` or `medium`, and 0 by `spatial_name`. Where one source key has several candidate rows, the row on which most rules agree wins, then the better rule, then the larger OurAirports type, then the lower `id`. FAA keys must also land in the right country: the matched row's `iso_country` has to be `US`, or the territory named in the FAA `ST` column (PR, GU, VI, AS, MP); candidates elsewhere are discarded, which removed a code collision (a US identifier that is also an ICAO code in Mexico). Nothing else validates a code match.
+
+**Name-keyed sources (Statistics Canada, BITRE).** Candidates are OurAirports airports and seaplane bases of type small airport or larger, in the same country (and, for Canada, the same province). A name scores 1.0 when the normalised names are equal (`name_exact`, confidence `high`), 0.99 when equal to the OurAirports municipality (`municipality_exact`), 0.96 when the source name (eight characters or more) is contained in the OurAirports name, and otherwise its Jaro-Winkler similarity if that is 0.95 or more (`name_similar`); the last three are `medium`. The highest score wins, then a scheduled-service airport, then one with an ICAO or IATA code, then the larger type, then the lower `id`. A short table of manual matches in the builder (`manual_name_table`, `medium`) covers names the rule cannot reach (renamed airports, names that differ from the OurAirports municipality); every entry was checked and the builder stops if a code does not exist. No distance is tested for name matches either.
+
+The name and similarity thresholds are the research dossier's proposals from one snapshot and have not been checked against a labelled set. Normalisation lower-cases, removes accents and words such as international, airport, regional and municipal.
+If two source keys land on the same OurAirports airport and their years overlap, only the larger series keeps the link (they may be one airport reported twice); 2 key(s) were unlinked this way: Winnipeg, Manitoba, FR_LFSB. If the years do not overlap they continue one series (a renamed airport).
 
 | Source | Rule | Source airports |
 |---|---|---:|
@@ -85,7 +105,7 @@ If two source keys land on the same OurAirports airport and their years overlap,
 | Statistics Canada 23-10-0253-01 | `name_similar` | 18 |
 | Statistics Canada 23-10-0253-01 | `manual_name_table` | 12 |
 
-The largest latest-year figures left unmatched: Eurostat avia_paoa: PARIS airport system (FR_LF90, 2000): 73,498,299; Eurostat avia_paoa: ATHINAI airport (EL_LGAT, 2000): 13,345,671; Eurostat avia_paoa: BERLIN-TEGEL airport (DE_EDDT, 2020): 5,865,117; Eurostat avia_paoa: HANNOVER UIR airport (DE_EDVV, 2001): 5,030,071; Eurostat avia_paoa: FUNCHAL/MADEIRA I. airport (PT_LPFU, 2005): 2,319,705; Eurostat avia_paoa: Unknown airport - SLOVAKIA (SK_LZ99, 2005): 1,519,452; Eurostat avia_paoa: DONCASTER SHEFFIELD airport (UK_EGCN, 2019): 1,407,862; Eurostat avia_paoa: BALE-MULHOUSE airport (FR_LFSB, 2025): 926,010. Most unmatched Eurostat keys are old, closed or aggregate codes. Thresholds are the research dossier's proposals, not validated against a labelled set.
+The largest latest-year figures left unmatched: Eurostat avia_paoa: PARIS airport system (FR_LF90, 2000): 73,498,299; Eurostat avia_paoa: ATHINAI airport (EL_LGAT, 2000): 13,345,671; Eurostat avia_paoa: BERLIN-TEGEL airport (DE_EDDT, 2020): 5,865,117; Eurostat avia_paoa: HANNOVER UIR airport (DE_EDVV, 2001): 5,030,071; Eurostat avia_paoa: FUNCHAL/MADEIRA I. airport (PT_LPFU, 2005): 2,319,705; Eurostat avia_paoa: Unknown airport - SLOVAKIA (SK_LZ99, 2005): 1,519,452; Eurostat avia_paoa: DONCASTER SHEFFIELD airport (UK_EGCN, 2019): 1,407,862; Eurostat avia_paoa: BALE-MULHOUSE airport (FR_LFSB, 2025): 926,010. Most unmatched Eurostat keys are old, closed or aggregate codes.
 Largest latest-year two-way figures: İstanbul Airport (Eurostat, 2025): 84,512,620; London Heathrow Airport (Eurostat, 2019): 80,886,588; PARIS airport system (Eurostat, 2000): 73,498,299.
 
 ## Source and license
@@ -115,7 +135,7 @@ Report a wrong figure to the publisher; a correction arrives with its next relea
 | GeoParquet | [`passenger-traffic.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.parquet) | 0.9 MB |
 | PMTiles | [`passenger-traffic.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.pmtiles) | 2.8 MB |
 
-Row count: 44,110 (`table:row_count` in [collection.json](collection.json)).
+Row count: 44,109 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
 [agent guide](AGENTS.md) for join keys, quirks and tested queries.
 
@@ -126,7 +146,7 @@ Column meanings: `table:columns` in the same file, and the
 | Latest figure, arrivals plus departures (default) | Each series' most recent year, for the sources that count passengers arriving and departing (Eurostat, Statistics Canada total, BITRE), stepped from pale yellow (under 100,000) to dark maroon (50 million or more). FAA boardings are not on this map because they are about half of a two-way count; see the 'boardings' style. Airports shown can have different latest years; see 'Year of the latest figure'. |
 | Latest figure, boardings only | Each series' most recent year, for the sources that count passengers boarding only (FAA enplanements, Statistics Canada 'passengers enplaned'), stepped from pale to dark blue on a scale of half the two-way one: the bands are 50,000, 250,000, 500,000, 2.5 million, 5 million, 12.5 million and 25 million. Do not read a blue dot against a yellow-red dot of the two-way style. |
 | Change from 2019 to the latest year | Percentage change of a series' latest year against its own 2019 value (same source and metric), red for falls and blue for rises: below -75%, -75 to -50, -50 to -25, -25 to -5, within 5% (white), +5 to +25, +25 to +50, +50% or more. A ratio inside one series, so it can sit on one legend across sources, but the latest year differs by source and airport. |
-| Source | Colour by publisher: Eurostat (indigo), FAA (orange), Statistics Canada (red), BITRE (teal). Coverage map: UK and most of Africa, Asia and South America are missing from these four sources. |
+| Source | Colour by publisher: Eurostat (indigo), FAA (orange), Statistics Canada (red), BITRE (teal). Coverage map: the UK has only old Eurostat series, and most of Africa, Asia and South America are missing from these four sources. |
 | Year of the latest figure | Grey: latest figure from before 2019. Blue shades: 2019, 2020 to 2021, 2022, 2023, 2024, 2025 or later. Airports whose series ended years ago are still on the other maps with their last figure. |
 | Counting basis | Orange: the figure counts arrivals plus departures. Blue: the figure counts boardings only (departures). Shows which airports can be read on which of the two maps. |
 | Busiest airports, labelled | Two-way figures coloured as in the default style; airports with 10 million or more are labelled with the IATA code (or the source's code or name) from zoom 3 and with the OurAirports name from zoom 6. |

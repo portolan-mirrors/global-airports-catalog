@@ -9,7 +9,7 @@
   ],
   "id": "derived/airport-access",
   "title": "Distance to the nearest airport (H3 grid)",
-  "description": "How far every piece of land is from an airport. An [H3](https://h3geo.org/) grid at resolution 5 (590,432 cells of about 250 km² each) covers the land, and each cell records the straight-line distance to the nearest airport of four kinds: any open runway airport, one with a paved runway of at least 1,500 m, one with scheduled airline service, and a large airport, with the ident of that airport and the count of airports within 50 and 100 km. Computed from the [OurAirports airports](../../ourairports/airports/README.md) collection, so it is public domain and inherits that collection's completeness: a remote strip missing from OurAirports makes its area look farther than it is. Distances are great-circle, not travel time. Read the [AGENTS.md](AGENTS.md) guide for recipes.",
+  "description": "How far every piece of land is from an airport. An [H3](https://h3geo.org/) grid at resolution 5 (590,432 cells of about 250 km² each) covers the land, and each cell records the straight-line distance to the nearest airport of four kinds: any open land airport, one with a paved runway of at least 1,500 m, one with scheduled airline service, and a large airport, with the ident of that airport and the count of airports within 50 and 100 km. Computed from the [OurAirports airports](../../ourairports/airports/README.md) collection, so it is public domain and inherits that collection's completeness: a remote strip missing from OurAirports makes its area look farther than it is. Distances are great-circle, not travel time. Read the [AGENTS.md](AGENTS.md) guide for recipes.",
   "license": "other",
   "keywords": [
     "airports",
@@ -68,7 +68,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:37:38Z",
+  "updated": "2026-12-02T17:37:52Z",
   "table:row_count": 590432,
   "table:columns": [
     {
@@ -84,12 +84,12 @@
     {
       "name": "dist_any_km",
       "type": "float64",
-      "description": "Derived. Great-circle distance in km from the cell centre to the nearest an open land airport of any size (OurAirports type large_airport, medium_airport or small_airport; heliports, seaplane bases, balloonports and closed fields excluded). Filter used on the airports collection: `type IN ('large_airport','medium_airport','small_airport')`. Straight-line distance, not travel time."
+      "description": "Derived. Great-circle distance in km from the cell centre to the nearest an open land airport of any size: OurAirports type large_airport, medium_airport or small_airport, whether or not OurAirports lists its runways (heliports, seaplane bases, balloonports and closed fields excluded). Filter used on the airports collection: `type IN ('large_airport','medium_airport','small_airport')`. Straight-line distance, not travel time."
     },
     {
       "name": "nearest_any_ident",
       "type": "string",
-      "description": "Derived. OurAirports ident of that nearest airport (any open runway airport); joins to the airports collection's `ident`."
+      "description": "Derived. OurAirports ident of that nearest airport (any open land airport); joins to the airports collection's `ident`."
     },
     {
       "name": "airports_within_50km",
@@ -114,7 +114,7 @@
     {
       "name": "dist_scheduled_km",
       "type": "float64",
-      "description": "Derived. Great-circle distance in km from the cell centre to the nearest an airport OurAirports flags with current scheduled airline service (any type except closed). Filter used on the airports collection: `scheduled_service AND type <> 'closed'`. Straight-line distance, not travel time."
+      "description": "Derived. Great-circle distance in km from the cell centre to the nearest an airport OurAirports flags with current scheduled airline service, of any type except closed (so it includes a few heliports and seaplane bases, and is not a subset of the 'any open land airport' set). Filter used on the airports collection: `scheduled_service AND type <> 'closed'`. Straight-line distance, not travel time."
     },
     {
       "name": "nearest_scheduled_ident",
@@ -204,13 +204,13 @@
     "style-any-airport": {
       "href": "./styles/any-airport.json",
       "type": "application/vnd.mapbox.style+json",
-      "title": "Distance to any runway airport",
-      "description": "Pale green cells are close to an open land airport of any size, dark blue ones far: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more.",
+      "title": "Distance to any open land airport",
+      "description": "Pale green cells are close to an open land airport of any size (OurAirports large, medium or small airport), dark blue ones far: under 25 km, 25-50 km, 50-100 km, 100-200 km, 200-400 km, 400-800 km, 800 km or more.",
       "roles": [
         "style"
       ],
-      "file:size": 950,
-      "file:checksum": "1220b78647bc6111d3403e20f301fd0b08d7e50f26802712a55d10a69f8e087ce66b"
+      "file:size": 953,
+      "file:checksum": "122002c287bb4294e0c6be7b7dcf816794db2ce82d5741bf77a9f5de527bd66b68a0"
     },
     "style-large-airport": {
       "href": "./styles/large-airport.json",
@@ -226,13 +226,13 @@
     "style-airports-within-50km": {
       "href": "./styles/airports-within-50km.json",
       "type": "application/vnd.mapbox.style+json",
-      "title": "Runway airports within 50 km",
-      "description": "How many open land airports lie within 50 km of the cell centre: none (grey), 1, 2-4, 5-9, 10-24, 25-49, 50 or more (dark red).",
+      "title": "Open land airports within 50 km",
+      "description": "How many open land airports (large, medium or small) lie within 50 km of the cell centre: none (grey), 1, 2-4, 5-9, 10-24, 25-49, 50 or more (dark red).",
       "roles": [
         "style"
       ],
-      "file:size": 950,
-      "file:checksum": "122005d878f043fb74a25cb98456f9b5e56af922e6c8ddd51df0b4fe9cfe9473c264"
+      "file:size": 953,
+      "file:checksum": "12201894612b2064c521cc4e8a7889bcb03929162defb2c3f43c9c5bd19583b96886"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

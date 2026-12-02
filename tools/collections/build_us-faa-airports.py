@@ -583,6 +583,16 @@ def facts(src_facts: dict) -> dict:
     f["open_public_airports"] = one(f"SELECT count(*) FROM '{p}' WHERE arpt_status='O' AND facility_use_code='PU' AND site_type_code='A'")[0]
     f["icao"] = one(f"SELECT count(icao_id) FROM '{p}'")[0]
     f["npias_matched"] = one(f"SELECT count(*) FROM '{p}' WHERE in_npias_list")[0]
+    f["npias_flag"] = one(f"SELECT count(*) FROM '{p}' WHERE in_npias_code")[0]
+    f["npias_flag_and_list"] = one(f"SELECT count(*) FROM '{p}' WHERE in_npias_code AND in_npias_list")[0]
+    f["npias_list_not_flag"] = one(f"SELECT count(*) FROM '{p}' WHERE in_npias_list AND NOT in_npias_code")[0]
+    f["pair_unique"] = one(f"SELECT count(*) = count(DISTINCT (site_no, site_type_code)) FROM '{p}'")[0]
+    f["site_no_dupes"] = one(f"SELECT count(*) FROM (SELECT site_no FROM '{p}' GROUP BY 1 HAVING count(*) > 1)")[0]
+    f["site_no_dupe_ex"] = one(f"SELECT site_no, string_agg(arpt_id || ' (' || site_type_code || ', ' || coalesce(state_code, '-') || ')', ' and ' ORDER BY arpt_id) FROM '{p}' GROUP BY 1 HAVING count(*) > 1 ORDER BY 1 LIMIT 1")
+    f["non_us_by_country"] = rows(f"SELECT country_code, count(*) FROM '{p}' WHERE country_code <> 'US' GROUP BY 1 ORDER BY 2 DESC, 1")
+    f["non_us_no_state"] = one(f"SELECT count(*) FROM '{p}' WHERE country_code <> 'US' AND state_code IS NULL")[0]
+    f["us_n"] = one(f"SELECT count(*) FROM '{p}' WHERE country_code = 'US'")[0]
+    f["us_states"] = one(f"SELECT count(DISTINCT state_code) FROM '{p}' WHERE country_code = 'US'")[0]
     f["npias_flag_not_list"] = one(f"SELECT count(*) FROM '{p}' WHERE in_npias_code AND NOT in_npias_list")[0]
     f["enpl_matched"] = one(f"SELECT count(cy2025_enplanements) FROM '{p}'")[0]
     f["enpl_sum_matched"] = one(f"SELECT sum(cy2025_enplanements) FROM '{p}'")[0]
@@ -619,9 +629,11 @@ def table(pairs, label="Value") -> str:
 
 
 def description(f) -> str:
+    f = dict(f)
+    f["non_us_top"] = ", ".join(f"{c} {n:,}" for c, n in f["non_us_by_country"][:3])
     return (
         f"The FAA's official register of US landing facilities as points: {f['n']:,} airports, heliports, seaplane bases, "
-        f"gliderports, ultralight parks and balloonports in the 50 states and the US territories, read from the "
+        f"gliderports, ultralight parks and balloonports (US states and territories: {f['us_n']:,}; outside the US: {f['non_us']:,}, mostly {f['non_us_top']}, included by the FAA for border-region cartography), read from the "
         f"[NASR 28-day subscription](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/) "
         f"cycle effective {CYCLE.isoformat()}. Each row is one FAA Form 5010 airport master record: location identifier, "
         f"ownership, public or private use, status, elevation, control tower, Part 139 certification and federal "
@@ -629,7 +641,7 @@ def description(f) -> str:
         f"files: the airport's role and hub size in the National Plan of Integrated Airport Systems (NPIAS 2025-2029) "
         f"and its 2025 passenger boardings; and a derived `ourairports_id` that links to the "
         f"[OurAirports collection](../../ourairports/airports/README.md). Runways are in the "
-        f"[us-faa-runways](../us-faa-runways/README.md) collection, joined on `site_no`. Phone numbers and contacts are not "
+        f"[us-faa-runways](../us-faa-runways/README.md) collection, joined on `site_no` and `site_type_code` together. Phone numbers and contacts are not "
         f"included. Read the [AGENTS.md](AGENTS.md) guide for join keys and tested queries."
     )
 
@@ -687,8 +699,10 @@ This gives `npias_svc_lvl`, `npias_hub`, `npias_role` and the derived `npias_cat
 |---|---:|
 {cats}
 
-NASR's own `nasp_code` flags {f['npias_flag_not_list'] + f['npias_matched']:,} facilities with `N`; `in_npias_code` reports that flag, and
-{f['npias_flag_not_list']:,} of those are not in the Appendix A list (`in_npias_code AND NOT in_npias_list`).
+NASR's own `nasp_code` flags {f['npias_flag']:,} facilities with `N`; `in_npias_code` reports that flag. Of those,
+{f['npias_flag_and_list']:,} are in the Appendix A list and {f['npias_flag_not_list']:,} are flagged but not in the list (`in_npias_code AND NOT in_npias_list`).
+The other {f['npias_list_not_flag']:,} of the {f['npias_matched']:,} list matches (`in_npias_list AND NOT in_npias_code`) are in the list but not flagged `N` in NASR.
+Use `in_npias_list` for plan membership; `in_npias_code` is NASR's own, older flag.
 
 **FAA CY2025 enplanements** ([FAA]({ENPL_PAGE}), the all-airports workbook) joins on `arpt_id` = `Locid`: {f['enpl_matched']:,} of the
 {f['enpl_rows']:,} airport rows match (the sheet's six trailing summary rows are dropped; those with no rank). {f['enpl_matched']:,} matched airports carry
@@ -716,13 +730,23 @@ Among operational public-use airports the rate is {pubs[1]:,} of {pubs[0]:,} ({p
 
 - NASR is the FAA's register, so it has the most complete US coverage of any open source here, including private
   strips and {f['by_type'][1][2]:,} heliports; it is not a list of every place a pilot has landed.
-- {f['non_us']:,} rows are outside the US (Canadian, Bahamian and Pacific border fields included for cartography) and
-  {f['no_state']:,} rows have no `state_code`.
+- {f['non_us']:,} rows have `country_code` other than `US` ({', '.join(f"{c} {n:,}" for c, n in f['non_us_by_country'])}) and
+  {f['no_state']:,} rows have no `state_code` ({f['non_us_no_state']:,} of them the non-US rows). The other {f['us_n']:,} rows carry {f['us_states']} distinct `state_code` values (states, the District of Columbia and territories; `country_code` `US`). Filter `country_code = 'US'` for US-only analysis.
+- `site_no` is not unique on its own: {f['site_no_dupes']:,} value(s) repeat{f"; for example `{f['site_no_dupe_ex'][0]}` is shared by {f['site_no_dupe_ex'][1]}" if f['site_no_dupe_ex'] else ''}. {('The pair (`site_no`, `site_type_code`) is unique across all ' + format(f['n'], ',') + ' rows; join and key on the pair.') if f['pair_unique'] else 'The pair (`site_no`, `site_type_code`) is also not unique; check before joining.'}
 - {f['icao']:,} rows ({pct(f['icao'], f['n'])}) have an `icao_id`. There is no IATA code in NASR; use `ourairports_id` to reach one.
 - {f['towered']:,} facilities have a control tower (`twr_type_code` other than NON-ATCT); {f['by_139'].get('Full', 0):,} hold a full and
   {f['by_139'].get('Limited', 0):,} a limited Part 139 certificate.
 - Phone numbers (`PHONE_NO`, `TOLL_FREE_NO`) and the `APT_CON` contact file are deliberately not republished.
 - Fuel codes missing from the layout's list are left as written; in this cycle: {', '.join(f['unknown_fuel']) or 'none'}.
+
+## Licence scope
+
+The public-domain reading (17 U.S.C. 105, works of the US government) applies to data the FAA authored. The FAA's own
+layer notice says the non-US facilities, "in particular the Canadian facilities, are included to facilitate cartographic
+requirements in border regions" and "should not be considered official source for non-US facilities" (see the
+[research dossier](https://github.com/portolan-mirrors/global-airports-catalog/blob/main/docs/research/us-faa.md)). The {f['non_us']:,} rows with
+`country_code` other than `US` are therefore included for convenience, are not guaranteed complete or official, and
+should not be treated as FAA-authored authoritative data.
 
 ## Further reading
 
@@ -741,7 +765,7 @@ def agents_md(f, tiles) -> str:
 
 Points, one per FAA NASR landing facility ({f['n']:,} rows, cycle effective {CYCLE.isoformat()}).
 GeoParquet 1.1, WKB point geometry in OGC:CRS84 (longitude, latitude), a `bbox` covering
-column, Hilbert-sorted, zstd. Public domain (US government work).
+column, Hilbert-sorted, zstd. Public domain (US government work, 17 U.S.C. 105) for FAA-authored data; the {f['non_us']:,} non-US facilities are included by the FAA for cartography and are not official (filter `country_code = 'US'`).
 
 Data: `{url}`
 
@@ -749,7 +773,7 @@ Data: `{url}`
 
 | Column | Use |
 |---|---|
-| `site_no` + `site_type_code` | Unique key. `site_no` alone repeats once. Runways join on `site_no` and `arpt_id`. |
+| `site_no` + `site_type_code` | {'Unique key (checked across all rows).' if f['pair_unique'] else 'Key; not unique, check.'} `site_no` alone repeats for {f['site_no_dupes']:,} value(s){(' (' + f['site_no_dupe_ex'][0] + ': ' + f['site_no_dupe_ex'][1] + ')') if f['site_no_dupe_ex'] else ''}, so always join on both columns. Runways join on `site_no` and `site_type_code`. |
 | `arpt_id` | FAA location identifier (LID), text. Unique in this file. Joins NPIAS, enplanements, OurAirports `local_code`. Not IATA, not ICAO. |
 | `icao_id` | ICAO code where the FAA has one ({pct(f['icao'], f['n'])} of rows). |
 | `ourairports_id` | Derived link to `id` in the OurAirports airports collection ({pct(f['oa_matched'], f['n'])} matched). Check `ourairports_match_rule` and `ourairports_dist_km`. |

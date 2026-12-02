@@ -86,7 +86,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:26:55Z",
+  "updated": "2026-12-02T17:43:00Z",
   "table:row_count": 52122,
   "table:columns": [
     {
@@ -107,7 +107,7 @@
     {
       "name": "kind",
       "type": "string",
-      "description": "For 'not in OurAirports', the candidate's type in its source's vocabulary; for 'not in OpenStreetMap', the OurAirports type."
+      "description": "For 'not in OurAirports', the candidate's type verbatim in its source's vocabulary and language (not normalised: 'Héliport' and 'Heliport' are both present); for 'not in OpenStreetMap', the OurAirports type."
     },
     {
       "name": "iso_country",
@@ -183,8 +183,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 3041801,
-      "file:checksum": "1220d4ec3125539efb21a9f53eb9e094dcda25ffbb211472e3479064493d8be9d9cb",
+      "file:size": 3041916,
+      "file:checksum": "1220333d2a3b91d317ab02af636a2e7f56575747694f680e21675fef7b9f49f51b29",
       "table:primary_geometry": "geometry",
       "table:row_count": 52122
     },
@@ -195,8 +195,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 13466574,
-      "file:checksum": "1220072ef26eb5f9bf9f75f2e67aa9a275ba70f266cb302d8740fa451697689d241d",
+      "file:size": 13470444,
+      "file:checksum": "1220a236c7f17f2962e32a0d089b495ae3fd516c315e109301d586ae5a4a40ccb226",
       "pmtiles:layers": [
         "source-gaps"
       ]
@@ -264,8 +264,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 226715,
-      "file:checksum": "1220ede740ef96ab0e85e9416f62a95c4b98d6f1e3c9ac05bacfd8a0840c2b15c6f6"
+      "file:size": 226678,
+      "file:checksum": "1220018f7001103e761c698f4e5b633746859c56fb7ffeae2f3037a05cbcaf8deef1"
     }
   },
   "links": [

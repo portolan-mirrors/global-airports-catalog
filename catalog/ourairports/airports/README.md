@@ -33,8 +33,9 @@ The data dictionary lists the closed type as `closed_airport`; the data says `cl
   these are real places with no code that OurAirports knows of, mostly small strips, heliports and closed fields.
 - 43,940 rows (50.8%) have no runway rows in OurAirports, so the runway summary
   columns are empty for them. Elevation is missing for 14,973 rows.
-- Coverage follows volunteer effort. The United States has by far the most records, because OurAirports
-  loaded the FAA's public data early on (OurAirports [credits](https://ourairports.com/about.html)).
+- Coverage follows volunteer effort and the sources OurAirports has drawn on. The United States has by far
+  the most records; OurAirports [credits](https://ourairports.com/about.html) the US government for "free
+  airport and aviation weather data through the FAA".
 
 | Country | Name | Rows |
 |---|---|---:|
@@ -87,7 +88,7 @@ Column meanings: `table:columns` in the same file, and the
 | Scheduled airline service | Only the airports OurAirports flags as having scheduled airline service today, coloured by type; every other airport is a faint grey dot. |
 | Longest open runway (feet) | Light-to-dark red steps by the length of each airport's longest open runway: under 3,000 ft, 3,000-4,999, 5,000-7,999, 8,000-9,999, 10,000-11,999 and 12,000 ft or more. Airports with no runway length are a small grey layer underneath. |
 | Best runway surface | Indigo airports have at least one paved open runway, brown ones only unpaved strips, blue ones only water lanes; lilac airports have runways of unclassified surface and grey ones have no runway rows at all. |
-| Elevation (metres) | Green-to-brown steps by field elevation: below 250 m, 250-499, 500-999, 1,000-1,999, 2,000-2,999, 3,000-3,999 and 4,000 m or more. Airports with no elevation are a grey layer underneath. |
+| Elevation (metres) | Blue for airports below sea level, then green-to-brown steps by field elevation: 0-249 m, 250-499, 500-999, 1,000-1,999, 2,000-2,999, 3,000-3,999 and 4,000 m or more. Airports with no elevation are a grey layer underneath. |
 | Which codes an airport has | Dark blue airports carry both an ICAO and an IATA code, mid blue ICAO only, gold IATA only, light blue only a GPS or national code, grey only an OurAirports-generated ident. |
 | Heliports, seaplane bases and balloonports | Only the non-runway landing sites: purple heliports, green seaplane bases and yellow balloonports. Closed sites and runway airports are hidden. |
 | Closed airports by continent | The fields OurAirports lists as no longer operational, coloured by continent; every open site is hidden. |

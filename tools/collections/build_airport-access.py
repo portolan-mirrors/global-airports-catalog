@@ -5,7 +5,7 @@
 
 An H3 resolution 5 grid (cells of about 250 km²) over Natural Earth 1:50m
 land. For each cell centre, the great-circle distance to the nearest
-OurAirports airport of four kinds, and how many runway airports lie within
+OurAirports airport of four kinds, and how many open land airports lie within
 50 and 100 km. Inputs are public domain only (OurAirports, Natural Earth), so
 the output is too.
 
@@ -52,15 +52,15 @@ EARTH_R_KM = 6371.0088
 
 # The four target sets. Each is a filter on the OurAirports airports collection.
 TARGETS = {
-    "any": ("any open runway airport",
+    "any": ("any open land airport",
             "type IN ('large_airport','medium_airport','small_airport')",
-            "an open land airport of any size (OurAirports type large_airport, medium_airport or small_airport; heliports, seaplane bases, balloonports and closed fields excluded)"),
+            "an open land airport of any size: OurAirports type large_airport, medium_airport or small_airport, whether or not OurAirports lists its runways (heliports, seaplane bases, balloonports and closed fields excluded)"),
     "paved": ("paved runway of 1,500 m or more",
               "type IN ('large_airport','medium_airport','small_airport') AND best_surface = 'paved' AND longest_runway_ft >= 4921",
               "an open land airport whose longest open runway is at least 1,500 m (4,921 ft) and paved, from the airports collection's derived best_surface and longest_runway_ft (about the length a regional jet or a C-130 needs; this is a rule of thumb, not a published threshold)"),
     "scheduled": ("scheduled airline service",
                   "scheduled_service AND type <> 'closed'",
-                  "an airport OurAirports flags with current scheduled airline service (any type except closed)"),
+                  "an airport OurAirports flags with current scheduled airline service, of any type except closed (so it includes a few heliports and seaplane bases, and is not a subset of the 'any open land airport' set)"),
     "large": ("large airport",
               "type = 'large_airport'",
               "an OurAirports large_airport, defined in the OurAirports map legend as having scheduled major airline service with millions of passengers a year, or a major military base"),
@@ -187,12 +187,12 @@ STYLES = [
      "description": f"Yellow cells are close to an airport with scheduled airline service, dark purple ones far from it: {band_text(DIST_EDGES)}."},
     {"file": "paved-runway.json", "default": False, "title": "Distance to a paved runway of 1,500 m or more",
      "description": f"Pale cells are close to an open airport with a paved runway of at least 1,500 m, dark ones far: {band_text(DIST_EDGES)}."},
-    {"file": "any-airport.json", "default": False, "title": "Distance to any runway airport",
-     "description": f"Pale green cells are close to an open land airport of any size, dark blue ones far: {band_text(DIST_EDGES)}."},
+    {"file": "any-airport.json", "default": False, "title": "Distance to any open land airport",
+     "description": f"Pale green cells are close to an open land airport of any size (OurAirports large, medium or small airport), dark blue ones far: {band_text(DIST_EDGES)}."},
     {"file": "large-airport.json", "default": False, "title": "Distance to a large airport",
      "description": f"Pale orange cells are close to an OurAirports large airport, dark brown ones far: {band_text(DIST_EDGES)}."},
-    {"file": "airports-within-50km.json", "default": False, "title": "Runway airports within 50 km",
-     "description": "How many open land airports lie within 50 km of the cell centre: none (grey), 1, 2-4, 5-9, 10-24, 25-49, 50 or more (dark red)."},
+    {"file": "airports-within-50km.json", "default": False, "title": "Open land airports within 50 km",
+     "description": "How many open land airports (large, medium or small) lie within 50 km of the cell centre: none (grey), 1, 2-4, 5-9, 10-24, 25-49, 50 or more (dark red)."},
 ]
 
 
@@ -200,12 +200,12 @@ def write_styles():
     s = {}
     for key, fn, name in [("scheduled", "scheduled-service.json", "Distance to scheduled service"),
                           ("paved", "paved-runway.json", "Distance to a paved 1,500 m runway"),
-                          ("any", "any-airport.json", "Distance to any runway airport"),
+                          ("any", "any-airport.json", "Distance to any open land airport"),
                           ("large", "large-airport.json", "Distance to a large airport")]:
         pal = PALETTES[key]
         s[fn] = style_doc(ID, PMTILES.name, name, [
             fill("cells", step(f"dist_{key}_km", pal[0], list(zip(DIST_EDGES, pal[1:]))))], ATTRIBUTION)
-    s["airports-within-50km.json"] = style_doc(ID, PMTILES.name, "Runway airports within 50 km", [
+    s["airports-within-50km.json"] = style_doc(ID, PMTILES.name, "Open land airports within 50 km", [
         fill("cells", step("airports_within_50km", COUNT_COLORS[0], list(zip(COUNT_EDGES, COUNT_COLORS[1:]))))],
         ATTRIBUTION)
     write_style_files(CDIR, s)
@@ -256,7 +256,7 @@ def description(f, info) -> str:
     return (
         "How far every piece of land is from an airport. An [H3](https://h3geo.org/) grid at resolution 5 "
         f"({f['n']:,} cells of about 250 km² each) covers the land, and each cell records the straight-line "
-        "distance to the nearest airport of four kinds: any open runway airport, one with a paved runway of at "
+        "distance to the nearest airport of four kinds: any open land airport, one with a paved runway of at "
         "least 1,500 m, one with scheduled airline service, and a large airport, with the ident of that airport "
         "and the count of airports within 50 and 100 km. Computed from the [OurAirports airports]"
         "(../../ourairports/airports/README.md) collection, so it is public domain and inherits that "

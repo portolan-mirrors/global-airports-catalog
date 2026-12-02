@@ -2,7 +2,8 @@
 
 52,487 rows, mixed Polygon/MultiPolygon/Point (and a few LineString) geometry, GeoParquet 1.1,
 CRS84, bbox column, Hilbert-sorted. **ODbL 1.0**: attribute "© OpenStreetMap contributors"; a
-database you derive from this one must be offered under the ODbL.
+derivative database made from it is subject to the ODbL's share-alike terms; see the
+[OSMF community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines) for what counts as one (not legal advice).
 
 Data: `https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-aerodromes/osm-aerodromes.parquet`
 

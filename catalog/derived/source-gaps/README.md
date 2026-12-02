@@ -60,7 +60,7 @@ Top countries:
 | VE | 553 |
 | PH | 488 |
 
-Gaps that carry an ICAO or IATA code: not in OurAirports 3,142, not in OpenStreetMap 2,344.
+Gaps that carry an ICAO or IATA code: not in OurAirports 3,140, not in OpenStreetMap 2,344.
 
 ## Using it to improve the sources
 

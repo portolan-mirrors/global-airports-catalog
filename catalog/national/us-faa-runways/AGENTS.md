@@ -10,7 +10,7 @@ Data: `https://data.source.coop/portolan-mirrors/global-airports-catalog/nationa
 
 | Column | Use |
 |---|---|
-| `site_no` + `site_type_code` | Join to the airports collection (`site_no`, `site_type_code`). |
+| `site_no` + `site_type_code` | Join to the airports collection on both columns; `site_no` alone is not unique there (a value can be shared by facilities of different type). |
 | `arpt_id` | FAA location identifier of the parent facility. |
 | `site_no` + `site_type_code` + `rwy_id` | Unique key of a row. |
 

@@ -1,6 +1,6 @@
 # Agent guide: passenger traffic
 
-A long table: 44,110 rows, one per (source, airport, metric, year); 42,942 rows have a geometry (the matched OurAirports point).
+A long table: 44,109 rows, one per (source, airport, metric, year); 42,941 rows have a geometry (the matched OurAirports point).
 Sources: Eurostat avia_paoa, FAA CY enplanements, Statistics Canada 23-10-0253-01, BITRE Australia. GeoParquet 1.1, WKB point geometry in OGC:CRS84
 (longitude, latitude), `bbox` covering column (null where the geometry is null), Hilbert-sorted, zstd. The tiles hold only rows with `is_latest_year` and a geometry (4,755 rows).
 
@@ -26,7 +26,7 @@ Data: `https://data.source.coop/portolan-mirrors/global-airports-catalog/referen
 - Geometry is the OurAirports point, so unmatched rows (`ourairports_id IS NULL`) have a null geometry and null `bbox`.
 - `ourairports_match_confidence = 'unchecked'` marks code matches (no coordinates in the source to test).
 - Two source keys can describe one airport (Eurostat lists EuroAirport Basel-Mulhouse under both `CH_LFSB` and `FR_LFSB` with the same name; Eurostat's documentation read here does not say whether the two are disjoint, so do not add them); where years overlap only the larger key is linked.
-- The UK is absent (see the README).
+- There is no current UK data: Eurostat's UK series end in 2019 (see the README).
 - Latitude and longitude: the geometry is (lon, lat). DuckDB spatial's `ST_Distance_Sphere` wants (lat, lon), so flip with `ST_FlipCoordinates`.
 
 ## Recipes (all tested against this release)
@@ -87,7 +87,7 @@ Eurostat rows kept: annual (`freq A`), unit `PAS` (passengers), `PAS_CRD` (passe
 Matching is described in the README. The result is written with DuckDB, then `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles (latest-year rows with a geometry):
 
 ```
-(skipped)
+tylertoo tiles passenger-traffic.parquet (rows with is_latest_year and a geometry) passenger-traffic.pmtiles --layer-name passenger-traffic --max-zoom 9 --name "Passenger traffic, latest year" --description "Latest-year passenger figure per source series, drawn at the matched OurAirports point" --attribution "Eurostat (CC BY 4.0); FAA; Statistics Canada (Open Government Licence - Canada); BITRE (CC BY 3.0 AU)" --spill-dir <tmp dir> --memory-limit 1500MB -f --min-zoom 0 --feature-order tile_rank:asc --entry-zoom tile_rank:3=0,2=4 --include-property row_id --include-property source --include-property source_short --include-property metric --include-property count_basis --include-property basis_class --include-property year --include-property value --include-property label --include-property source_airport_key --include-property source_airport_name --include-property ourairports_id --include-property ourairports_ident --include-property ourairports_name --include-property ourairports_match_confidence --include-property value_2019 --include-property change_vs_2019_pct --include-property tile_rank
 ```
 
-Tiles cover z0-z9; the largest z0 tile is 0 bytes.
+Tiles cover z0-z9; the largest z0 tile is 18,999 bytes.

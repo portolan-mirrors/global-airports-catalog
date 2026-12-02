@@ -7,7 +7,7 @@
   "id": "derived",
   "title": "Derived: cross-source products",
   "description": "Products this catalog computes by combining the other collections: a crosswalk that links the same airport across sources, the gaps where one source has an airport that another lacks, and an accessibility grid. Each collection states which inputs it uses and which license it therefore carries.",
-  "updated": "2026-12-02T17:26:55Z",
+  "updated": "2026-12-02T17:43:00Z",
   "links": [
     {
       "rel": "root",

@@ -246,7 +246,8 @@ The PMTiles files are for maps and carry a subset of columns; query the GeoParqu
 
 - **Licenses differ by collection.** Check `license` before you combine. Joining an
   ODbL collection (group `openstreetmap`, or any derived collection that says it uses
-  OSM) into another table makes the result a derived database under ODbL.
+  OSM) with another table can make the result a derivative database subject to the ODbL's share-alike
+  terms; see the [OSMF community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines). Not legal advice.
 - **The same airport appears in several sources.** Do not union collections and count:
   use `derived/airport-crosswalk` (when present) to deduplicate, or pick one source.
 - **Codes:** ICAO four-letter indicators and IATA three-letter codes are the common

@@ -7,7 +7,7 @@
   "id": "reference",
   "title": "Reference and traffic",
   "description": "Identifier and importance data that is not itself a list of aerodromes: [Wikidata](https://www.wikidata.org/) airport items with their codes and passenger counts, the curated [Natural Earth](https://www.naturalearthdata.com/) airports for small-scale maps, and open passenger statistics from statistical offices. Use these to label, rank and filter the other collections.",
-  "updated": "2026-12-02T17:26:55Z",
+  "updated": "2026-12-02T17:43:00Z",
   "links": [
     {
       "rel": "root",

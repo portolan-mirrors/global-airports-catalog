@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "name": "Runway airports within 50 km",
+  "name": "Open land airports within 50 km",
   "metadata": {
     "portolan:collection": "derived/airport-access"
   },
