@@ -38,3 +38,4 @@ __pycache__/
 staging/
 tools/.cache/
 .ref/
+.sync/
