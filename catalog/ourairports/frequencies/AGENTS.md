@@ -97,7 +97,7 @@ frequencies per airport, writes points with `ST_Point(longitude_deg, latitude_de
 `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles frequencies.parquet frequencies.pmtiles --layer-name frequencies --max-zoom 10 --name "OurAirports frequencies" --description "Radio frequencies of OurAirports airports, drawn at their airport's position" --attribution "OurAirports (public domain)" --spill-dir <tmp dir> --memory-limit 1500MB -f --class-rank "type_group:tower=8,ground=7,approach/departure=6,clearance delivery=5,area control=4,ATIS/weather=3,CTAF/UNICOM/advisory=2,other=1" --feature-order group_rank:asc --min-zoom 0 --point-thinning 4 --include-property id --include-property airport_ident --include-property airport_name --include-property airport_type --include-property iso_country --include-property type --include-property type_group --include-property description --include-property frequency_mhz --include-property airport_service_class --include-property airport_frequency_count --include-property group_rank
 ```
 
 Tiles cover z0-z10.

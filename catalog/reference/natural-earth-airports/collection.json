@@ -71,7 +71,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:23:44Z",
+  "updated": "2026-12-02T21:44:50Z",
   "table:row_count": 893,
   "table:columns": [
     {
@@ -370,8 +370,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 972897,
-      "file:checksum": "1220eeba958f2dcbad156fb5f71541f464009e16d6c74d6435741d67f165fd7f1805",
+      "file:size": 1319503,
+      "file:checksum": "12202feedc63ab61450796f573c604b1e649988f3614b1e23f547ed56f6f21888fc8",
       "pmtiles:layers": [
         "natural-earth-airports"
       ]
@@ -461,8 +461,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 147291,
-      "file:checksum": "12202b3e177141ca6f5f91b68f2eb7082ba030c4d1f1588791a6aebe38668697f844"
+      "file:size": 145056,
+      "file:checksum": "1220dc95001e5fbd16d6acbdf312e53d1304bfb4b1910f9b441cafa5dd40cc614532"
     },
     "source-ne-zip": {
       "href": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_airports.zip",

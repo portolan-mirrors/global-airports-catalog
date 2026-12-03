@@ -37,6 +37,30 @@ both set. Data is not in git: upload it with `tools/upload_data.py --confirm`
 Check `tools/sources.json` and `tools/sources.d/*.json` for the authoritative list; the
 "Sources assessed" table in `catalog/README.md` lists every rejected or pending source with its reason.
 
+### Third session, 2026-12-02: low-zoom density and one entry point
+
+The maintainer reported two problems with the published catalog. Both are fixed
+across the catalog, not in one collection.
+
+1. **The tiles were thinned to nothing at a world zoom.** The `ourairports/airports`
+   z0 tile held 256 of 86,416 points, and the polygon collections had no tiles at
+   all below z3 or z4. tylertoo thins coarse zooms with a per-level density budget
+   and a cell-winner grid, and a sub-pixel polygon collapses to nothing.
+   `aircommon.TILING_DEFAULTS` now sets the density per geometry kind, so the tiles
+   thin only as far as the per-tile byte budget demands. The z0 tile of
+   `ourairports/airports` holds about 10,700 points, z2 about 52,000, and every
+   polygon collection starts at z0. The airports archive grew from 44 MB to 62 MB.
+   `derived/airport-access` opts out: it is a continuous coverage and already
+   passes `--coverage-fill --no-collapse`.
+2. **Nothing said which collection to use.** The registry has a `featured` list,
+   and the root catalog now names `derived/airport-crosswalk` first, retitled
+   "Every airport, every source: one row each". The root README opens with a
+   "Which collection do I want?" table. A root-level `child` link is not allowed
+   for a nested collection (rashid `PTL-LNK-006`), so the two featured collections
+   get a `related` link each. To put a card on the browser's first page instead,
+   the collection must move to `catalog/airport-crosswalk/`, which changes its id
+   and its published path. That is a maintainer decision, not yet taken.
+
 ## How the work was done
 
 The first session built the data in a cloud workspace (the maintainer's Mac was short of disk at the

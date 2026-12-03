@@ -1,8 +1,8 @@
-# Airport crosswalk across all sources
+# Every airport, every source: one row each
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
 
-One row per real-world airport across every source in this catalog: 86,416 OurAirports airports, each with the records that other sources hold for it, plus 17,534 candidate airports that other sources have and OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA codes, and every linked source record, so you can move from any source to any other. Links come from each source collection's own documented `ourairports_id` match; unlinked records within 1 km of each other are grouped into one candidate. ODbL, because OpenStreetMap is an input. Read the [AGENTS.md](AGENTS.md) guide.
+The one global list in this catalog, and the place to start. One row per real-world airport across every source: 86,416 OurAirports airports, each with the records that other sources hold for it, plus 17,534 candidate airports that other sources have and OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA codes, and every linked source record, so you can move from any source to any other. Links come from each source collection's own documented `ourairports_id` match; unlinked records within 1 km of each other are grouped into one candidate. ODbL, because OpenStreetMap is an input. Read the [AGENTS.md](AGENTS.md) guide.
 
 ## What a row is
 
@@ -16,10 +16,10 @@ at least one linked record:
 
 | source_count | Rows |
 |---|---:|
-| 1 | 52,775 |
-| 2 | 19,240 |
-| 3 | 18,114 |
-| 4 | 13,540 |
+| 1 | 52,776 |
+| 2 | 19,237 |
+| 3 | 18,117 |
+| 4 | 13,539 |
 | 5 | 277 |
 | 6 | 4 |
 
@@ -40,7 +40,7 @@ Records linked, by source collection:
 | ch-foca-aerodromes | 87 |
 | nl-pdok-aerodromes | 26 |
 
-38,100 OurAirports airports have an OpenStreetMap aerodrome linked; 41,512 rows carry
+38,100 OurAirports airports have an OpenStreetMap aerodrome linked; 41,513 rows carry
 at least one Wikidata QID.
 
 ## How the links were made
@@ -91,7 +91,7 @@ Wikidata (CC0) and Natural Earth (public domain) where those collections are bui
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`airport-crosswalk.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet) | 7.4 MB |
-| PMTiles | [`airport-crosswalk.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.pmtiles) | 23.6 MB |
+| PMTiles | [`airport-crosswalk.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.pmtiles) | 49.1 MB |
 
 Row count: 103,950 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

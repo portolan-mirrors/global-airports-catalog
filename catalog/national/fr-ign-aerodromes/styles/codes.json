@@ -71,6 +71,75 @@
           1.4
         ]
       }
+    },
+    {
+      "id": "codes-dot",
+      "type": "circle",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "code_class"
+          ],
+          "ICAO and IATA",
+          "#00429d",
+          "ICAO only",
+          "#4771b2",
+          "No ICAO or IATA code",
+          "#b8b8b8",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "code_class"
+          ],
+          "ICAO and IATA",
+          "rgba(255,255,255,0.85)",
+          "ICAO only",
+          "rgba(255,255,255,0.85)",
+          "No ICAO or IATA code",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
     }
   ]
 }

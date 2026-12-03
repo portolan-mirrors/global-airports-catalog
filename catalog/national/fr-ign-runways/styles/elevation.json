@@ -61,6 +61,38 @@
       ]
     },
     {
+      "id": "no-z-dot",
+      "type": "circle",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "circle-color": "#d0d0d0",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "elevation_m"
+        ]
+      ]
+    },
+    {
       "id": "elevation",
       "type": "fill",
       "source": "fr-ign-runways",
@@ -137,6 +169,95 @@
           0.8,
           14,
           1.4
+        ]
+      },
+      "filter": [
+        "has",
+        "elevation_m"
+      ]
+    },
+    {
+      "id": "elevation-dot",
+      "type": "circle",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "elevation_m"
+          ],
+          "#4eb3d3",
+          0,
+          "#e5f5e0",
+          50,
+          "#c7e9c0",
+          150,
+          "#a1d99b",
+          300,
+          "#d9c38c",
+          600,
+          "#b5835a",
+          1000,
+          "#8c510a",
+          1500,
+          "#543005"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "elevation_m"
+          ],
+          "rgba(20,20,20,0.6)",
+          0,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          150,
+          "rgba(20,20,20,0.6)",
+          300,
+          "rgba(20,20,20,0.6)",
+          600,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(255,255,255,0.85)",
+          1500,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
         ]
       },
       "filter": [

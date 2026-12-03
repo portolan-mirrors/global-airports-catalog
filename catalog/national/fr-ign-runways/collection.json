@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:42:55Z",
+  "updated": "2026-12-02T21:44:02Z",
   "table:row_count": 2031,
   "table:columns": [
     {
@@ -267,8 +267,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 1534638,
-      "file:checksum": "12205839a5cd2461ce1d823d3bafe1b743d5054d3884dc0137b9c07d94deb0fc6409",
+      "file:size": 2512804,
+      "file:checksum": "1220631d8810cef7bd1bc78573f4387ac9f6e9e94e458b4550d9f6d228691bb62f81",
       "pmtiles:layers": [
         "fr-ign-runways"
       ]
@@ -282,8 +282,8 @@
         "style",
         "default"
       ],
-      "file:size": 1390,
-      "file:checksum": "1220c6893eaf3660b31c55e5a7994ad1861ca1d2fab8da5f373401162c57e764d91f"
+      "file:size": 2609,
+      "file:checksum": "12206dddf50fed96685958bc04df4d3803a2b1adc23021a1182e1e38ba1cbb3b8bc4"
     },
     "style-function": {
       "href": "./styles/function.json",
@@ -293,8 +293,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1629,
-      "file:checksum": "1220356b9890db757a139ed004eb751b4874b438d0e5c0464ed35e4873c7f1cbd337"
+      "file:size": 3107,
+      "file:checksum": "1220e72564e0096156f4edcc6ebd510110cfbb5819920dbee1f2b8c2e850448d7aa6"
     },
     "style-state": {
       "href": "./styles/state.json",
@@ -304,8 +304,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1497,
-      "file:checksum": "1220fcc77e65d300a4af89752fa5419a76c4b0e3f65dcbb3470e1a6d50abb4233d2e"
+      "file:size": 2829,
+      "file:checksum": "1220df073bd585cee6975519752407001105daad407e952348e9cafe2c51a8ffb762"
     },
     "style-length": {
       "href": "./styles/length.json",
@@ -315,8 +315,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1645,
-      "file:checksum": "1220565d57d2f6336708a6f6701bb36acf96af1ad2047f12029051faf7af7c93a9ee"
+      "file:size": 3161,
+      "file:checksum": "1220169f84e69dee32a22435881cd11b167db028d71df4281bd34d783666e3718266"
     },
     "style-aerodrome-reach": {
       "href": "./styles/aerodrome-reach.json",
@@ -326,8 +326,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2508,
-      "file:checksum": "1220ac01196d274af6b90d81f02543d6dfd10f670f3dd8d91298daed4d88c21a95bb"
+      "file:size": 4482,
+      "file:checksum": "122074e30554364661ad7bc95416dd838981a48bc28485d70641ff4564659fe00934"
     },
     "style-elevation": {
       "href": "./styles/elevation.json",
@@ -337,8 +337,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2688,
-      "file:checksum": "1220a5f3039c5b24c6e1883cbdbf9028c7818dcf28ae793abec5fafcef4daaa42695"
+      "file:size": 4912,
+      "file:checksum": "12200ea1d53f23d6a229ce4717c0875bc5226b41417a7d53dbb94214ee9805061615"
     },
     "style-geometry-source": {
       "href": "./styles/geometry-source.json",
@@ -348,8 +348,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1649,
-      "file:checksum": "1220cf619e3f56c13848c2b3604b85ac423091a67592be8307bb5fa7714da362191d"
+      "file:size": 3147,
+      "file:checksum": "1220e7c9d056ae4b3c2def715c12400479177947764b86585257dfd147acec1233bd"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -358,8 +358,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 110808,
-      "file:checksum": "12208cdaa96f50861dc25895bf4c4fb1a1c5699be7a7eb704d23bd0e52753beca69d"
+      "file:size": 108838,
+      "file:checksum": "1220427b4415d70ec4835bc4c5fe525d5daee0805b994f96a03219a9a46fef5a15e8"
     },
     "source-wfs-piste": {
       "href": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:piste_d_aerodrome&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",

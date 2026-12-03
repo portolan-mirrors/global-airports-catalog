@@ -62,7 +62,7 @@ shape measures on a local projection, links each polygon to the `fr-ign-aerodrom
 first), decodes the code lists in SQL, then runs `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles fr-ign-runways.parquet fr-ign-runways.pmtiles --layer-name fr-ign-runways --max-zoom auto:14 --name "IGN BD TOPO runway polygons" --description "Runway, taxiway and apron polygons of French aerodromes from IGN BD TOPO V3" --attribution "IGN – BD TOPO® (Licence Ouverte 2.0)" --spill-dir <tmp dir> --memory-limit 1500MB -f --collapse --polygon-visibility 0 --include-property cleabs --include-property nature --include-property fonction_label --include-property etat_de_l_objet --include-property methode_d_acquisition_planimetrique --include-property elevation_m --include-property length_m --include-property width_m --include-property area_m2 --include-property aerodrome_cleabs --include-property aerodrome_name --include-property aerodrome_categorie --include-property aerodrome_code_icao --include-property ourairports_id
 ```
 
-Tiles cover z0-z14.
+Tiles cover z0-z11.

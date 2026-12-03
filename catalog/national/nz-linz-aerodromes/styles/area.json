@@ -93,6 +93,87 @@
       ]
     },
     {
+      "id": "area-dot",
+      "type": "circle",
+      "source": "nz-linz-aerodromes",
+      "source-layer": "nz-linz-aerodromes",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "#fff5eb",
+          25,
+          "#fde0c5",
+          75,
+          "#facba6",
+          150,
+          "#f59e72",
+          400,
+          "#c0303f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "rgba(20,20,20,0.6)",
+          25,
+          "rgba(20,20,20,0.6)",
+          75,
+          "rgba(20,20,20,0.6)",
+          150,
+          "rgba(20,20,20,0.6)",
+          400,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "get",
+          "feature_type"
+        ],
+        "airport"
+      ]
+    },
+    {
       "id": "helipads",
       "type": "circle",
       "source": "nz-linz-aerodromes",

@@ -84,7 +84,7 @@ Edit OpenStreetMap through each row's `osm_url`. The runway tagging page is
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`osm-airfield-features.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-airfield-features/osm-airfield-features.parquet) | 75.8 MB |
-| PMTiles | [`osm-airfield-features.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-airfield-features/osm-airfield-features.pmtiles) | 119.1 MB |
+| PMTiles | [`osm-airfield-features.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-airfield-features/osm-airfield-features.pmtiles) | 131.5 MB |
 
 Row count: 527,293 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

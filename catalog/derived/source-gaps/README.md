@@ -32,16 +32,16 @@ By source (a candidate found in several sources counts once per source):
 | au-wa-airstrips | 35 |
 | nz-linz-aerodromes | 23 |
 | ar-anac-airports | 11 |
-| ch-foca-aerodromes | 7 |
 | natural-earth-airports | 7 |
+| ch-foca-aerodromes | 7 |
 
 **Not in OpenStreetMap.** Open OurAirports airports (large, medium, small, seaplane base, heliport) that
 no OSM aerodrome links to and no OSM runway, taxiway or apron lies inside. By type:
 
 | OurAirports type | Rows |
 |---|---:|
-| heliport | 22,341 |
-| small_airport | 11,776 |
+| heliport | 22,339 |
+| small_airport | 11,778 |
 | seaplane_base | 438 |
 | medium_airport | 50 |
 | large_airport | 4 |
@@ -61,7 +61,7 @@ Top countries:
 | VE | 553 |
 | PH | 488 |
 
-Gaps that carry an ICAO or IATA code: not in OurAirports 3,140, not in OpenStreetMap 2,344.
+Gaps that carry an ICAO or IATA code: not in OpenStreetMap 2,344, not in OurAirports 3,140.
 
 ## Using it to improve the sources
 
@@ -90,7 +90,7 @@ Wikidata (CC0) and Natural Earth (public domain) where those collections are bui
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`source-gaps.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet) | 3.0 MB |
-| PMTiles | [`source-gaps.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.pmtiles) | 13.5 MB |
+| PMTiles | [`source-gaps.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.pmtiles) | 26.1 MB |
 
 Row count: 52,143 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

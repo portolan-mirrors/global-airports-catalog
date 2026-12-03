@@ -62,7 +62,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:38:34Z",
+  "updated": "2026-12-02T21:43:42Z",
   "table:row_count": 176,
   "table:columns": [
     {
@@ -196,8 +196,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 169073,
-      "file:checksum": "12202886106ea121f6b12f755a47ff8163a044ca8071e8029add0a84763bd6405ae9",
+      "file:size": 173237,
+      "file:checksum": "12208cff811b41fa869a0ec5d7990c124fbaadc46ba9277f61c3264e9ef34594732d",
       "pmtiles:layers": [
         "au-wa-airstrips"
       ]
@@ -265,8 +265,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 45665,
-      "file:checksum": "1220744d4fb2e86d9a81c5955a6ac36b9a81eecf873c6eb6c36ca368e7acd4736c69"
+      "file:size": 44891,
+      "file:checksum": "1220683cb6223c02695c45f7c9fe54471ef8ef976d0fbd9fa897482959326f1de906"
     },
     "source-arcgis-query": {
       "href": "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Transport/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultRecordCount=2000",

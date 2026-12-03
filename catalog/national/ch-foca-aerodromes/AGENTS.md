@@ -55,5 +55,5 @@ column names, reprojects to EPSG:4326, joins OurAirports (`tools/eunat.py: match
 `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles ch-foca-aerodromes.parquet ch-foca-aerodromes.pmtiles --layer-name ch-foca-aerodromes --max-zoom 10 --name "FOCA civil and military aerodromes" --description "Swiss aerodromes and heliports from FOCA (BAZL)" --attribution "Federal Office of Civil Aviation FOCA (BAZL), Civil and military aerodromes" --spill-dir <tmp dir> --memory-limit 1500MB -f --no-density-drop --point-thinning 1 --min-zoom 0 --include-property icao --include-property name --include-property type_e --include-property type_class --include-property runway_surface --include-property access --include-property canton --include-property location --include-property elevation --include-property ourairports_id --include-property ourairports_match
 ```

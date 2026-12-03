@@ -69,7 +69,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:35:47Z",
+  "updated": "2026-12-02T23:41:22Z",
   "table:row_count": 52487,
   "table:columns": [
     {
@@ -266,8 +266,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 17321675,
-      "file:checksum": "1220b52dc426ec763e662e560e8031a45113576438219dffd3352f3ce66518c36466",
+      "file:size": 17321736,
+      "file:checksum": "1220007400260944b847218199221a24bb3638df131d2d8dc65a3856cf6f9b6a853e",
       "table:primary_geometry": "geometry",
       "table:row_count": 52487
     },
@@ -278,8 +278,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 48927506,
-      "file:checksum": "1220be4ec11fa6e78581b9318878345f5b412b3d78411a81d5c7c9276740f098137b",
+      "file:size": 67112617,
+      "file:checksum": "1220fe1a849bfee8d124bb46537ff96fc464de63a82d2e742bf45cf54b452eb444d1",
       "pmtiles:layers": [
         "osm-aerodromes"
       ]
@@ -358,8 +358,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 202425,
-      "file:checksum": "1220a9ebd953945b842aded7aa7fbbf446f9b1e86c7c6dfedd659176ab9a8b6b8573"
+      "file:size": 185183,
+      "file:checksum": "1220960ac452c32e21056499c2e1ed0f6dc2b88a1c86788e5b095cb93b302f04761e"
     },
     "source-overture-infrastructure": {
       "href": "https://docs.overturemaps.org/getting-data/",

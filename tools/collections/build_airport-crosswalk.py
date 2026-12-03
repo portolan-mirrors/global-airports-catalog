@@ -376,7 +376,8 @@ def sources_table(info):
 def docs(info, fx, fg, tx, tg):
     xurl, gurl = f"{PUBLIC_BASE}/{coll_path(XW)}/{XW}.parquet", f"{PUBLIC_BASE}/{coll_path(GAPS)}/{GAPS}.parquet"
     xdesc = (
-        f"One row per real-world airport across every source in this catalog: {fx['by_kind'].get('OurAirports airport', 0):,} "
+        "The one global list in this catalog, and the place to start. "
+        f"One row per real-world airport across every source: {fx['by_kind'].get('OurAirports airport', 0):,} "
         f"OurAirports airports, each with the records that other sources hold for it, plus "
         f"{fx['by_kind'].get('candidate (not in OurAirports)', 0):,} candidate airports that other sources have and "
         "OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA "
@@ -668,7 +669,9 @@ def main() -> int:
         ("bbox", "struct", "Derived. GeoParquet 1.1 bounding-box covering column."),
     ]
     for cid, title, desc, f, cols, styles, rd, ag in [
-        (XW, "Airport crosswalk across all sources", xdesc, fx, xcols, XW_STYLES, xreadme, xagents),
+        # The title names the airports, not the join: the root catalog features this collection as
+        # the one global list, and a reader who wants every airport should recognise it as that.
+        (XW, "Every airport, every source: one row each", xdesc, fx, xcols, XW_STYLES, xreadme, xagents),
         (GAPS, "Source gaps: airports missing from OurAirports or OpenStreetMap", gdesc, fg, gcols, GAP_STYLES, greadme, gagents),
     ]:
         for attempt in range(2):

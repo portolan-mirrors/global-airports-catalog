@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:35:45Z",
+  "updated": "2026-12-02T21:40:34Z",
   "table:row_count": 30403,
   "table:columns": [
     {
@@ -155,8 +155,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 904584,
-      "file:checksum": "12205118abb16fe75e0a0a848aaa7cbf38ec7fd52ff278da58ed4cee962e1f69669c",
+      "file:size": 905298,
+      "file:checksum": "122014ee89811d7bff88f9a5711e96eb79231825ba715080720dcb11ca3ec2b7182a",
       "table:primary_geometry": "geometry",
       "table:row_count": 30403
     },
@@ -167,8 +167,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 9121185,
-      "file:checksum": "1220dd4c68d3033f55f1aaf26e7eae937f35b4f3bfa2ffb440da2d0cbfbf4899b1d5",
+      "file:size": 9128170,
+      "file:checksum": "1220b9f6857a073341bf493c77fe8046ffdcb87f422010ea56f6656f7721af908c0f",
       "pmtiles:layers": [
         "frequencies"
       ]
@@ -247,8 +247,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 171197,
-      "file:checksum": "1220e1c7742c044728d1b27ff444d64ef4c9b16b1a82ebf7e60bf01d920988f81346"
+      "file:size": 166980,
+      "file:checksum": "122050381fb665a08787b09da16aeb9c5deec7e102ab90116fa4ff203d2cf0bf9afe"
     },
     "source-frequencies-csv": {
       "href": "https://davidmegginson.github.io/ourairports-data/airport-frequencies.csv",

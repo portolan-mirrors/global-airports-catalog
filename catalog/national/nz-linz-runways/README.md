@@ -40,8 +40,8 @@ this file writes `surface_class` as 'not sealed' and not as 'grass'. `status` re
 | [52268](https://data.linz.govt.nz/layer/52268) | Cook Islands Runway Polygons (Topo, 1:25k, Zone4) | 8 |
 | [50103](https://data.linz.govt.nz/layer/50103) | NZ Chatham Island Runway Polygons (Topo, 1:50k) | 3 |
 | [51168](https://data.linz.govt.nz/layer/51168) | NZ Ross Dependency Runway Polygons (ANT, 1:50k) | 3 |
-| [52211](https://data.linz.govt.nz/layer/52211) | Cook Islands Runway Polygons (Topo, 1:50k, Zone4) | 1 |
 | [52190](https://data.linz.govt.nz/layer/52190) | Niue Runway Polygons (Topo, 1:50k) | 1 |
+| [52211](https://data.linz.govt.nz/layer/52211) | Cook Islands Runway Polygons (Topo, 1:50k, Zone4) | 1 |
 | [50914](https://data.linz.govt.nz/layer/50914) | NZ Kermadec Is Runway Polygons (Topo, 1:25k) | 1 |
 | [52302](https://data.linz.govt.nz/layer/52302) | Cook Islands Runway Polygons (Topo, 1:25k, Zone3) | 1 |
 
@@ -51,8 +51,8 @@ this file writes `surface_class` as 'not sealed' and not as 'grass'. `status` re
 | Cook Islands | 10 | 1,618 |
 | Ross Dependency | 3 | 3,411 |
 | Chatham Islands | 3 | 1,275 |
-| Niue | 1 | 2,335 |
 | Kermadec Islands | 1 | 435 |
+| Niue | 1 | 2,335 |
 
 ## Link to the airport outlines
 
@@ -104,7 +104,7 @@ Report errors to LINZ, the producer, through the [LINZ Data Service](https://dat
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`nz-linz-runways.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-runways/nz-linz-runways.parquet) | 0.5 MB |
-| PMTiles | [`nz-linz-runways.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-runways/nz-linz-runways.pmtiles) | 0.6 MB |
+| PMTiles | [`nz-linz-runways.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/nz-linz-runways/nz-linz-runways.pmtiles) | 1.3 MB |
 
 Row count: 3,057 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

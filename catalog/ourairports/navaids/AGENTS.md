@@ -102,7 +102,7 @@ associated airport on `ident`, renames `usageType` to `usage_type`, derives the 
 `ST_Point(longitude_deg, latitude_deg)`, then runs `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles navaids.parquet navaids.pmtiles --layer-name navaids --max-zoom 10 --name "OurAirports navaids" --description "Radio navigation aids (NDB, VOR, DME, TACAN and combinations) listed by OurAirports" --attribution "OurAirports (public domain)" --spill-dir <tmp dir> --memory-limit 1500MB -f --no-density-drop --point-thinning 1 --class-rank type:VOR-DME=7,VORTAC=6,VOR=5,TACAN=4,DME=3,NDB-DME=2,NDB=1 --entry-zoom type_rank:7=0,6=0,5=2,4=3 --feature-order type_rank:asc --min-zoom 0 --include-property id --include-property ident --include-property name --include-property type --include-property iso_country --include-property usage_type --include-property power --include-property frequency_khz --include-property frequency_mhz --include-property elevation_ft --include-property magnetic_variation_deg --include-property associated_airport --include-property airport_name --include-property airport_association --include-property dme_data --include-property type_rank
 ```
 
 Tiles cover z0-z10. VOR-DME and VORTAC enter at z0, VOR and TACAN at z2 and z3; DMEs and NDBs are thinned at low zooms and complete at the highest.

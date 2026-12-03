@@ -74,7 +74,7 @@ this catalog on its next rebuild. Do not file data corrections against this mirr
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`airports.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/airports.parquet) | 6.3 MB |
-| PMTiles | [`airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/airports.pmtiles) | 30.5 MB |
+| PMTiles | [`airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/airports.pmtiles) | 62.0 MB |
 
 Row count: 86,416 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

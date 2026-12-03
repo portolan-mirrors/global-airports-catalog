@@ -75,7 +75,7 @@ and the Z coordinate, computes area and a representative point on a local projec
 --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles fr-ign-aerodromes.parquet fr-ign-aerodromes.pmtiles --layer-name fr-ign-aerodromes --max-zoom auto:14 --name "IGN BD TOPO aerodromes" --description "Aerodrome, heliport, altiport and seaplane-base polygons of France from IGN BD TOPO V3" --attribution "IGN – BD TOPO® (Licence Ouverte 2.0)" --spill-dir <tmp dir> --memory-limit 1500MB -f --collapse --polygon-visibility 0 --include-property cleabs --include-property toponyme --include-property categorie --include-property nature --include-property usage --include-property etat_de_l_objet --include-property fictif --include-property outline_kind --include-property code_icao --include-property code_iata --include-property code_class --include-property altitude --include-property area_ha --include-property ourairports_id --include-property ourairports_match --include-property ourairports_ident
 ```
 
 Tiles cover z0-z14; tylertoo replaces polygons too small to see by placeholder squares at coarse zooms.

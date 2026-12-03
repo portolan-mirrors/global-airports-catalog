@@ -48,6 +48,16 @@ maintainer, same gates), generalised for many sources and licenses.
 3. `tools/sources.json`: the registry. Groups (subcatalogs) and one entry per
    collection with its producer, license, attribution and source URLs.
 
+### One entry point
+
+A reader who wants "the airports layer" must not have to judge 24 collections.
+The registry's `featured` list names the collections the root points at, with
+the reason to pick each one. `tools/make_catalog.py` puts them in the root
+description, in a `Which collection do I want?` table in the root README, and
+in a `related` link each. A `child` link cannot do this job: it is structural,
+so its target must sit directly under the object that holds it
+(rashid `PTL-LNK-006`).
+
 ### Catalog shape: subcatalogs by source and license
 
 Groups are `ourairports`, `openstreetmap`, `national`, `reference` and
@@ -87,6 +97,13 @@ Every file under `catalog/` is generated:
   (`tests/test_styles.py`).
 - Tiles with tylertoo, never tippecanoe (maintainer decision inherited from
   the sibling catalogs). Record the command in the collection's AGENTS.md.
+- Low-zoom density is set once, in `aircommon.TILING_DEFAULTS`, and
+  `aircommon.tylertoo` adds the flags that match what the GeoParquet holds.
+  Points turn the density budget off. Polygons collapse to a point at the
+  zooms that cannot hold them, and `eunat.poly_layers` adds the circle layer
+  that draws it. A builder that passes one of the listed override flags keeps
+  its own choice. Do not tune thinning in a single builder: a reader compares
+  collections, so they must thin alike.
 
 ### Adding a collection
 

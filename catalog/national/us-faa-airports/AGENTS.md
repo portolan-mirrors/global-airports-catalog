@@ -109,7 +109,7 @@ joins the NPIAS and enplanement workbooks and the OurAirports snapshot, writes p
 Tiles:
 
 ```
-(skipped)
+tylertoo tiles us-faa-airports.parquet us-faa-airports.pmtiles --layer-name us-faa-airports --max-zoom 11 --name "FAA airports and landing facilities" --description "Every landing facility in the FAA NASR airport file: airports, heliports, seaplane bases, gliderports, ultralight parks and balloonports" --attribution "FAA NASR (public domain)" --spill-dir <tmp dir> --memory-limit 1500MB -f --no-density-drop --point-thinning 1 --entry-zoom tile_rank:7=0,6=0,5=2,4=3,3=5,2=6 --feature-order tile_rank:asc --min-zoom 0 --include-property site_no --include-property site_type_code --include-property arpt_id --include-property icao_id --include-property arpt_name --include-property city --include-property state_code --include-property ownership_type_code --include-property facility_use_code --include-property arpt_status --include-property elev --include-property twr_type_code --include-property far_139_certificate --include-property far_139_class --include-property far_139_type_code --include-property npias_category --include-property npias_hub --include-property npias_role --include-property cy2025_enplanements --include-property ourairports_id --include-property tile_rank --include-property in_npias_list
 ```
 
 Tiles cover z0-z11. Large and medium hubs enter at z0, small hubs at z2, nonhub primaries at z3, other NPIAS airports at z5

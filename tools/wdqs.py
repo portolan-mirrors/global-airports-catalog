@@ -35,6 +35,29 @@ def _curl(query: str, dest: Path) -> tuple[int, str]:
     return code, ra.group(1) if ra else ""
 
 
+def _bad_row(body: bytes, want: list[str] | None) -> str | None:
+    """None if every CSV row holds one field per column, else what is wrong with the body.
+
+    The Wikidata Query Service streams the CSV as it reads, so a query that fails part way
+    through leaves a complete HTTP 200 with an incomplete body.
+    """
+    import csv
+    import io
+
+    if not body.endswith(b"\n"):
+        return "body ends inside a row"
+    reader = csv.reader(io.StringIO(body.decode("utf-8", errors="replace")))
+    try:
+        header = next(reader)
+    except StopIteration:
+        return "no header"
+    n = len(want) if want else len(header)
+    for row_number, row in enumerate(reader, start=2):
+        if len(row) != n:
+            return f"line {row_number} holds {len(row)} of {n} fields"
+    return None
+
+
 def run_query(name: str, query: str, outdir: Path, manifest: dict, force: bool = False) -> Path:
     """Run one SPARQL query to outdir/<name>.csv unless cached; record it in `manifest`."""
     outdir.mkdir(parents=True, exist_ok=True)
@@ -50,11 +73,20 @@ def run_query(name: str, query: str, outdir: Path, manifest: dict, force: bool =
         code, extra = _curl(query, dest)
         part = Path(str(dest) + ".part")
         if code == 200 and part.exists() and part.stat().st_size > 0:
-            first = part.read_text(errors="replace").split("\n", 1)[0].strip()
+            body = part.read_bytes()
+            first = body.decode(errors="replace").split("\n", 1)[0].strip()
             m = re.match(r"(?is)\s*select\s+(?:distinct\s+)?((?:\?\w+\s*)+)\s*where", query)
             want = re.findall(r"\?(\w+)", m.group(1)) if m else None
             if want is not None and first.split(",") != want:
                 code = 599  # not the CSV we asked for (an error body such as 'upstream request timeout')
+            elif (bad := _bad_row(body, want)) is not None:
+                # The endpoint answers 200 and then fails: it closes the connection inside a
+                # row, or writes its own error dump ("SPARQL-QUERY: queryStr=...
+                # TimeoutException") into the body it already started. The response carries no
+                # Content-Length, so curl reports success. A cached broken body stops the next
+                # build with a DuckDB CSV error, so treat it as a failed attempt.
+                code = 598
+                extra = bad
             else:
                 part.rename(dest)
                 rows = sum(1 for _ in dest.open("rb")) - 1

@@ -80,13 +80,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-02T00:00:00Z",
-          "2026-12-02T00:00:00Z"
+          "2026-12-03T00:00:00Z",
+          "2026-12-03T00:00:00Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-02T20:38:00Z",
+  "updated": "2026-12-03T00:16:55Z",
   "table:row_count": 52143,
   "table:columns": [
     {
@@ -183,8 +183,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 3043197,
-      "file:checksum": "122043d66cd4cf9edbf8eb03ff94c6909a033c2c836b8bee13f1e7c706443a3f8311",
+      "file:size": 3043172,
+      "file:checksum": "1220077876c72042b95d7b1b335453f69666beecf1c69392f4f3888f0f5d94e2ba7d",
       "table:primary_geometry": "geometry",
       "table:row_count": 52143
     },
@@ -195,8 +195,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 13476702,
-      "file:checksum": "1220dfd68c4abf1ed69922bebec4e17cd47704f31877cbcd005de9eeac710dddae0d",
+      "file:size": 26051312,
+      "file:checksum": "12201bc99bdd0d43cd102fec399b35feec29ee9db5e3eb7e5ceb36a31c4a2b023987",
       "pmtiles:layers": [
         "source-gaps"
       ]
@@ -264,8 +264,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 221892,
-      "file:checksum": "1220eea97af3f236a95c7ae5cdef66676d162ee6b435ac4dcdfd7d10c6cb643bf9e7"
+      "file:size": 221880,
+      "file:checksum": "12200c1c3d8debcc8226fb7db98d4f76ab07d6e0a199d3fd81a2450980ffa67ed255"
     }
   },
   "links": [

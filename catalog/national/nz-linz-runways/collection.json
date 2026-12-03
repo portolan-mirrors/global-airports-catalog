@@ -67,7 +67,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T20:35:39Z",
+  "updated": "2026-12-02T21:45:01Z",
   "table:row_count": 3057,
   "table:columns": [
     {
@@ -251,8 +251,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 611999,
-      "file:checksum": "12200545522a3f271d2fc16980c20763187920f034c58050e7f18e1f3dbf91b2e472",
+      "file:size": 1318190,
+      "file:checksum": "1220f2595c7b5b1cf21cb0bd45e3d2c5bd7fca3f7f24c3ac602a7794fc31082d914c",
       "pmtiles:layers": [
         "nz-linz-runways"
       ]
@@ -266,8 +266,8 @@
         "style",
         "default"
       ],
-      "file:size": 1590,
-      "file:checksum": "1220010d7d6bd8778ea4334a2b31a92357344ff3e9db832a15ae151dbe80eb4afe76"
+      "file:size": 3009,
+      "file:checksum": "1220f308614816a6c000498c7f05c3b06f9e4a08b239c977af148f79464465d30ba9"
     },
     "style-surface": {
       "href": "./styles/surface.json",
@@ -277,8 +277,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1420,
-      "file:checksum": "12201e64327416e2c86218887d2bd0cc12dd8c2b02e01ec5b8809073e3ea82ce7860"
+      "file:size": 2635,
+      "file:checksum": "12202b86252ecdbd6f780e9d93ebf7d1bdc21e0bc8c858e85624194bfbc7d260d876"
     },
     "style-status": {
       "href": "./styles/status.json",
@@ -288,8 +288,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1409,
-      "file:checksum": "12209e4cbd183dcb544737b8a7a86e27716622ad91246e97e39a75b7f28e37134f4e"
+      "file:size": 2615,
+      "file:checksum": "12204c95f7f96e90d2a2b3871c2992cca7c045adb548719dfcb87e34bdcf3d1d2f1d"
     },
     "style-length": {
       "href": "./styles/length.json",
@@ -299,8 +299,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1599,
-      "file:checksum": "12206907c58bede4b3e94b31a96e40afe4e6ca804c31295474ae6ba69c80376c8fb8"
+      "file:size": 3028,
+      "file:checksum": "1220820350d7f639981acfefe20ef8bb8ad690af74de99d9f7c2708b3b416023fb0d"
     },
     "style-ourairports-match": {
       "href": "./styles/ourairports-match.json",
@@ -310,8 +310,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1690,
-      "file:checksum": "122068560fa74a2fd6e16576a9e6b2da27f565efed384dd20db1718e95f09d20de03"
+      "file:size": 3183,
+      "file:checksum": "122060bb1ecc1cb285b28679948456cac1fe21e34d091cf3ef69ae72f7d655d8ba99"
     },
     "style-territory": {
       "href": "./styles/territory.json",
@@ -321,8 +321,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1812,
-      "file:checksum": "1220cde87fd955f7552029ecaf17e45f080261dc452358896c38ae65bec1081801f1"
+      "file:size": 3467,
+      "file:checksum": "1220c672b4b0191166c136b9f8167e65136465c3dca95fea119ccf5a845e4572e030"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

@@ -77,7 +77,7 @@ Facilities not in the workbook have null enplanements; null does not mean zero t
 ## Link to OurAirports
 
 `ourairports_id` is derived by this catalog, not published by either source. Rules, in order, per NASR facility
-against the OurAirports airports snapshot of 2026-12-02 (86,416 rows): (1) `local_code` = `arpt_id`; otherwise
+against the OurAirports airports snapshot of 2026-12-03 (86,416 rows): (1) `local_code` = `arpt_id`; otherwise
 (2) `ident` = `icao_id`; (3) `gps_code` = `icao_id`; (4) `ident` = `arpt_id`; every rule only where the two points are
 within 1 degree in both axes. The gate removes 90 facilities whose `local_code` matches an OurAirports row that lies farther away (probably a reused code, not the same place) and which no other rule rescues. Where several OurAirports rows qualify, the lowest rule, then a row that is not `closed`,
 then the nearest point wins.
@@ -126,7 +126,7 @@ should not be treated as FAA-authored authoritative data.
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`us-faa-airports.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-airports/us-faa-airports.parquet) | 1.5 MB |
-| PMTiles | [`us-faa-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-airports/us-faa-airports.pmtiles) | 9.6 MB |
+| PMTiles | [`us-faa-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/us-faa-airports/us-faa-airports.pmtiles) | 18.2 MB |
 
 Row count: 19,451 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

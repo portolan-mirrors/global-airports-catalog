@@ -79,6 +79,83 @@
           2.4
         ]
       }
+    },
+    {
+      "id": "length-dot",
+      "type": "circle",
+      "source": "nz-linz-runways",
+      "source-layer": "nz-linz-runways",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "length_m"
+          ],
+          "#fff5eb",
+          400,
+          "#fde0c5",
+          700,
+          "#facba6",
+          1000,
+          "#f59e72",
+          1800,
+          "#e8604b",
+          2500,
+          "#c0303f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "length_m"
+          ],
+          "rgba(20,20,20,0.6)",
+          400,
+          "rgba(20,20,20,0.6)",
+          700,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(20,20,20,0.6)",
+          1800,
+          "rgba(20,20,20,0.6)",
+          2500,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
     }
   ]
 }

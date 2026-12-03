@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:27:43Z",
+  "updated": "2026-12-02T21:40:27Z",
   "table:row_count": 49928,
   "table:columns": [
     {
@@ -251,7 +251,7 @@
         "data"
       ],
       "file:size": 3034723,
-      "file:checksum": "12201e7d9f8ba14a3720d6dfce949d2aa777ef01b620074b72591db6367d7d286e8f",
+      "file:checksum": "12204607b822a67fc6ad54b9a5647d461f63385dddce9e1469f4b51ebd40a3785b6a",
       "table:primary_geometry": "geometry",
       "table:row_count": 49928
     },
@@ -353,8 +353,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 27003,
-      "file:checksum": "1220aa4a3687687ce7e4571eecef155af47f8e19542998313db4da5643760508ef47"
+      "file:size": 26248,
+      "file:checksum": "12204561f5e89df581caab65d305b60e1fa4075e2900f13d6105db7d485078d037ac"
     },
     "source-runways-csv": {
       "href": "https://davidmegginson.github.io/ourairports-data/runways.csv",

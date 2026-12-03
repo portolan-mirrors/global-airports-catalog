@@ -124,7 +124,7 @@ never compared); then the nearest unclaimed OurAirports point within 1 km; then 
 | nearest within 3 km with a shared name word | 10 |
 
 Matched pairs lie a median 0.209 km apart (95th percentile 1.39 km); 4 pairs are
-more than 5 km apart. The 80 unmatched rows (airstrip 30, helipad 20, water aerodrome 15, seaplane anchorage 6, heliport 6, None 1, hospital heliport 1, airport 1) are sites OurAirports lacks, or
+more than 5 km apart. The 80 unmatched rows (airstrip 30, helipad 20, water aerodrome 15, heliport 6, seaplane anchorage 6, hospital heliport 1, None 1, airport 1) are sites OurAirports lacks, or
 holds at another position.
 
 ## Columns left out
@@ -152,7 +152,7 @@ catalogue's record was last modified 2025-08-21.
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`ca-bc-airports.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ca-bc-airports/ca-bc-airports.parquet) | 0.1 MB |
-| PMTiles | [`ca-bc-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ca-bc-airports/ca-bc-airports.pmtiles) | 0.4 MB |
+| PMTiles | [`ca-bc-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ca-bc-airports/ca-bc-airports.pmtiles) | 0.5 MB |
 
 Row count: 451 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

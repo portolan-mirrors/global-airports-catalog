@@ -36,7 +36,7 @@ collection under its group. A collection id is its path from the root, for examp
 | `reference/wikidata-airports` | Wikidata airports | CC0-1.0 | 38,735 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/wikidata-airports.parquet` |
 | `reference/passenger-traffic` | Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE) | other | 44,109 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.parquet` |
 | `derived/airport-access` | Distance to the nearest airport (H3 grid) | other | 590,432 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/airport-access.parquet` |
-| `derived/airport-crosswalk` | Airport crosswalk across all sources | ODbL-1.0 | 103,950 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet` |
+| `derived/airport-crosswalk` | Every airport, every source: one row each | ODbL-1.0 | 103,950 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet` |
 | `derived/source-gaps` | Source gaps: airports missing from OurAirports or OpenStreetMap | ODbL-1.0 | 52,143 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet` |
 
 ## How to read it

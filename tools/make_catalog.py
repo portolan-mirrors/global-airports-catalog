@@ -37,6 +37,11 @@ DESCRIPTION = (
     "[agent guide](AGENTS.md) before you query."
 )
 
+# The root catalog and the root README both open with this, so a reader who wants one airports
+# layer does not have to judge 24 collections first. The collections and the reasons come from
+# the registry's `featured` list.
+START_HEADING = "Which collection do I want?"
+
 
 def main() -> int:
     reg = registry()
@@ -145,11 +150,23 @@ nested collection: `{coll_path(members[0]['id'])}`, not `{members[0]['id']}`.
          "title": "OurAirports open data (the catalog's spine)"},
         *navigation_links("catalog.json", TITLE),
     ]
+    featured = [f for f in reg.get("featured", []) if f["id"] in colls]
+    # The featured collections get a `related` link each, not a `child` link. A `child` link is
+    # structural: the Portolan spec requires its target to sit directly under the object that
+    # holds the link (rashid PTL-LNK-006), and these two collections live in their group
+    # subcatalogs. The root description and the root README name them instead.
+    for f in featured:
+        links.append({"rel": "related", "href": f"./{coll_path(f['id'])}/collection.json",
+                      "type": "application/json",
+                      "title": f"Start here: {colls[f['id']]['title']}"})
     for g in live:
         links.append({"rel": "child", "href": f"./{g['slug']}/catalog.json",
                       "type": "application/json", "title": g["title"]})
+    description = f"{DESCRIPTION}\n\n### {START_HEADING}\n\n" + "\n\n".join(
+        f"- **[{colls[f['id']]['title']}]({browser_url(coll_path(f['id']) + '/collection.json')})** "
+        f"(`{coll_path(f['id'])}`): {f['when']}" for f in featured) if featured else DESCRIPTION
     cat = {"type": "Catalog", "stac_version": "1.1.0", "stac_extensions": [PORTOLAN_SCHEMA],
-           "id": "global-airports-catalog", "title": TITLE, "description": DESCRIPTION,
+           "id": "global-airports-catalog", "title": TITLE, "description": description,
            "updated": updated, "links": links}
     (CATALOG / "catalog.json").write_text(json.dumps(cat, indent=2, ensure_ascii=False) + "\n")
 
@@ -163,6 +180,10 @@ nested collection: `{coll_path(members[0]['id'])}`, not `{members[0]['id']}`.
             f"[README]({coll_path(t['id'])}/README.md) · [agent guide]({coll_path(t['id'])}/AGENTS.md) |"
             for t in by_group[g["slug"]])
         for g in live)
+    start_rows = ("| Collection | License | Rows | Use it for |\n|---|---|---:|---|\n" + "\n".join(
+        f"| [{colls[f['id']]['title']}]({browser_url(coll_path(f['id']) + '/collection.json')})"
+        f"<br>`{coll_path(f['id'])}` | {lic(f['id'])} | {colls[f['id']]['table:row_count']:,} | "
+        f"{f['when'][0].upper() + f['when'][1:]} |" for f in featured)) if featured else ""
     assessed = reg.get("assessed_sources", [])
     assessed_rows = "\n".join(
         f"| [{a['name']}]({a['url']}) | {a['verdict']} | {a['reason']} |" for a in assessed)
@@ -173,6 +194,13 @@ nested collection: `{coll_path(members[0]['id'])}`, not `{members[0]['id']}`.
 {DESCRIPTION}
 
 {len(colls)} collections, {total_rows:,} rows, in {len(live)} groups.
+
+## {START_HEADING}
+
+{start_rows}
+
+Every other collection answers a narrower question: one country's official register,
+one OpenStreetMap geometry type, one derived view. The table below lists them all.
 
 ## Collections
 

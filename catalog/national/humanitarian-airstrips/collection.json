@@ -160,7 +160,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:39:39Z",
+  "updated": "2026-12-02T21:44:45Z",
   "table:row_count": 3208,
   "table:columns": [
     {
@@ -328,7 +328,7 @@
         "data"
       ],
       "file:size": 202180,
-      "file:checksum": "122037b02eabd487e37cf298725b81fc8eb5b2b55bbeb460a9e71b0fd9db78700aeb",
+      "file:checksum": "122016e69666a2e7ef9e55ae8ac68c709d29960ca5048e89938eb2c6373c23a4d884",
       "table:primary_geometry": "geometry",
       "table:row_count": 3208
     },
@@ -339,8 +339,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 919692,
-      "file:checksum": "122017c1e65473d3a90133a516fec8a9e8e8fe023840da966b74f5afe9c0eec909e8",
+      "file:size": 1461302,
+      "file:checksum": "1220ba55abaaa9eb230bff09104c6fc120dd4c1b629d574ead95c3114e080edea5be",
       "pmtiles:layers": [
         "humanitarian-airstrips"
       ]
@@ -419,8 +419,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 133553,
-      "file:checksum": "12205712fe5ea3aae255f677d672523e0d5f95d8cd5dac863493540c5978e8819fcb"
+      "file:size": 130777,
+      "file:checksum": "122071939c8139633da66077279868db087c95630563ffd8709378943e0eaa4e105d"
     },
     "source-papua-new-guinea-airports-geojson": {
       "href": "https://data.humdata.org/dataset/bcff2af7-72cc-473d-8dbf-be28501287c1/resource/b2380bee-3718-4ade-9dfc-e119517a4bbb/download/maf_png_rural_airstrip_status_20222.geojson",

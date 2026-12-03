@@ -83,6 +83,87 @@
           1.4
         ]
       }
+    },
+    {
+      "id": "area-dot",
+      "type": "circle",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "#fff5eb",
+          0.01,
+          "#fde0c5",
+          1,
+          "#facba6",
+          10,
+          "#f59e72",
+          50,
+          "#e8604b",
+          200,
+          "#c0303f",
+          1000,
+          "#7a0c3b"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "rgba(20,20,20,0.6)",
+          0.01,
+          "rgba(20,20,20,0.6)",
+          1,
+          "rgba(20,20,20,0.6)",
+          10,
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          200,
+          "rgba(255,255,255,0.85)",
+          1000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
     }
   ]
 }

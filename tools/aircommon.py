@@ -232,6 +232,61 @@ def pmtiles_layers(path: Path) -> dict[str, list[str]]:
             for layer in meta.get("vector_layers", [])}
 
 
+def geometry_kinds(parquet: Path) -> set[str]:
+    """{'point'}, {'line'}, {'polygon'} or a mix, from the GeoParquet `geo` metadata.
+
+    gpio writes `geometry_types` on every file this catalog publishes. A file without it
+    returns an empty set, and the caller then adds no geometry-specific tiling flag.
+    """
+    import pyarrow.parquet as pq
+
+    md = pq.read_schema(parquet).metadata or {}
+    geo = json.loads(md.get(b"geo", b"{}") or b"{}")
+    col = (geo.get("columns") or {}).get(geo.get("primary_column", "geometry"), {})
+    out = set()
+    for g in col.get("geometry_types") or []:
+        g = g.lower()
+        if "point" in g:
+            out.add("point")
+        elif "linestring" in g:
+            out.add("line")
+        elif "polygon" in g:
+            out.add("polygon")
+    return out
+
+
+# Tiling defaults, by what the file holds. tylertoo thins coarse zooms twice over: a
+# per-level density budget, and a cell-winner grid. Both are meant for basemap layers that
+# must stay legible under labels. A catalog layer is read on its own, and a reader opening
+# the world view wants to see where the data is, so this catalog thins only as far as the
+# per-tile byte budget demands.
+#
+# - Points: turn the density budget off and shrink the thinning cell. On
+#   `ourairports/airports` this takes the z0 tile from 256 of 83,000 points to about
+#   10,700, and z2 to about 52,000, inside tylertoo's default 500 KiB compressed-tile cap.
+# - Polygons: an airfield is a few hundred metres across, which is far below one pixel at
+#   z0 (about 39 km). Such a polygon collapses to nothing and its level is dropped, so the
+#   collection shows an empty map until z3 or z4. `--collapse` draws it as a point instead
+#   at those zooms, and `eunat.poly_layers` gives every style the circle layer that draws
+#   it. The polygons themselves return as soon as a level can hold them.
+# - Lines: left alone. A 2 km runway is also sub-pixel at z0, but tylertoo has no
+#   line-to-point collapse, and lowering --line-visibility moves z0 from 1 line to 7.
+# Each entry gives the flags to add, and the flags that mean the builder decides this itself.
+# `derived/airport-access` is the one collection that opts out: it is a continuous H3 coverage,
+# it already passes `--coverage-fill --no-collapse`, and it holds 2,566 cells in the z0 tile.
+TILING_DEFAULTS = {
+    "point": {
+        "flags": ["--no-density-drop", "--point-thinning", "1"],
+        "overrides": ("--no-density-drop", "--point-thinning", "--drop-rate", "--verbatim"),
+    },
+    "polygon": {
+        "flags": ["--collapse", "--polygon-visibility", "0"],
+        "overrides": ("--collapse", "--no-collapse", "--collapse-square", "--polygon-visibility",
+                      "--representation", "--coverage-fill", "--verbatim"),
+    },
+}
+
+
 def tylertoo(parquet: Path, pmtiles: Path, *, layer: str, name: str, description: str,
              attribution: str, include: list[str], extra: list[str] | None = None,
              max_zoom: str = "auto:12", memory: str = "1500MB") -> dict:
@@ -242,7 +297,12 @@ def tylertoo(parquet: Path, pmtiles: Path, *, layer: str, name: str, description
     cmd = [BIN / "tylertoo", "tiles", parquet, pmtiles, "--layer-name", layer,
            "--max-zoom", max_zoom, "--name", name, "--description", description,
            "--attribution", attribution, "--spill-dir", spill, "--memory-limit", memory, "-f"]
-    cmd += extra or []
+    extra = list(extra or [])
+    kinds = geometry_kinds(parquet)
+    for kind, spec in TILING_DEFAULTS.items():
+        if kind in kinds and not any(f in extra for f in spec["overrides"]):
+            cmd += spec["flags"]
+    cmd += extra
     for p in include:
         cmd += ["--include-property", p]
     run(cmd)

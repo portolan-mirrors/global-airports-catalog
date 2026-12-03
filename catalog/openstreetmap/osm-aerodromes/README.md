@@ -103,7 +103,7 @@ Fixes reach Overture within a monthly release or two, and this catalog on its ne
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`osm-aerodromes.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-aerodromes/osm-aerodromes.parquet) | 17.3 MB |
-| PMTiles | [`osm-aerodromes.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-aerodromes/osm-aerodromes.pmtiles) | 48.9 MB |
+| PMTiles | [`osm-aerodromes.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/openstreetmap/osm-aerodromes/osm-aerodromes.pmtiles) | 67.1 MB |
 
 Row count: 52,487 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

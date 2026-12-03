@@ -17,7 +17,7 @@ One row per OurAirports frequency record: a frequency, its type text and a descr
 airport share it: the 11,227 airports give 11,225 distinct points. An airport has a median of
 2 rows and at most 31, so on a map the points are stacked and only the top row of each pile shows. The styles draw the
 tower row last, then ground, approach/departure and so on (`group_rank`); click through or use the GeoParquet to see all rows of an airport.
-Distinct frequencies in the tiles: 30,401 at z10, 5,573 at z8, 1,064 at z6 (of 30,403 rows); lower zooms thin the piles, and the finest zoom holds all or nearly all rows.
+Distinct frequencies in the tiles: 30,401 at z10, 5,599 at z8, 1,061 at z6 (of 30,403 rows); lower zooms thin the piles, and the finest zoom holds all or nearly all rows.
 
 | Airport type | Frequency rows |
 |---|---:|

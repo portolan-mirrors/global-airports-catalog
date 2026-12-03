@@ -1,6 +1,17 @@
 {
   "_comment": "One entry per collection. 'group' is the subcatalog. Every per-source fact the generated metadata states (providers, license, attribution, citation, source page) lives here and nowhere else. 'built': true means a builder exists at tools/collections/build_<id>.py and the collection is published. See docs/HANDOFF.md for the planned entries that are not built yet.",
   "_groups_comment": "Subcatalogs are split by source and license, not by theme, so that a reader never mixes a public-domain table with a share-alike one by accident. The derived group says per collection which licenses its inputs carry.",
+  "_featured_comment": "The collections the root catalog points a new reader at, in order. make_catalog.py links each one as a child of the root catalog, names it in the root description, and lists it in the 'Start here' table of the root README. `when` states the reason to pick it over the other.",
+  "featured": [
+    {
+      "id": "airport-crosswalk",
+      "when": "one list of every airport the catalog knows of, each with its codes and its record in each source. Share-alike ODbL, because OpenStreetMap is an input."
+    },
+    {
+      "id": "airports",
+      "when": "one source in the public domain, with the elevation, runway and scheduled-service attributes on every row."
+    }
+  ],
   "groups": [
     {
       "slug": "ourairports",

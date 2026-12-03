@@ -22,8 +22,8 @@ reflect the latest operational data.' For operations use the AIP.
 | Aerodrome, available for public use | 12 |
 | Military; Paved runway | 4 |
 | Civil and military, joint; Paved runway | 3 |
-| Civil and military, joint, available for public use | 1 |
 | Wateraerodrome; Unpaved runway | 1 |
+| Civil and military, joint, available for public use | 1 |
 
 `type_class`, `runway_surface` and `access` are derived by this catalog by splitting and matching the English `type_e` text; FOCA documents no code
 list or data dictionary, so these readings are of the wording only. The layer has no elevation unit documented: the

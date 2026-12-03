@@ -62,7 +62,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:38:23Z",
+  "updated": "2026-12-02T21:43:36Z",
   "table:row_count": 693,
   "table:columns": [
     {
@@ -246,8 +246,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 384865,
-      "file:checksum": "1220fee3466ca15ed6b0de4ee11dc453a81102c4586de0fb8156a453de680c659737",
+      "file:size": 559772,
+      "file:checksum": "1220017c3e737c4c1b12f5c8f8478b943d638b1393ec594114b5fb7ecc090aa3bdc3",
       "pmtiles:layers": [
         "ar-anac-airports"
       ]
@@ -359,8 +359,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 79795,
-      "file:checksum": "1220679970f542a6a58236e133c7b6663fe1f20b40c56437e45bb4a0104c5efdf52e"
+      "file:size": 78905,
+      "file:checksum": "1220a6a20fd04cd2542562bf2caf7178b75d4cb7f11e9fdd889d613f7c7f0f7fbaac"
     },
     "source-csv": {
       "href": "https://datos.transporte.gob.ar/dataset/62b3fe5f-ffe6-4d8f-9d59-bfabe75d1ee8/resource/eb54e49e-9a5a-4614-91f4-526c650d0105/download/aeropuertos_detalle.csv",

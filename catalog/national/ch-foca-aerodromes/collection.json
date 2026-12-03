@@ -62,7 +62,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:43:02Z",
+  "updated": "2026-12-02T21:43:52Z",
   "table:row_count": 87,
   "table:columns": [
     {
@@ -194,8 +194,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 15530,
-      "file:checksum": "122030d42921f17fbea210568c3f7627f95df92ea6e3d1e4999a8324a58d46afe0c4",
+      "file:size": 15535,
+      "file:checksum": "122058813b890886477613841624fd210af0762125368956dd33ee3b5fb0ce79329d",
       "table:primary_geometry": "geometry",
       "table:row_count": 87
     },
@@ -206,8 +206,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 77415,
-      "file:checksum": "1220cb511593e6b274632b54b2392b5118406ef2fe586068293d4dc3ebab76a10572",
+      "file:size": 83735,
+      "file:checksum": "1220c63dff481de21fc3d3b4a089c73d014b42230022cb674c78ce12bfc3f1283518",
       "pmtiles:layers": [
         "ch-foca-aerodromes"
       ]
@@ -275,8 +275,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 25079,
-      "file:checksum": "12200486476263c4ef3b062b5367047264f18f1d4bdf04c3b9549eb7702b3756027a"
+      "file:size": 24714,
+      "file:checksum": "12206fb125966ffdca304e5ff38f9077f9e7abe4dcfd52e9c69f1c80f9d774738a13"
     },
     "source-gpkg": {
       "href": "https://data.geo.admin.ch/ch.bazl.flugplaetze-heliports/flugplaetze-heliports/flugplaetze-heliports_2056.gpkg",

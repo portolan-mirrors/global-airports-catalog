@@ -90,7 +90,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:38:43Z",
+  "updated": "2026-12-03T00:05:54Z",
   "table:row_count": 44109,
   "table:columns": [
     {
@@ -268,7 +268,7 @@
         "data"
       ],
       "file:size": 929920,
-      "file:checksum": "12200fcee61a16611770f94cc3dd297a49aac2017faa6b7ca0a4c63dd3b30b3feb2b",
+      "file:checksum": "1220bb45ba22ba308626bfba6ba70ab315d163754d75a44d7adabf5f651aff013328",
       "table:primary_geometry": "geometry",
       "table:row_count": 44109
     },
@@ -279,8 +279,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 2834951,
-      "file:checksum": "1220e75afb237db210b0604f5b2b5419532b879e5735768c1a122b9ce3242f99c872",
+      "file:size": 5225768,
+      "file:checksum": "12209ee44a1d76bf92d9a1a314590ce00b43f2ab3ca9051eb3b239be49dee5b67a1f",
       "pmtiles:layers": [
         "passenger-traffic"
       ]
@@ -370,8 +370,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 120348,
-      "file:checksum": "1220123ea7f24e8d2a9fcf875ea033809f2578e81529e1e0b700c157c56c7195f4c6"
+      "file:size": 119897,
+      "file:checksum": "1220157d390336d7059db00a7e53dcb7dc6310dd5c52fa98e097ec8294b030169476"
     },
     "source-eurostat": {
       "href": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/avia_paoa/?format=TSV&compressed=true",

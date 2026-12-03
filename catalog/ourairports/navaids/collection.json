@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:32:21Z",
+  "updated": "2026-12-02T21:40:30Z",
   "table:row_count": 11008,
   "table:columns": [
     {
@@ -237,8 +237,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 8294893,
-      "file:checksum": "12206cd93e00e85833720578c5a13ee0b78fa6e362460adc6667501cbede9c58cceb",
+      "file:size": 13937982,
+      "file:checksum": "1220e835c431f85b881ac22f4a650743bab70d156df8896a000245d29e740a7bc6a2",
       "pmtiles:layers": [
         "navaids"
       ]
@@ -328,8 +328,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 187123,
-      "file:checksum": "122059dd7a174d7659ffab023b089188de3d52f0818b9964e79c19e0d75137da24ed"
+      "file:size": 178081,
+      "file:checksum": "1220d8ca43aa1fa067eb2374b69c56f8555f00a2fbcff4611e6a977264ab3b8cbec9"
     },
     "source-navaids-csv": {
       "href": "https://davidmegginson.github.io/ourairports-data/navaids.csv",

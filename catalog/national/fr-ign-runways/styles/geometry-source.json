@@ -75,6 +75,79 @@
           1.4
         ]
       }
+    },
+    {
+      "id": "source-dot",
+      "type": "circle",
+      "source": "fr-ign-runways",
+      "source-layer": "fr-ign-runways",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "methode_d_acquisition_planimetrique"
+          ],
+          "Photogrammétrie",
+          "#2a7f62",
+          "BDTopo",
+          "#c77d2a",
+          "Orthophotographie",
+          "#6a5acd",
+          "Image satellite",
+          "#0e8fb5",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.9,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "methode_d_acquisition_planimetrique"
+          ],
+          "Photogrammétrie",
+          "rgba(255,255,255,0.85)",
+          "BDTopo",
+          "rgba(20,20,20,0.6)",
+          "Orthophotographie",
+          "rgba(255,255,255,0.85)",
+          "Image satellite",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
     }
   ]
 }

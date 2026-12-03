@@ -68,9 +68,9 @@ and the OurAirports columns.
 | `somalia-airports` | Open | open | 27 |
 | `somalia-airports` | Closed to fixed wing | other | 3 |
 | `somalia-airports` | Restricted for Pax | other | 1 |
-| `somalia-airports` | Restricted PAX and Cargo | other | 1 |
 | `somalia-airports` | Closed | closed | 1 |
 | `somalia-airports` | Open to 12AM, closed MWF | other | 1 |
+| `somalia-airports` | Restricted PAX and Cargo | other | 1 |
 
 700 rows carry a status. PNG's text is MAF's status for its own operations; the others are as written in the WFP/UNHAS files.
 
@@ -183,7 +183,7 @@ including those excluded for a non-open licence ('Other'), for being copies of O
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`humanitarian-airstrips.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/humanitarian-airstrips/humanitarian-airstrips.parquet) | 0.2 MB |
-| PMTiles | [`humanitarian-airstrips.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/humanitarian-airstrips/humanitarian-airstrips.pmtiles) | 0.9 MB |
+| PMTiles | [`humanitarian-airstrips.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/humanitarian-airstrips/humanitarian-airstrips.pmtiles) | 1.5 MB |
 
 Row count: 3,208 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

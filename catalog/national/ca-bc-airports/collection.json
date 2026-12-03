@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:39:06Z",
+  "updated": "2026-12-02T21:43:49Z",
   "table:row_count": 451,
   "table:columns": [
     {
@@ -287,8 +287,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 434778,
-      "file:checksum": "1220b8109a2aa9f9da17b7e176d3da4fd0c38d8d302233ccc0e4e9b4d15fc1b3a719",
+      "file:size": 529059,
+      "file:checksum": "12208874aa21a33288c972968fd92beba193255494d652534e835f511af54b37978b",
       "pmtiles:layers": [
         "ca-bc-airports"
       ]
@@ -389,8 +389,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 76413,
-      "file:checksum": "12204c5ad076d52f67a36d0b864d2ba9bdb0954bc9d764a758be4026aea774efd019"
+      "file:size": 74779,
+      "file:checksum": "122076bf16d1c7297ce4584316ffa193f32d04151eafa82d4087f3f7ca822b25c2c1"
     },
     "source-wfs": {
       "href": "https://openmaps.gov.bc.ca/geo/pub/WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=pub:WHSE_IMAGERY_AND_BASE_MAPS.GSR_AIRPORTS_SVW&outputFormat=application/json&srsName=EPSG:4326",

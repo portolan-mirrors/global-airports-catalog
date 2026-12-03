@@ -64,7 +64,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:35:57Z",
+  "updated": "2026-12-02T23:43:57Z",
   "table:row_count": 19451,
   "table:columns": [
     {
@@ -408,8 +408,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 9632202,
-      "file:checksum": "1220faa67e78258eb232f630e4f3b376520dde57c38d8869a9bdf6a8a9d634ead0dc",
+      "file:size": 18219173,
+      "file:checksum": "12201042eaea53630f91e27745aeabefcda333e3200bc3f7a9c359acef958c09cef8",
       "pmtiles:layers": [
         "us-faa-airports"
       ]
@@ -521,8 +521,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 304341,
-      "file:checksum": "12202a6e3e6fe5c8ef630efb1da1a732e6ff1f0aa4d392b3843e537a1961ac17abc0"
+      "file:size": 281240,
+      "file:checksum": "12201ce7d31e827ebc1c7db7ed9dc1503a157f9ba80489d8d88b9642e0398d15995a"
     },
     "source-apt-csv-zip": {
       "href": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_APT_CSV.zip",

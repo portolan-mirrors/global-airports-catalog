@@ -131,7 +131,7 @@ The OurAirports [problem reports](https://ourairports.com/problem-reports.html) 
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`navaids.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/navaids/navaids.parquet) | 0.6 MB |
-| PMTiles | [`navaids.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/navaids/navaids.pmtiles) | 8.3 MB |
+| PMTiles | [`navaids.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/navaids/navaids.pmtiles) | 13.9 MB |
 
 Row count: 11,008 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

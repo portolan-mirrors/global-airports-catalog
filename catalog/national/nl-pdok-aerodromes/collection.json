@@ -62,7 +62,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T16:43:10Z",
+  "updated": "2026-12-02T21:44:54Z",
   "table:row_count": 26,
   "table:columns": [
     {
@@ -166,8 +166,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 23120,
-      "file:checksum": "12205f7f74008fae448301b3aed1e86a4d442093b427a932fd1580f1868cd3ec6a9b",
+      "file:size": 29534,
+      "file:checksum": "1220a2a14ff584f952949389637972c6b3533bda7294bf3da7089f7bb29e97718a5a",
       "pmtiles:layers": [
         "nl-pdok-aerodromes"
       ]
@@ -181,8 +181,8 @@
         "style",
         "default"
       ],
-      "file:size": 2668,
-      "file:checksum": "12200ebc819779f7469632bb8cb681c97889580767ae3b786afa92f05415e9b84034"
+      "file:size": 4768,
+      "file:checksum": "12205d0cd51f8229e0e9d11c59c5e1fb45335b4201c37d10c08e77beb701096ab64e"
     },
     "style-area": {
       "href": "./styles/area.json",
@@ -192,8 +192,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1604,
-      "file:checksum": "1220f010ac556cc9d110f804993eb384bc6406c7f787aebccd0ca411b570a89e04bd"
+      "file:size": 3030,
+      "file:checksum": "1220df34cf8681c24baa9417b681690252de15da7672f48f9dee1a53f37ebb715e21"
     },
     "style-edition-year": {
       "href": "./styles/edition-year.json",
@@ -203,8 +203,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1576,
-      "file:checksum": "12204bef62f184ccd7de52fcc60ccabe7cfcf983938c60cd8c1a7ddb290da94157ad"
+      "file:size": 2955,
+      "file:checksum": "12203e76311b6c4c63a469f52510d980b7eb342cea412daeeeee58e159269984d40c"
     },
     "style-ourairports-match": {
       "href": "./styles/ourairports-match.json",
@@ -214,8 +214,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2517,
-      "file:checksum": "12200419103e4437bd4da674757ff22ece6f15381a3d9f5bca083181a5bf7c773818"
+      "file:size": 4432,
+      "file:checksum": "1220ee80ffe2a2f1fa2d48f6b5ffaf8b27dc3d3fcd0eeb92e5a06fd8e121082427f9"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -224,8 +224,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 25676,
-      "file:checksum": "1220385ea899a345a895c96edda90e7101d3a02c48aba39cdda7338dd0c9f8de466a"
+      "file:size": 25285,
+      "file:checksum": "12206c5e8406d1ec3ffe8b61adaaf239137fec11b9b441327ca4483e85cf4b07d047"
     },
     "source-ogcapi-items": {
       "href": "https://api.pdok.nl/kadaster/brt-vervoersnetwerken/ogc/v1/collections/aerodromearea/items?f=json",

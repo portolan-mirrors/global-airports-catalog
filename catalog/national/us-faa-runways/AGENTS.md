@@ -94,7 +94,7 @@ end records and its parent, decodes the code lists from the layout PDF, builds `
 exist, then runs `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles us-faa-runways.parquet us-faa-runways.pmtiles --layer-name us-faa-runways --max-zoom 12 --name "FAA runways" --description "Runway centrelines drawn between the two FAA-recorded runway-end coordinates, with surface, condition and lighting" --attribution "FAA NASR (public domain)" --spill-dir <tmp dir> --memory-limit 1500MB -f --entry-zoom len_rank:5=3,4=5,3=7,2=9,1=10 --feature-order len_rank:asc --min-zoom 0 --include-property site_no --include-property site_type_code --include-property arpt_id --include-property arpt_name --include-property state_code --include-property ownership_type_code --include-property facility_use_code --include-property arpt_status --include-property rwy_id --include-property rwy_len --include-property rwy_width --include-property surface_type_code --include-property surface_class --include-property cond --include-property rwy_lgt_code --include-property len_rank
 ```
 
-Tiles cover z0-z12; runways of 8,000 ft or more enter at z3, 5,000 ft at z5, 3,000 ft at z7, 1,500 ft at z9 and shorter ones at z10.
+Tiles cover z3-z12; runways of 8,000 ft or more enter at z3, 5,000 ft at z5, 3,000 ft at z7, 1,500 ft at z9 and shorter ones at z10.

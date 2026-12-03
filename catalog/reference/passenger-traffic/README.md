@@ -82,7 +82,7 @@ The row key (`source`, `source_airport_key`, `metric`, `year`) is unique: 0 dupl
 **Name-keyed sources (Statistics Canada, BITRE).** Candidates are OurAirports airports and seaplane bases of type small airport or larger, in the same country (and, for Canada, the same province). A name scores 1.0 when the normalised names are equal (`name_exact`, confidence `high`), 0.99 when equal to the OurAirports municipality (`municipality_exact`), 0.96 when the source name (eight characters or more) is contained in the OurAirports name, and otherwise its Jaro-Winkler similarity if that is 0.95 or more (`name_similar`); the last three are `medium`. The highest score wins, then a scheduled-service airport, then one with an ICAO or IATA code, then the larger type, then the lower `id`. A short table of manual matches in the builder (`manual_name_table`, `medium`) covers names the rule cannot reach (renamed airports, names that differ from the OurAirports municipality); every entry was checked and the builder stops if a code does not exist. No distance is tested for name matches either.
 
 The name and similarity thresholds are the research dossier's proposals from one snapshot and have not been checked against a labelled set. Normalisation lower-cases, removes accents and words such as international, airport, regional and municipal.
-If two source keys land on the same OurAirports airport and their years overlap, only the larger series keeps the link (they may be one airport reported twice); 2 key(s) were unlinked this way: Winnipeg, Manitoba, FR_LFSB. If the years do not overlap they continue one series (a renamed airport).
+If two source keys land on the same OurAirports airport and their years overlap, only the larger series keeps the link (they may be one airport reported twice); 2 key(s) were unlinked this way: FR_LFSB, Winnipeg, Manitoba. If the years do not overlap they continue one series (a renamed airport).
 
 | Source | Rule | Source airports |
 |---|---|---:|
@@ -133,7 +133,7 @@ Report a wrong figure to the publisher; a correction arrives with its next relea
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`passenger-traffic.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.parquet) | 0.9 MB |
-| PMTiles | [`passenger-traffic.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.pmtiles) | 2.8 MB |
+| PMTiles | [`passenger-traffic.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.pmtiles) | 5.2 MB |
 
 Row count: 44,109 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

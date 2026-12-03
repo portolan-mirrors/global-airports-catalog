@@ -79,6 +79,83 @@
           1.4
         ]
       }
+    },
+    {
+      "id": "area-dot",
+      "type": "circle",
+      "source": "nl-pdok-aerodromes",
+      "source-layer": "nl-pdok-aerodromes",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "#fff5eb",
+          50,
+          "#fde0c5",
+          100,
+          "#facba6",
+          200,
+          "#f59e72",
+          400,
+          "#e8604b",
+          1000,
+          "#c0303f"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "area_ha"
+          ],
+          "rgba(20,20,20,0.6)",
+          50,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(20,20,20,0.6)",
+          200,
+          "rgba(20,20,20,0.6)",
+          400,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
     }
   ]
 }

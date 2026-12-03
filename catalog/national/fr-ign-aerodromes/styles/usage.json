@@ -75,6 +75,79 @@
           1.4
         ]
       }
+    },
+    {
+      "id": "usage-dot",
+      "type": "circle",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "usage"
+          ],
+          "Civil",
+          "#2e7d32",
+          "Militaire",
+          "#8c1d18",
+          "Civil et militaire",
+          "#d98c1f",
+          "Privé",
+          "#6a5acd",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "usage"
+          ],
+          "Civil",
+          "rgba(255,255,255,0.85)",
+          "Militaire",
+          "rgba(255,255,255,0.85)",
+          "Civil et militaire",
+          "rgba(20,20,20,0.6)",
+          "Privé",
+          "rgba(255,255,255,0.85)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      }
     }
   ]
 }

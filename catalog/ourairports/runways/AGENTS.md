@@ -110,7 +110,7 @@ GROUP BY ALL;
 coordinates exist, then runs `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles runways.parquet runways.pmtiles --layer-name runways --max-zoom 12 --name "OurAirports runways" --description "Runways, helipads and water lanes of OurAirports that have coordinates for both ends, as lines" --attribution "OurAirports (public domain)" --spill-dir <tmp dir> --memory-limit 1500MB -f --no-coalesce-lines --min-zoom 3 --include-property id --include-property airport_ident --include-property airport_name --include-property airport_type --include-property iso_country --include-property le_ident --include-property he_ident --include-property length_m --include-property width_m --include-property surface --include-property surface_class --include-property lighting --include-property status --include-property orientation_sector --include-property length_mismatch
 ```
 
 Tiles cover z3-z12 and hold only rows that have a line.

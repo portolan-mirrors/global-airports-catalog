@@ -98,7 +98,7 @@ open data portal ([record](https://datos.gob.ar/dataset/transporte-lista-aeropue
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`ar-anac-airports.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ar-anac-airports/ar-anac-airports.parquet) | 0.1 MB |
-| PMTiles | [`ar-anac-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ar-anac-airports/ar-anac-airports.pmtiles) | 0.4 MB |
+| PMTiles | [`ar-anac-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/ar-anac-airports/ar-anac-airports.pmtiles) | 0.6 MB |
 
 Row count: 693 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

@@ -85,6 +85,83 @@
       ]
     },
     {
+      "id": "type-dot",
+      "type": "circle",
+      "source": "nl-pdok-aerodromes",
+      "source-layer": "nl-pdok-aerodromes",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "ourairports_type"
+          ],
+          "large_airport",
+          "#b2182b",
+          "medium_airport",
+          "#ef8a62",
+          "small_airport",
+          "#2166ac",
+          "closed",
+          "#9e9e9e",
+          "#d9d9d9"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.85,
+        "circle-stroke-color": [
+          "match",
+          [
+            "get",
+            "ourairports_type"
+          ],
+          "large_airport",
+          "rgba(255,255,255,0.85)",
+          "medium_airport",
+          "rgba(20,20,20,0.6)",
+          "small_airport",
+          "rgba(255,255,255,0.85)",
+          "closed",
+          "rgba(20,20,20,0.6)",
+          "rgba(20,20,20,0.6)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
+        ]
+      },
+      "filter": [
+        "has",
+        "ourairports_type"
+      ]
+    },
+    {
       "id": "unmatched",
       "type": "fill",
       "source": "nl-pdok-aerodromes",
@@ -123,6 +200,38 @@
           14,
           1.4
         ]
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "ourairports_type"
+        ]
+      ]
+    },
+    {
+      "id": "unmatched-dot",
+      "type": "circle",
+      "source": "nl-pdok-aerodromes",
+      "source-layer": "nl-pdok-aerodromes",
+      "paint": {
+        "circle-color": "#d0d0d0",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8
       },
       "filter": [
         "!",

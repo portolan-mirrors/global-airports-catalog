@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:35:46Z",
+  "updated": "2026-12-02T23:44:04Z",
   "table:row_count": 23215,
   "table:columns": [
     {
@@ -391,7 +391,7 @@
         "data"
       ],
       "file:size": 1788354,
-      "file:checksum": "1220dd379fcace2e19def5c27013a92de0c519588ea25785cdb1084e148aa767c10c",
+      "file:checksum": "12204a650260b5683ffa76f293bf95a24aa525499a438578416d24287fc086122adc",
       "table:primary_geometry": "geometry",
       "table:row_count": 23215
     },
@@ -493,8 +493,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 249772,
-      "file:checksum": "1220bfda3702a13f8a0325e2aa0ecbafc32f54162f5c63d106afff3354ab3351b471"
+      "file:size": 230732,
+      "file:checksum": "1220571154751f171ca1cf9620f1c33681da7fadc121406705ab2e4f1395f8f4ec1d"
     },
     "source-apt-csv-zip": {
       "href": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_APT_CSV.zip",

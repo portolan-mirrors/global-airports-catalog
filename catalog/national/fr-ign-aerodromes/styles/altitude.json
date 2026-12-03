@@ -61,6 +61,38 @@
       ]
     },
     {
+      "id": "no-altitude-dot",
+      "type": "circle",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "circle-color": "#d6d6d6",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.55
+      },
+      "filter": [
+        "!",
+        [
+          "has",
+          "altitude"
+        ]
+      ]
+    },
+    {
       "id": "altitude",
       "type": "fill",
       "source": "fr-ign-aerodromes",
@@ -137,6 +169,95 @@
           0.8,
           14,
           1.4
+        ]
+      },
+      "filter": [
+        "has",
+        "altitude"
+      ]
+    },
+    {
+      "id": "altitude-dot",
+      "type": "circle",
+      "source": "fr-ign-aerodromes",
+      "source-layer": "fr-ign-aerodromes",
+      "paint": {
+        "circle-color": [
+          "step",
+          [
+            "get",
+            "altitude"
+          ],
+          "#4eb3d3",
+          0,
+          "#e5f5e0",
+          100,
+          "#c7e9c0",
+          250,
+          "#a1d99b",
+          500,
+          "#d9c38c",
+          1000,
+          "#b5835a",
+          1500,
+          "#8c510a",
+          2000,
+          "#543005"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          1.6,
+          4,
+          2.4,
+          8,
+          3.2
+        ],
+        "circle-opacity": 0.8,
+        "circle-stroke-color": [
+          "step",
+          [
+            "get",
+            "altitude"
+          ],
+          "rgba(20,20,20,0.6)",
+          0,
+          "rgba(20,20,20,0.6)",
+          100,
+          "rgba(20,20,20,0.6)",
+          250,
+          "rgba(20,20,20,0.6)",
+          500,
+          "rgba(20,20,20,0.6)",
+          1000,
+          "rgba(20,20,20,0.6)",
+          1500,
+          "rgba(255,255,255,0.85)",
+          2000,
+          "rgba(255,255,255,0.85)"
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.3,
+          6,
+          0.5,
+          10,
+          0.9,
+          14,
+          1.2
         ]
       },
       "filter": [

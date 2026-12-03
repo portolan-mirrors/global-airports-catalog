@@ -42,5 +42,5 @@ builder stops if a `next` link appears), computes area and a representative poin
 then runs `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles nl-pdok-aerodromes.parquet nl-pdok-aerodromes.pmtiles --layer-name nl-pdok-aerodromes --max-zoom auto:14 --name "PDOK aerodrome areas" --description "Dutch aerodrome area polygons from PDOK INSPIRE Vervoersnetwerken (Kadaster TOP10NL)" --attribution "Kadaster, BRT TOP10NL via PDOK (Public Domain Mark 1.0)" --spill-dir <tmp dir> --memory-limit 1500MB -f --collapse --polygon-visibility 0 --min-zoom 0 --include-property local_id --include-property geographical_name --include-property edition_year --include-property area_ha --include-property ourairports_id --include-property ourairports_ident --include-property ourairports_match --include-property ourairports_type
 ```

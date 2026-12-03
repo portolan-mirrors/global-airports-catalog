@@ -93,7 +93,7 @@ Do not file data corrections against this mirror; file problems with the OurAirp
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`natural-earth-airports.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/natural-earth-airports/natural-earth-airports.parquet) | 0.3 MB |
-| PMTiles | [`natural-earth-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/natural-earth-airports/natural-earth-airports.pmtiles) | 1.0 MB |
+| PMTiles | [`natural-earth-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/natural-earth-airports/natural-earth-airports.pmtiles) | 1.3 MB |
 
 Row count: 893 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

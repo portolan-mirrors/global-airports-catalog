@@ -124,7 +124,7 @@ correction channel for single objects. Do not file data corrections against this
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`fr-ign-aerodromes.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/fr-ign-aerodromes/fr-ign-aerodromes.parquet) | 0.7 MB |
-| PMTiles | [`fr-ign-aerodromes.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/fr-ign-aerodromes/fr-ign-aerodromes.pmtiles) | 2.8 MB |
+| PMTiles | [`fr-ign-aerodromes.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/national/fr-ign-aerodromes/fr-ign-aerodromes.pmtiles) | 4.0 MB |
 
 Row count: 1,367 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the
