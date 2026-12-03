@@ -7,7 +7,7 @@
   "id": "derived",
   "title": "Derived: cross-source products",
   "description": "Products this catalog computes by combining the other collections: a crosswalk that links the same airport across sources, the gaps where one source has an airport that another lacks, and an accessibility grid. Each collection states which inputs it uses and which license it therefore carries.",
-  "updated": "2026-12-03T00:16:55Z",
+  "updated": "2026-12-03T22:01:57Z",
   "links": [
     {
       "rel": "root",
@@ -80,12 +80,6 @@
       "href": "./airport-access/collection.json",
       "type": "application/json",
       "title": "Distance to the nearest airport (H3 grid)"
-    },
-    {
-      "rel": "child",
-      "href": "./airport-crosswalk/collection.json",
-      "type": "application/json",
-      "title": "Every airport, every source: one row each"
     },
     {
       "rel": "child",

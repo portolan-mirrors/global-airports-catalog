@@ -397,7 +397,7 @@ The data dictionary lists the closed type as `closed_airport`; the data says `cl
 
 OurAirports gives "no guarantee of accuracy or fitness for use". Use the FAA and other national
 collections in this catalog where you need an official record, and the
-[crosswalk](../../derived/airport-crosswalk/README.md) to move between them.
+[all-airports](../../all-airports/README.md) to move between them.
 
 ## Fixing the data
 

@@ -108,7 +108,7 @@ Edit Wikidata itself ([WikiProject Airports](https://www.wikidata.org/wiki/Wikid
 | Asset | File | Size |
 |---|---|---|
 | GeoParquet | [`wikidata-airports.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/wikidata-airports.parquet) | 2.5 MB |
-| PMTiles | [`wikidata-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/wikidata-airports.pmtiles) | 15.2 MB |
+| PMTiles | [`wikidata-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/wikidata-airports.pmtiles) | 28.6 MB |
 
 Row count: 38,735 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

@@ -58,13 +58,13 @@
     "temporal": {
       "interval": [
         [
-          "2026-12-02T00:00:00Z",
-          "2026-12-02T00:00:00Z"
+          "2026-12-03T00:00:00Z",
+          "2026-12-03T00:00:00Z"
         ]
       ]
     }
   },
-  "updated": "2026-12-02T21:40:21Z",
+  "updated": "2026-12-03T22:01:57Z",
   "table:row_count": 86416,
   "table:columns": [
     {
@@ -497,5 +497,5 @@
     }
   ],
   "table:primary_geometry": "geometry",
-  "airports:snapshot": "2026-12-02"
+  "airports:snapshot": "2026-12-03"
 }

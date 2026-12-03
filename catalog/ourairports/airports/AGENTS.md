@@ -1,6 +1,6 @@
 # Agent guide: OurAirports airports
 
-Points, one per OurAirports airport record (86,416 rows, snapshot 2026-12-02).
+Points, one per OurAirports airport record (86,416 rows, snapshot 2026-12-03).
 GeoParquet 1.1, WKB point geometry in OGC:CRS84 (longitude, latitude), a `bbox` covering
 column, Hilbert-sorted, zstd. Public domain.
 

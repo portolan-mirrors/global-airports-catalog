@@ -82,71 +82,71 @@ a single grouped query timed out. The builder merges them with DuckDB, matches t
 `gpio sort hilbert --add-bbox --geoparquet-version 1.1 --compression zstd`. Tiles:
 
 ```
-(skipped)
+tylertoo tiles wikidata-airports.parquet wikidata-airports.pmtiles --layer-name wikidata-airports --max-zoom 10 --name "Wikidata airports" --description "Wikidata items with an ICAO, IATA or FAA airport code, with latest annual patronage" --attribution "Wikidata (CC0)" --spill-dir <tmp dir> --memory-limit 1500MB -f --no-density-drop --point-thinning 1 --min-zoom 0 --feature-order tile_rank:asc --entry-zoom tile_rank:6=0,5=2,4=4,3=5 --include-property qid --include-property label_en --include-property icao --include-property iata --include-property faa --include-property country_iso2 --include-property class_group --include-property code_class --include-property status_class --include-property patronage --include-property patronage_year --include-property tile_rank --include-property match_class --include-property ourairports_id --include-property ourairports_ident
 ```
 
-Tiles cover z0-z10; the largest z0 tile is 0 bytes. Rows without geometry are not tiled.
+Tiles cover z0-z10; the largest z0 tile is 484,940 bytes. Rows without geometry are not tiled.
 
 Queries (`CODED` below stands for `{ ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] }`; it is already expanded in the text). `class_labels` is a `VALUES` query over the 229 class QIDs found by `class` and is not reproduced.
 
-### `codes` (50,521 rows, run 2026-12-02T16:50:34Z)
+### `codes` (50,521 rows, run 2026-12-02T23:44:04Z)
 
 ```sparql
 SELECT ?item ?p ?v WHERE { VALUES ?p { wdt:P239 wdt:P238 wdt:P240 } ?item ?p ?v }
 ```
 
-### `coord` (58,190 rows, run 2026-12-02T16:51:36Z)
+### `coord` (58,190 rows, run 2026-12-02T23:47:11Z)
 
 ```sparql
 SELECT ?item ?coord ?rank WHERE { { ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] } ?item p:P625 ?st . ?st ps:P625 ?coord ; wikibase:rank ?rank }
 ```
 
-### `country` (50,603 rows, run 2026-12-02T16:52:38Z)
+### `country` (50,603 rows, run 2026-12-02T23:48:13Z)
 
 ```sparql
 SELECT ?item ?c ?iso ?cl WHERE { { ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] } ?item wdt:P17 ?c .
   OPTIONAL { ?c wdt:P297 ?iso } OPTIONAL { ?c rdfs:label ?cl FILTER(LANG(?cl) = 'en') } }
 ```
 
-### `class` (69,687 rows, run 2026-12-02T16:53:40Z)
+### `class` (69,687 rows, run 2026-12-02T23:49:15Z)
 
 ```sparql
 SELECT ?item ?type WHERE { { ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] } ?item wdt:P31 ?type }
 ```
 
-### `label` (49,432 rows, run 2026-12-02T16:54:42Z)
+### `label` (49,433 rows, run 2026-12-03T21:53:25Z)
 
 ```sparql
 SELECT ?item ?l WHERE { { ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] } ?item rdfs:label ?l FILTER(LANG(?l) = 'en') }
 ```
 
-### `enwiki` (24,068 rows, run 2026-12-02T16:55:44Z)
+### `enwiki` (24,068 rows, run 2026-12-02T23:52:21Z)
 
 ```sparql
 SELECT ?item ?a WHERE { { ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] } ?a schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> }
 ```
 
-### `operator` (7,040 rows, run 2026-12-02T16:56:46Z)
+### `operator` (7,040 rows, run 2026-12-02T23:53:23Z)
 
 ```sparql
 SELECT ?item ?op ?opl WHERE { { ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] } ?item wdt:P137 ?op .
   OPTIONAL { ?op rdfs:label ?opl FILTER(LANG(?opl) = 'en') } }
 ```
 
-### `status` (8,158 rows, run 2026-12-02T16:57:48Z)
+### `status` (8,158 rows, run 2026-12-02T23:54:25Z)
 
 ```sparql
 SELECT ?item ?s ?sl WHERE { { ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] } ?item wdt:P5817 ?s .
   OPTIONAL { ?s rdfs:label ?sl FILTER(LANG(?sl) = 'en') } }
 ```
 
-### `dates` (8,934 rows, run 2026-12-02T16:58:50Z)
+### `dates` (8,934 rows, run 2026-12-02T23:55:27Z)
 
 ```sparql
 SELECT ?item ?p ?d WHERE { { ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] } VALUES ?p { wdt:P1619 wdt:P571 wdt:P576 } ?item ?p ?d }
 ```
 
-### `patronage` (326,680 rows, run 2026-12-02T17:05:16Z)
+### `patronage` (326,680 rows, run 2026-12-03T21:56:14Z)
 
 ```sparql
 SELECT ?item ?n ?t ?prec ?rank ?part ?pl WHERE { { ?item wdt:P239 [] } UNION { ?item wdt:P238 [] } UNION { ?item wdt:P240 [] } ?item p:P3872 ?s .
@@ -155,7 +155,7 @@ SELECT ?item ?n ?t ?prec ?rank ?part ?pl WHERE { { ?item wdt:P239 [] } UNION { ?
   OPTIONAL { ?s pq:P2348 ?per . ?per rdfs:label ?pl FILTER(LANG(?pl) = 'en') } }
 ```
 
-### `property_labels` (16 rows, run 2026-12-02T17:14:22Z)
+### `property_labels` (16 rows, run 2026-12-03T00:02:14Z)
 
 ```sparql
 SELECT ?p ?l ?d WHERE { VALUES ?p { wd:P239 wd:P238 wd:P240 wd:P625 wd:P3872 wd:P585 wd:P17 wd:P297 wd:P137
@@ -163,7 +163,7 @@ SELECT ?p ?l ?d WHERE { VALUES ?p { wd:P239 wd:P238 wd:P240 wd:P625 wd:P3872 wd:
   OPTIONAL { ?p schema:description ?d FILTER(LANG(?d) = 'en') } }
 ```
 
-### `aerodrome_classes` (108 rows, run 2026-12-02T17:01:59Z)
+### `aerodrome_classes` (108 rows, run 2026-12-03T00:03:16Z)
 
 ```sparql
 SELECT DISTINCT ?c WHERE { ?c wdt:P279* wd:Q62447 }

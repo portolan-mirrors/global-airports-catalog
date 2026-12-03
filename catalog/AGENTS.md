@@ -14,6 +14,7 @@ collection under its group. A collection id is its path from the root, for examp
 
 | id | Collection | License | Rows | GeoParquet |
 |---|---|---|---:|---|
+| `all-airports` | Every airport, every source: one row each | ODbL-1.0 | 103,950 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/all-airports/all-airports.parquet` |
 | `ourairports/airports` | Airports (OurAirports) | other | 86,416 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/airports.parquet` |
 | `ourairports/runways` | Runways (OurAirports) | other | 49,928 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/runways/runways.parquet` |
 | `ourairports/navaids` | Navaids (OurAirports) | other | 11,008 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/navaids/navaids.parquet` |
@@ -36,7 +37,6 @@ collection under its group. A collection id is its path from the root, for examp
 | `reference/wikidata-airports` | Wikidata airports | CC0-1.0 | 38,735 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/wikidata-airports/wikidata-airports.parquet` |
 | `reference/passenger-traffic` | Airport passenger traffic (Eurostat, FAA, Statistics Canada, BITRE) | other | 44,109 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/reference/passenger-traffic/passenger-traffic.parquet` |
 | `derived/airport-access` | Distance to the nearest airport (H3 grid) | other | 590,432 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/airport-access.parquet` |
-| `derived/airport-crosswalk` | Every airport, every source: one row each | ODbL-1.0 | 103,950 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet` |
 | `derived/source-gaps` | Source gaps: airports missing from OurAirports or OpenStreetMap | ODbL-1.0 | 52,143 | `https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/source-gaps.parquet` |
 
 ## How to read it
@@ -60,7 +60,7 @@ The PMTiles files are for maps and carry a subset of columns; query the GeoParqu
   OSM) with another table can make the result a derivative database subject to the ODbL's share-alike
   terms; see the [OSMF community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines). Not legal advice.
 - **The same airport appears in several sources.** Do not union collections and count:
-  use `derived/airport-crosswalk` (when present) to deduplicate, or pick one source.
+  use `all-airports` (when present) to deduplicate, or pick one source.
 - **Codes:** ICAO four-letter indicators and IATA three-letter codes are the common
   keys. OurAirports `gps_code` and `ident` are not ICAO codes for small fields. US
   airports use the FAA location identifier (OurAirports `local_code`, FAA `ARPT_ID`).

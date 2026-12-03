@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build `derived/airport-crosswalk` and `derived/source-gaps`.
+"""Build `all-airports` and `derived/source-gaps`.
 
-    python tools/collections/build_airport-crosswalk.py
+    python tools/collections/build_all-airports.py
 
 Run after every source builder. Each source collection already carries a
 derived `ourairports_id` (its builder documents its own matching rule). This
@@ -34,7 +34,7 @@ from aircommon import (  # noqa: E402
     write_style_files,
 )
 
-XW, GAPS = "airport-crosswalk", "source-gaps"
+XW, GAPS = "all-airports", "source-gaps"
 CLUSTER_KM = 1.0
 EARTH_R_KM = 6371.0088
 OA = PUBLISH / "ourairports" / "airports" / "airports.parquet"
@@ -366,10 +366,14 @@ Wikidata (CC0) and Natural Earth (public domain) where those collections are bui
 
 
 def sources_table(info):
+    # This README sits at the catalog root, one level less deep than a collection in a group
+    # subcatalog, so the link out is computed from this collection's own path.
+    up = "../" * (coll_path(XW).count("/") + 1)
     rows = []
     for cid in info["sources"]:
         e = entry(cid)
-        rows.append(f"| [{cid}](../../{coll_path(cid)}/README.md) | {e['license_title']} | `{SOURCES[cid]['key']}` |")
+        rows.append(f"| [{cid}]({up}{coll_path(cid)}/README.md) | {e['license_title']} | "
+                    f"`{SOURCES[cid]['key']}` |")
     return "| Source collection | License | Record key in `records` |\n|---|---|---|\n" + "\n".join(rows)
 
 
@@ -392,7 +396,7 @@ def docs(info, fx, fg, tx, tg):
         "airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to "
         "[OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one "
         "source only may be a matching miss or a record that should not exist. Built from the "
-        "[airport crosswalk](../airport-crosswalk/README.md). ODbL."
+        "[all-airports](../../all-airports/README.md). ODbL."
     )
     xreadme = f"""
 {xdesc}
@@ -525,7 +529,7 @@ WHERE list_contains(wikidata_qids, 'Q9694');
 
 ## How this file was built
 
-`tools/collections/build_airport-crosswalk.py`. Tiles:
+`tools/collections/build_all-airports.py`. Tiles:
 
 ```
 {tx['command']}
@@ -566,7 +570,7 @@ ORDER BY iso_country, name;
 
 ## How this file was built
 
-`tools/collections/build_airport-crosswalk.py`. Tiles:
+`tools/collections/build_all-airports.py`. Tiles:
 
 ```
 {tg['command']}

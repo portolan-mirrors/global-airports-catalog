@@ -63,7 +63,7 @@
       ]
     }
   },
-  "updated": "2026-12-02T17:19:37Z",
+  "updated": "2026-12-03T21:57:30Z",
   "table:row_count": 38735,
   "table:columns": [
     {
@@ -144,7 +144,7 @@
     {
       "name": "operational_status",
       "type": "string",
-      "description": "English label of the value of state of use (P5817), described by Wikidata as \"to indicate state of use of a building, monument, etc. ... Ex.: abandoned, in use, temporarily closed, etc.\". Non-null on 3,863 rows. Values: in use (3,589); decommissioned (175); not in operation (43); abandoned (13); proposed building or structure (8); in partial operation (8); building or structure under construction (6); temporarily closed (4); out of service (4); permanently closed (4); closed to the public (4); active (1); built but not yet in use (1); demolished or destroyed (1); mothballing (1); structure under reconstruction (1)."
+      "description": "English label of the value of state of use (P5817), described by Wikidata as \"to indicate state of use of a building, monument, etc. ... Ex.: abandoned, in use, temporarily closed, etc.\". Non-null on 3,863 rows. Values: in use (3,589); decommissioned (175); not in operation (43); abandoned (13); in partial operation (8); proposed building or structure (8); building or structure under construction (6); permanently closed (4); out of service (4); closed to the public (4); temporarily closed (4); active (1); built but not yet in use (1); demolished or destroyed (1); structure under reconstruction (1); mothballing (1)."
     },
     {
       "name": "status_class",
@@ -270,8 +270,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 2538666,
-      "file:checksum": "12205425d95e3dd15166055faf9b1f2c8ba3c13c203e5dd7f5e24f35781c7d9c4972",
+      "file:size": 2538683,
+      "file:checksum": "1220385d1f2f96fc09caa82a2098a99e2c7f758494a7b904b6c37d38d0c8f108948c",
       "table:primary_geometry": "geometry",
       "table:row_count": 38735
     },
@@ -282,8 +282,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 15158293,
-      "file:checksum": "1220636a6496b2aa3bc69edddcb963d1a832a4d0eb505bfc14cf89e7bd293a19f5df",
+      "file:size": 28635166,
+      "file:checksum": "122085216aead1cf07871441280768b2e8a6b1b74b0b571aed9cc940bf74995f36f8",
       "pmtiles:layers": [
         "wikidata-airports"
       ]
@@ -373,8 +373,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 194095,
-      "file:checksum": "1220b757891e5fcc82c75bcbaf2f2b2b30442be94246982ed5124e7fc827cc35bdb4"
+      "file:size": 194338,
+      "file:checksum": "12203bbb4a53190173edb0379fbe54c155b2ebbb10490b3285653a81996222f8423f"
     },
     "source-wdqs": {
       "href": "https://query.wikidata.org/sparql",

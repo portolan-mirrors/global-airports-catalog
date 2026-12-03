@@ -50,7 +50,8 @@ def main() -> int:
              if (CATALOG / coll_path(t["id"]) / "collection.json").exists()]
     colls = {t["id"]: json.loads((CATALOG / coll_path(t["id"]) / "collection.json").read_text())
              for t in built}
-    by_group = {g["slug"]: [t for t in built if t["group"] == g["slug"]] for g in groups}
+    by_group = {g["slug"]: [t for t in built if t.get("group") == g["slug"]] for g in groups}
+    rootlevel = [t for t in built if not t.get("group")]
     live = [g for g in groups if by_group[g["slug"]]]
     updated = max((c["updated"] for c in colls.values()), default=None) or \
         dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -151,11 +152,16 @@ nested collection: `{coll_path(members[0]['id'])}`, not `{members[0]['id']}`.
         *navigation_links("catalog.json", TITLE),
     ]
     featured = [f for f in reg.get("featured", []) if f["id"] in colls]
-    # The featured collections get a `related` link each, not a `child` link. A `child` link is
-    # structural: the Portolan spec requires its target to sit directly under the object that
-    # holds the link (rashid PTL-LNK-006), and these two collections live in their group
-    # subcatalogs. The root description and the root README name them instead.
+    # A collection with no group sits directly under the root, so the root holds it as a
+    # `child` and the browser shows it on the first page. A featured collection that lives in
+    # a group subcatalog gets a `related` link instead: a `child` link is structural, and the
+    # Portolan spec requires its target to sit under the object that holds it (PTL-LNK-006).
+    for t_ in rootlevel:
+        links.append({"rel": "child", "href": f"./{coll_path(t_['id'])}/collection.json",
+                      "type": "application/json", "title": colls[t_["id"]]["title"]})
     for f in featured:
+        if f["id"] in {t_["id"] for t_ in rootlevel}:
+            continue
         links.append({"rel": "related", "href": f"./{coll_path(f['id'])}/collection.json",
                       "type": "application/json",
                       "title": f"Start here: {colls[f['id']]['title']}"})
@@ -236,7 +242,7 @@ each collection's README explains.
     coll_rows = "\n".join(
         f"| `{coll_path(t['id'])}` | {colls[t['id']]['title']} | {colls[t['id']]['license']} | "
         f"{colls[t['id']]['table:row_count']:,} | `{PUBLIC_BASE}/{coll_path(t['id'])}/{data_name(t['id'])}` |"
-        for g in live for t in by_group[g["slug"]])
+        for t in rootlevel + [t for g in live for t in by_group[g["slug"]]])
     first = coll_path(built[0]["id"])
     agents = f"""# AGENTS.md — {TITLE}
 
@@ -277,7 +283,7 @@ The PMTiles files are for maps and carry a subset of columns; query the GeoParqu
   OSM) with another table can make the result a derivative database subject to the ODbL's share-alike
   terms; see the [OSMF community guidelines](https://osmfoundation.org/wiki/Licence/Community_Guidelines). Not legal advice.
 - **The same airport appears in several sources.** Do not union collections and count:
-  use `derived/airport-crosswalk` (when present) to deduplicate, or pick one source.
+  use `all-airports` (when present) to deduplicate, or pick one source.
 - **Codes:** ICAO four-letter indicators and IATA three-letter codes are the common
   keys. OurAirports `gps_code` and `ident` are not ICAO codes for small fields. US
   airports use the FAA location identifier (OurAirports `local_code`, FAA `ARPT_ID`).

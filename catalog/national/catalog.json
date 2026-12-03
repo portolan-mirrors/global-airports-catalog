@@ -7,7 +7,7 @@
   "id": "national",
   "title": "National aviation authorities",
   "description": "Authoritative registers published by national aviation authorities and mapping agencies under open licences. These are the official records of which aerodromes exist, who may use them and what their runways are, for the countries that publish them openly. Coverage is uneven: most States publish their aeronautical information only in an AIP, not as open data. The [catalog README](../README.md) lists the sources that were assessed and rejected, with the reason.",
-  "updated": "2026-12-03T00:16:55Z",
+  "updated": "2026-12-03T22:01:57Z",
   "links": [
     {
       "rel": "root",

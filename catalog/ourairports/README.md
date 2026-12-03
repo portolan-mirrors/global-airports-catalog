@@ -22,6 +22,6 @@ file for maps, and several map styles. Open one in the
 - [OpenStreetMap](../openstreetmap/README.md), 2 collections
 - [National aviation authorities](../national/README.md), 12 collections
 - [Reference and traffic](../reference/README.md), 3 collections
-- [Derived: cross-source products](../derived/README.md), 3 collections
+- [Derived: cross-source products](../derived/README.md), 2 collections
 
 See the [catalog README](../README.md) for the licenses across the catalog.

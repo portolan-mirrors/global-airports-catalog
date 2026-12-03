@@ -1,6 +1,6 @@
 # Every airport, every source: one row each
 
-[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/all-airports/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
 
 The one global list in this catalog, and the place to start. One row per real-world airport across every source: 86,416 OurAirports airports, each with the records that other sources hold for it, plus 17,534 candidate airports that other sources have and OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA codes, and every linked source record, so you can move from any source to any other. Links come from each source collection's own documented `ourairports_id` match; unlinked records within 1 km of each other are grouped into one candidate. ODbL, because OpenStreetMap is an input. Read the [AGENTS.md](AGENTS.md) guide.
 
@@ -53,18 +53,18 @@ are put in the same candidate (single linkage, so a chain of near points becomes
 
 | Source collection | License | Record key in `records` |
 |---|---|---|
-| [ar-anac-airports](../../national/ar-anac-airports/README.md) | Creative Commons Attribution 4.0 International | `local` |
-| [au-wa-airstrips](../../national/au-wa-airstrips/README.md) | Creative Commons Attribution 3.0 Australia | `CAST(objectid AS VARCHAR)` |
-| [ca-bc-airports](../../national/ca-bc-airports/README.md) | Open Government Licence - British Columbia | `CAST(sequence_id AS VARCHAR)` |
-| [ch-foca-aerodromes](../../national/ch-foca-aerodromes/README.md) | opendata.swiss terms of use: Open use. Must provide the source. (OPEN BY) | `icao` |
-| [fr-ign-aerodromes](../../national/fr-ign-aerodromes/README.md) | Licence Ouverte / Open Licence version 2.0 (Etalab) | `cleabs` |
-| [humanitarian-airstrips](../../national/humanitarian-airstrips/README.md) | Per dataset: CC BY (7 datasets) and Public Domain / CC0 (1 dataset), as stated on HDX | `source_dataset || ':' || source_resource || ':' || source_row` |
-| [natural-earth-airports](../../reference/natural-earth-airports/README.md) | Public domain (Natural Earth terms of use) | `CAST(ne_id AS VARCHAR)` |
-| [nl-pdok-aerodromes](../../national/nl-pdok-aerodromes/README.md) | Public Domain Mark 1.0 | `local_id` |
-| [nz-linz-aerodromes](../../national/nz-linz-aerodromes/README.md) | Creative Commons Attribution 4.0 International | `record_key` |
-| [osm-aerodromes](../../openstreetmap/osm-aerodromes/README.md) | Open Database License 1.0 | `osm_type || '/' || osm_id` |
-| [us-faa-airports](../../national/us-faa-airports/README.md) | Public domain (work of the US Government, 17 U.S.C. § 105) | `arpt_id` |
-| [wikidata-airports](../../reference/wikidata-airports/README.md) | Creative Commons CC0 1.0 Universal (Wikidata licensing) | `qid` |
+| [ar-anac-airports](../national/ar-anac-airports/README.md) | Creative Commons Attribution 4.0 International | `local` |
+| [au-wa-airstrips](../national/au-wa-airstrips/README.md) | Creative Commons Attribution 3.0 Australia | `CAST(objectid AS VARCHAR)` |
+| [ca-bc-airports](../national/ca-bc-airports/README.md) | Open Government Licence - British Columbia | `CAST(sequence_id AS VARCHAR)` |
+| [ch-foca-aerodromes](../national/ch-foca-aerodromes/README.md) | opendata.swiss terms of use: Open use. Must provide the source. (OPEN BY) | `icao` |
+| [fr-ign-aerodromes](../national/fr-ign-aerodromes/README.md) | Licence Ouverte / Open Licence version 2.0 (Etalab) | `cleabs` |
+| [humanitarian-airstrips](../national/humanitarian-airstrips/README.md) | Per dataset: CC BY (7 datasets) and Public Domain / CC0 (1 dataset), as stated on HDX | `source_dataset || ':' || source_resource || ':' || source_row` |
+| [natural-earth-airports](../reference/natural-earth-airports/README.md) | Public domain (Natural Earth terms of use) | `CAST(ne_id AS VARCHAR)` |
+| [nl-pdok-aerodromes](../national/nl-pdok-aerodromes/README.md) | Public Domain Mark 1.0 | `local_id` |
+| [nz-linz-aerodromes](../national/nz-linz-aerodromes/README.md) | Creative Commons Attribution 4.0 International | `record_key` |
+| [osm-aerodromes](../openstreetmap/osm-aerodromes/README.md) | Open Database License 1.0 | `osm_type || '/' || osm_id` |
+| [us-faa-airports](../national/us-faa-airports/README.md) | Public domain (work of the US Government, 17 U.S.C. § 105) | `arpt_id` |
+| [wikidata-airports](../reference/wikidata-airports/README.md) | Creative Commons CC0 1.0 Universal (Wikidata licensing) | `qid` |
 
 ## Caveats
 
@@ -90,8 +90,8 @@ Wikidata (CC0) and Natural Earth (public domain) where those collections are bui
 
 | Asset | File | Size |
 |---|---|---|
-| GeoParquet | [`airport-crosswalk.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.parquet) | 7.4 MB |
-| PMTiles | [`airport-crosswalk.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/airport-crosswalk.pmtiles) | 49.1 MB |
+| GeoParquet | [`all-airports.parquet`](https://data.source.coop/portolan-mirrors/global-airports-catalog/all-airports/all-airports.parquet) | 7.4 MB |
+| PMTiles | [`all-airports.pmtiles`](https://data.source.coop/portolan-mirrors/global-airports-catalog/all-airports/all-airports.pmtiles) | 48.8 MB |
 
 Row count: 103,950 (`table:row_count` in [collection.json](collection.json)).
 Column meanings: `table:columns` in the same file, and the

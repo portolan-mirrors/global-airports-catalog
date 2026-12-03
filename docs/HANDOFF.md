@@ -32,7 +32,8 @@ both set. Data is not in git: upload it with `tools/upload_data.py --confirm`
 | national | humanitarian-airstrips | 8 HDX datasets (WFP/UNHAS, MAF, Logistics Cluster…) | CC BY / CC0 per dataset |
 | reference | natural-earth-airports, wikidata-airports, passenger-traffic | Natural Earth, Wikidata, Eurostat/FAA/StatCan/BITRE | per source |
 | derived | airport-access | H3 r5 distance grid from OurAirports | public domain |
-| derived | airport-crosswalk, source-gaps | every collection above | ODbL |
+| (root) | all-airports | every collection above | ODbL |
+| derived | source-gaps | every collection above | ODbL |
 
 Check `tools/sources.json` and `tools/sources.d/*.json` for the authoritative list; the
 "Sources assessed" table in `catalog/README.md` lists every rejected or pending source with its reason.
@@ -49,17 +50,34 @@ across the catalog, not in one collection.
    `aircommon.TILING_DEFAULTS` now sets the density per geometry kind, so the tiles
    thin only as far as the per-tile byte budget demands. The z0 tile of
    `ourairports/airports` holds about 10,700 points, z2 about 52,000, and every
-   polygon collection starts at z0. The airports archive grew from 44 MB to 62 MB.
+   polygon collection starts at z0. The airports archive grew from 30.5 MB to 62.0 MB.
    `derived/airport-access` opts out: it is a continuous coverage and already
    passes `--coverage-fill --no-collapse`.
-2. **Nothing said which collection to use.** The registry has a `featured` list,
-   and the root catalog now names `derived/airport-crosswalk` first, retitled
-   "Every airport, every source: one row each". The root README opens with a
-   "Which collection do I want?" table. A root-level `child` link is not allowed
-   for a nested collection (rashid `PTL-LNK-006`), so the two featured collections
-   get a `related` link each. To put a card on the browser's first page instead,
-   the collection must move to `catalog/airport-crosswalk/`, which changes its id
-   and its published path. That is a maintainer decision, not yet taken.
+2. **Nothing said which collection to use.** `derived/airport-crosswalk` moved to
+   the catalog root. Its id is now `all-airports`, its path is
+   `catalog/all-airports/`, and its title is "Every airport, every source: one row
+   each". The root holds it as a `child`, so the browser shows it on the first
+   page. A registry entry with no `group` gets that treatment, and
+   `aircommon.coll_path` returns the bare id for it. The registry's `featured` list
+   drives the root description and the "Which collection do I want?" table in the
+   root README. `ourairports/airports` stays in its group and gets a `related`
+   link, because a `child` link is structural (rashid `PTL-LNK-006`).
+
+   The 11 objects at the old path `derived/airport-crosswalk/` are orphaned. The
+   `tools/prune_bucket.py` dry run lists exactly those 11 and nothing else. Run it
+   with `--confirm` to remove them.
+
+3. **`tools/wdqs.py` accepted a cut-short Wikidata response.** The service answers
+   HTTP 200, streams part of the CSV, then appends its own timeout dump. The
+   response carries no Content-Length, so curl reports success. Two cached query
+   results were broken this way, and one had been in use. The runner now reads
+   every row and fails an attempt whose rows do not match the header.
+   `reference/wikidata-airports` rebuilt on 2026-12-03 after this fix: label 49,433
+   rows, patronage 326,680 rows.
+
+4. **Upstream issue filed.** <https://github.com/geoparquet-io/tylertoo/issues/947>
+   asks tylertoo to give points the tile-size-aware thinning that #751 gave lines
+   and polygons. It carries the measured A/B from this work.
 
 ## How the work was done
 
@@ -103,7 +121,7 @@ Until then, publish metadata by hand with `tools/publish.py --confirm`, as this 
    environment and `SOURCE_SA_ID` all exist, and the first data and metadata publish is live.
    CORS needed no setting: the Source Cooperative gateway already answers
    `access-control-allow-origin: *`, the same as the sibling catalogs.
-2. **Crosswalk licence.** `airport-crosswalk` and `source-gaps` are declared ODbL because OSM is an
+2. **Crosswalk licence.** `all-airports` and `source-gaps` are declared ODbL because OSM is an
    input, with every other input's attribution listed. CC BY inputs (Argentina, WA, HDX) permit
    adaptation with attribution; confirm you are content with offering the combination under ODbL, or
    build a non-OSM variant.
@@ -132,7 +150,7 @@ A fresh checkout on the maintainer's Mac needed three dependency fixes, now reco
   gate is correct; the local install was old.
 - `geoparquet-io` was 1.2.0, whose `gpio` entry point raises `TypeError: 'module' object is not
   callable`. `requirements.txt` already asked for `>=1.8`.
-- `scikit-learn` was missing from `requirements.txt` although `build_airport-crosswalk.py` and
+- `scikit-learn` was missing from `requirements.txt` although `build_all-airports.py` and
   `build_airport-access.py` both import `sklearn.neighbors.BallTree`. It is listed now.
 
 ## Known issues and next steps

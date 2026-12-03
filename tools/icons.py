@@ -133,7 +133,7 @@ GROUP_GLYPH = {"catalog": "globe", "ourairports": "plane", "openstreetmap": "out
                "national": "flag", "reference": "book", "derived": "link"}
 GLYPHS = {
     "airports": "plane", "runways": "runway", "navaids": "beacon", "frequencies": "radio",
-    "osm-aerodromes": "outline", "airport-crosswalk": "link", "source-gaps": "gap",
+    "osm-aerodromes": "outline", "all-airports": "globe", "source-gaps": "gap",
     "airport-access": "grid", "passenger-traffic": "chart",
     "osm-airfield-features": "runway", "us-faa-airports": "plane", "us-faa-runways": "runway",
     "fr-ign-aerodromes": "outline", "fr-ign-runways": "runway", "nl-pdok-aerodromes": "outline",
@@ -163,8 +163,10 @@ def main() -> int:
     for t in reg["collections"]:
         if not t.get("built"):
             continue
-        glyph = GLYPHS.get(t["id"]) or ("heli" if "heli" in t["id"] else GROUP_GLYPH[t["group"]])
-        made.append(draw(t["id"], HUES[t["group"]], glyph))
+        # A collection with no group sits under the root, so it takes the catalog's own hue.
+        hue_key = t.get("group") or "catalog"
+        glyph = GLYPHS.get(t["id"]) or ("heli" if "heli" in t["id"] else GROUP_GLYPH[hue_key])
+        made.append(draw(t["id"], HUES[hue_key], glyph))
     if "--sheet" in sys.argv:
         sheet = Image.new("RGBA", (72 * len(made), 72), "white")
         for i, im in enumerate(made):

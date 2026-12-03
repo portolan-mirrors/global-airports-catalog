@@ -2,7 +2,7 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/collection.json) · [Source repository](https://github.com/portolan-mirrors/global-airports-catalog) · [Report a problem](https://github.com/portolan-mirrors/global-airports-catalog/issues) · [Hosting repository](https://source.coop/portolan-mirrors/global-airports-catalog)
 
-Where the open sources disagree: 17,534 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [airport crosswalk](../airport-crosswalk/README.md). ODbL.
+Where the open sources disagree: 17,534 airports that at least one source in this catalog has and OurAirports does not, and 34,609 open OurAirports airports that no OpenStreetMap aerodrome or airfield feature links to. A gap corroborated by several sources is a strong lead for an edit to [OurAirports](https://ourairports.com/) or [OpenStreetMap](https://www.openstreetmap.org/); a gap found in one source only may be a matching miss or a record that should not exist. Built from the [all-airports](../../all-airports/README.md). ODbL.
 
 ## The two kinds of gap
 
@@ -32,8 +32,8 @@ By source (a candidate found in several sources counts once per source):
 | au-wa-airstrips | 35 |
 | nz-linz-aerodromes | 23 |
 | ar-anac-airports | 11 |
-| natural-earth-airports | 7 |
 | ch-foca-aerodromes | 7 |
+| natural-earth-airports | 7 |
 
 **Not in OpenStreetMap.** Open OurAirports airports (large, medium, small, seaplane base, heliport) that
 no OSM aerodrome links to and no OSM runway, taxiway or apron lies inside. By type:
@@ -61,7 +61,7 @@ Top countries:
 | VE | 553 |
 | PH | 488 |
 
-Gaps that carry an ICAO or IATA code: not in OpenStreetMap 2,344, not in OurAirports 3,140.
+Gaps that carry an ICAO or IATA code: not in OurAirports 3,140, not in OpenStreetMap 2,344.
 
 ## Using it to improve the sources
 

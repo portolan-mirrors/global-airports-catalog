@@ -1,13 +1,13 @@
 {
   "version": 8,
-  "name": "Linked to OSM",
+  "name": "OurAirports or candidate",
   "metadata": {
-    "portolan:collection": "derived/airport-crosswalk"
+    "portolan:collection": "all-airports"
   },
   "sources": {
-    "airport-crosswalk": {
+    "all-airports": {
       "type": "vector",
-      "url": "pmtiles://../airport-crosswalk.pmtiles",
+      "url": "pmtiles://../all-airports.pmtiles",
       "attribution": "Portolan Mirrors; contains © OpenStreetMap contributors (ODbL) and others"
     }
   },
@@ -15,19 +15,19 @@
     {
       "id": "points",
       "type": "circle",
-      "source": "airport-crosswalk",
-      "source-layer": "airport-crosswalk",
+      "source": "all-airports",
+      "source-layer": "all-airports",
       "paint": {
         "circle-color": [
           "match",
           [
             "get",
-            "osm_linked"
+            "entity_kind"
           ],
-          "linked",
-          "#1b7837",
-          "not linked",
-          "#d9d9d9",
+          "OurAirports airport",
+          "#4292c6",
+          "candidate (not in OurAirports)",
+          "#e6550d",
           "#d9d9d9"
         ],
         "circle-radius": [
@@ -52,11 +52,11 @@
           "match",
           [
             "get",
-            "osm_linked"
+            "entity_kind"
           ],
-          "linked",
-          "rgba(255,255,255,0.85)",
-          "not linked",
+          "OurAirports airport",
+          "rgba(20,20,20,0.6)",
+          "candidate (not in OurAirports)",
           "rgba(20,20,20,0.6)",
           "rgba(20,20,20,0.6)"
         ],
@@ -76,6 +76,18 @@
           0.9,
           14,
           1.2
+        ]
+      },
+      "layout": {
+        "circle-sort-key": [
+          "match",
+          [
+            "get",
+            "entity_kind"
+          ],
+          "candidate (not in OurAirports)",
+          1,
+          0
         ]
       }
     }

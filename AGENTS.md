@@ -51,21 +51,31 @@ maintainer, same gates), generalised for many sources and licenses.
 ### One entry point
 
 A reader who wants "the airports layer" must not have to judge 24 collections.
-The registry's `featured` list names the collections the root points at, with
-the reason to pick each one. `tools/make_catalog.py` puts them in the root
-description, in a `Which collection do I want?` table in the root README, and
-in a `related` link each. A `child` link cannot do this job: it is structural,
-so its target must sit directly under the object that holds it
-(rashid `PTL-LNK-006`).
+`all-airports` answers that, and the root holds it as a `child`. The
+registry's `featured` list names the collections the root points at, with the
+reason to pick each one. `tools/make_catalog.py` puts them in the root
+description and in a `Which collection do I want?` table in the root README.
+A featured collection that lives in a group subcatalog also gets a `related`
+link. It cannot get a `child` link, which is structural: its target must sit
+directly under the object that holds it (rashid `PTL-LNK-006`).
 
 ### Catalog shape: subcatalogs by source and license
 
 Groups are `ourairports`, `openstreetmap`, `national`, `reference` and
 `derived`. They split by source because licenses differ (public domain,
 ODbL, CC BY, national open licences). Never mix an ODbL input into a
-collection outside `openstreetmap/` or `derived/`, and every derived
-collection states the licenses it inherits. A collection lives at
+collection outside `openstreetmap/`, `derived/` or the root, and every
+derived collection states the licenses it inherits. A collection lives at
 `catalog/<group>/<id>/` and its STAC id is `<group>/<id>`.
+
+One collection sits at the root instead: `all-airports`, at
+`catalog/all-airports/`, with the STAC id `all-airports`. A registry entry
+with no `group` gets that treatment. The root holds it as a `child`, so the
+browser shows it on the first page. Position therefore says nothing about
+its license, and the collection must state the terms itself, in `license`,
+in its README and in a `rel: license` link. `all-airports` is ODbL, because
+OpenStreetMap is one of its inputs. Add a second root-level collection only
+for the same reason: it answers the first question a reader asks.
 
 ### Generated files: edit the generator
 

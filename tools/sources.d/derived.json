@@ -56,7 +56,6 @@
       ]
     },
     {
-      "group": "derived",
       "built": true,
       "source_cache": "derived",
       "source_name": "Computed from every source collection in this catalog",
@@ -102,8 +101,9 @@
           "url": "https://github.com/portolan-mirrors/global-airports-catalog/tree/main/docs/research"
         }
       ],
-      "id": "airport-crosswalk",
-      "citation": "Portolan Mirrors. Global airport crosswalk across OurAirports, OpenStreetMap, national registers and reference datasets. https://github.com/portolan-mirrors/global-airports-catalog"
+      "id": "all-airports",
+      "citation": "Portolan Mirrors. Global airport crosswalk across OurAirports, OpenStreetMap, national registers and reference datasets. https://github.com/portolan-mirrors/global-airports-catalog",
+      "_note": "No `group`: the root catalog holds this collection itself, as the one global list a reader should start with. Its `license` states the ODbL terms that the group subcatalogs otherwise signal by position."
     },
     {
       "group": "derived",

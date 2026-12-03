@@ -6,8 +6,8 @@
   ],
   "id": "global-airports-catalog",
   "title": "Global airports and airstrips",
-  "description": "Every airport, airstrip, heliport and seaplane base in the world that open data knows of, brought together from the sources that describe them, as cloud-native GeoParquet and PMTiles with map styles. The public-domain [OurAirports](https://ourairports.com/) database is the spine. [OpenStreetMap](https://www.openstreetmap.org/) adds aerodrome outlines, runway geometry and remote strips. National aviation authorities that publish their aerodrome registers openly add the official record for their countries, and [Wikidata](https://www.wikidata.org/) and statistical offices add identifiers and passenger counts. A derived crosswalk links the same airport across every source, and gap layers show where the sources disagree. Collections are grouped by source because their licenses differ: public domain, CC BY, national open licences and the share-alike ODbL. Each collection states its own license and producer. Read the [agent guide](AGENTS.md) before you query.\n\n### Which collection do I want?\n\n- **[Every airport, every source: one row each](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json)** (`derived/airport-crosswalk`): one list of every airport the catalog knows of, each with its codes and its record in each source. Share-alike ODbL, because OpenStreetMap is an input.\n\n- **[Airports (OurAirports)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/collection.json)** (`ourairports/airports`): one source in the public domain, with the elevation, runway and scheduled-service attributes on every row.",
-  "updated": "2026-12-03T00:16:55Z",
+  "description": "Every airport, airstrip, heliport and seaplane base in the world that open data knows of, brought together from the sources that describe them, as cloud-native GeoParquet and PMTiles with map styles. The public-domain [OurAirports](https://ourairports.com/) database is the spine. [OpenStreetMap](https://www.openstreetmap.org/) adds aerodrome outlines, runway geometry and remote strips. National aviation authorities that publish their aerodrome registers openly add the official record for their countries, and [Wikidata](https://www.wikidata.org/) and statistical offices add identifiers and passenger counts. A derived crosswalk links the same airport across every source, and gap layers show where the sources disagree. Collections are grouped by source because their licenses differ: public domain, CC BY, national open licences and the share-alike ODbL. Each collection states its own license and producer. Read the [agent guide](AGENTS.md) before you query.\n\n### Which collection do I want?\n\n- **[Every airport, every source: one row each](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/all-airports/collection.json)** (`all-airports`): one list of every airport the catalog knows of, each with its codes and its record in each source. Share-alike ODbL, because OpenStreetMap is an input.\n\n- **[Airports (OurAirports)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/collection.json)** (`ourairports/airports`): one source in the public domain, with the elevation, runway and scheduled-service attributes on every row.",
+  "updated": "2026-12-03T22:01:57Z",
   "links": [
     {
       "rel": "self",
@@ -70,10 +70,10 @@
       "title": "Hosting page on Source Cooperative"
     },
     {
-      "rel": "related",
-      "href": "./derived/airport-crosswalk/collection.json",
+      "rel": "child",
+      "href": "./all-airports/collection.json",
       "type": "application/json",
-      "title": "Start here: Every airport, every source: one row each"
+      "title": "Every airport, every source: one row each"
     },
     {
       "rel": "related",

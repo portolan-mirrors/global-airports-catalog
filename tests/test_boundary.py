@@ -127,16 +127,22 @@ for cp in collections:
           f"{len(styles):>6} {len(coll['assets']):>6}  {status}")
     problems += [f"{cid}: {m}" for m in local]
 
-# Every collection reachable from the root through exactly one theme catalog.
+# Every collection reachable from the root by exactly one path. A root `child` is a group
+# catalog, or the collection the root holds itself (`all-airports`, see AGENTS.md).
 root = json.loads((CAT / "catalog.json").read_text())
-theme_links = [link for link in root["links"] if link["rel"] == "child"]
+root_children = [link for link in root["links"] if link["rel"] == "child"]
+subcatalogs = 0
 reachable: set[str] = set()
-for link in theme_links:
+for link in root_children:
     sub_path = (CAT / link["href"]).resolve()
     if not sub_path.exists():
         problems.append(f"catalog.json: child -> {link['href']} does not exist")
         continue
     sub = json.loads(sub_path.read_text())
+    if sub["type"] == "Collection":
+        reachable.add(sub_path.as_posix())
+        continue
+    subcatalogs += 1
     for child in (c for c in sub["links"] if c["rel"] == "child"):
         target = (sub_path.parent / child["href"]).resolve()
         if not target.exists():
@@ -146,7 +152,7 @@ for link in theme_links:
 
 found = {c.resolve().as_posix() for c in collections}
 for orphan in sorted(found - reachable):
-    problems.append(f"{Path(orphan).parent.name}: no group catalog links to it")
+    problems.append(f"{Path(orphan).parent.name}: no catalog links to it")
 for ghost in sorted(reachable - found):
     problems.append(f"{ghost}: linked as a child but is not a collection")
 
@@ -156,7 +162,7 @@ if stray:
     problems.append("data files inside the published directory: "
                     + ", ".join(str(p.relative_to(ROOT)) for p in stray))
 
-print(f"\n{len(collections)} collection(s) in {len(theme_links)} subcatalog(s), "
+print(f"\n{len(collections)} collection(s) in {subcatalogs} subcatalog(s), "
       f"{rows_total:,} rows")
 if skipped:
     print(f"note   {skipped} data checksum(s) not checked: CI_LIGHT is set")

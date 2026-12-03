@@ -7,7 +7,7 @@
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
-  "id": "derived/airport-crosswalk",
+  "id": "all-airports",
   "title": "Every airport, every source: one row each",
   "description": "The one global list in this catalog, and the place to start. One row per real-world airport across every source: 86,416 OurAirports airports, each with the records that other sources hold for it, plus 17,534 candidate airports that other sources have and OurAirports does not. Each row lists its OpenStreetMap elements, Wikidata QIDs, FAA identifier, ICAO and IATA codes, and every linked source record, so you can move from any source to any other. Links come from each source collection's own documented `ourairports_id` match; unlinked records within 1 km of each other are grouped into one candidate. ODbL, because OpenStreetMap is an input. Read the [AGENTS.md](AGENTS.md) guide.",
   "license": "ODbL-1.0",
@@ -86,7 +86,7 @@
       ]
     }
   },
-  "updated": "2026-12-03T00:16:53Z",
+  "updated": "2026-12-03T22:01:36Z",
   "table:row_count": 103950,
   "table:columns": [
     {
@@ -207,28 +207,28 @@
   ],
   "assets": {
     "data": {
-      "href": "./airport-crosswalk.parquet",
+      "href": "./all-airports.parquet",
       "type": "application/vnd.apache.parquet",
       "title": "Every airport, every source: one row each, GeoParquet (points)",
       "roles": [
         "data"
       ],
-      "file:size": 7366850,
-      "file:checksum": "12209f9078d93954c1fd1066cd2e63145f8491fc7c7cd373fd272a200599b8eec414",
+      "file:size": 7369819,
+      "file:checksum": "1220d21fb61c3864ac9348fa01814b50412a696a0339b68b571b07d5d2eea5459426",
       "table:primary_geometry": "geometry",
       "table:row_count": 103950
     },
     "pmtiles": {
-      "href": "./airport-crosswalk.pmtiles",
+      "href": "./all-airports.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Every airport, every source: one row each, PMTiles (layer: airport-crosswalk)",
+      "title": "Every airport, every source: one row each, PMTiles (layer: all-airports)",
       "roles": [
         "visual"
       ],
-      "file:size": 49096877,
-      "file:checksum": "1220b9289c601f06ccf761f61cc32b807edf90a231a5c35f5d62729f9858ae47b511",
+      "file:size": 48779464,
+      "file:checksum": "122084de1477d8026cd1a3cf7b556eabfbdf28bccb230d00d5ab6a571204cb023381",
       "pmtiles:layers": [
-        "airport-crosswalk"
+        "all-airports"
       ]
     },
     "style-source-count": {
@@ -240,8 +240,8 @@
         "style",
         "default"
       ],
-      "file:size": 1846,
-      "file:checksum": "12209ad7cbf7b3eb21183a5bfcc60c4c0253892def0d627a4cf9eed36469eb19a798"
+      "file:size": 1813,
+      "file:checksum": "12209813b01e73c4e098e42833ad09a4cecab78fd2400acc64181fe18f86726d0d66"
     },
     "style-entity-kind": {
       "href": "./styles/entity-kind.json",
@@ -251,8 +251,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1903,
-      "file:checksum": "122079145f3bd15df5f1a086e11503d055808a094da3268a4e6b1b02f59e5043d8bf"
+      "file:size": 1870,
+      "file:checksum": "12203fe2eec11d4c66436cdb4ebaad9267c633a6601672949a6c2a01518c9daf56fe"
     },
     "style-osm-linked": {
       "href": "./styles/osm-linked.json",
@@ -262,8 +262,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1604,
-      "file:checksum": "1220c6af1dfb961812b38e893d1ca8a5197c227e3422a0a1ba1726adf272d528921c"
+      "file:size": 1571,
+      "file:checksum": "122032347bfa3116b7679ed9f6c6dad372f0c0b25934f4f32c89cfb7d95714237f0f"
     },
     "style-wikidata-linked": {
       "href": "./styles/wikidata-linked.json",
@@ -273,8 +273,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 1823,
-      "file:checksum": "122063ef174eec69e7736c5e34d09952dd02b06a4c11a1d58bcce4bedb8c3e033b52"
+      "file:size": 1790,
+      "file:checksum": "12209bd36aa9566cc9299189e19af94fce887f51014899931985d85042d96caa4eac"
     },
     "style-ourairports-type": {
       "href": "./styles/ourairports-type.json",
@@ -284,8 +284,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2978,
-      "file:checksum": "1220bf24f3a6993700a76c74dcd65693cb7674c8caf03d1d263ab1cee28f79611ca2"
+      "file:size": 2935,
+      "file:checksum": "12203be461f5a9617eeeac81ab4b5ca0898c4557c7d6bee256846c47a836b6d95a8d"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -294,14 +294,14 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 245676,
-      "file:checksum": "1220cd0a605e778caee1590eb67df409c076748c5d89a23836c98640454e7a58af36"
+      "file:size": 245627,
+      "file:checksum": "12204e771dee4dc9687bc2e9602c92f683e1c568525f4903e8f9cb2a39eac5f724b3"
     }
   },
   "links": [
     {
       "rel": "root",
-      "href": "../../catalog.json",
+      "href": "../catalog.json",
       "type": "application/json",
       "title": "Global airports and airstrips"
     },
@@ -309,17 +309,17 @@
       "rel": "parent",
       "href": "../catalog.json",
       "type": "application/json",
-      "title": "Derived: cross-source products"
+      "title": "Global airports and airstrips"
     },
     {
       "rel": "self",
-      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json",
+      "href": "https://data.source.coop/portolan-mirrors/global-airports-catalog/all-airports/collection.json",
       "type": "application/json",
       "title": "Every airport, every source: one row each"
     },
     {
       "rel": "icon",
-      "href": "../../_assets/icons/airport-crosswalk.png",
+      "href": "../_assets/icons/all-airports.png",
       "type": "image/png",
       "title": "Every airport, every source: one row each icon"
     },
@@ -349,16 +349,16 @@
     },
     {
       "rel": "pmtiles",
-      "href": "./airport-crosswalk.pmtiles",
+      "href": "./all-airports.pmtiles",
       "type": "application/vnd.pmtiles",
-      "title": "Every airport, every source: one row each, PMTiles (layer: airport-crosswalk)",
+      "title": "Every airport, every source: one row each, PMTiles (layer: all-airports)",
       "pmtiles:layers": [
-        "airport-crosswalk"
+        "all-airports"
       ]
     },
     {
       "rel": "alternate",
-      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/all-airports/collection.json",
       "type": "text/html",
       "title": "Every airport, every source: one row each in the Portolan data browser"
     },

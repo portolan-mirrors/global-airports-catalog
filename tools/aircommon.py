@@ -147,13 +147,22 @@ def group(slug_or_collection_id: str) -> dict[str, Any]:
             return g
     for t in reg["collections"]:
         if t["id"] == slug_or_collection_id:
-            return group(t["group"])
+            return group(t["group"]) if t.get("group") else None
     raise KeyError(slug_or_collection_id)
 
 
 def coll_path(collection_id: str) -> str:
-    """Published path of a collection, which is also its STAC id (group/id)."""
-    return f"{entry(collection_id)['group']}/{collection_id}"
+    """Published path of a collection, which is also its STAC id.
+
+    `<group>/<id>` for a collection in a group subcatalog. A registry entry with no
+    `group` sits directly under the root catalog, and its path is its id. The catalog
+    holds one of those: the collection the root features as the one global list. The
+    root can hold it as a `child`, which the Portolan spec requires of a structural
+    link (rashid `PTL-LNK-006`), and its own `license` states the terms the group
+    subcatalogs otherwise signal by position.
+    """
+    g = entry(collection_id).get("group")
+    return f"{g}/{collection_id}" if g else collection_id
 
 
 def catalog_dir(collection_id: str) -> Path:
@@ -556,7 +565,8 @@ def write_collection(
 
     links = [
         {"rel": "root", "href": f"{up}catalog.json", "type": "application/json", "title": ROOT_TITLE},
-        {"rel": "parent", "href": "../catalog.json", "type": "application/json", "title": g["title"]},
+        {"rel": "parent", "href": "../catalog.json", "type": "application/json",
+         "title": g["title"] if g else ROOT_TITLE},
         {"rel": "self", "href": json_url(rel), "type": "application/json", "title": title},
         icon_link(up, collection_id, f"{title} icon"),
         {"rel": "describedby", "href": "./README.md", "type": "text/markdown", "title": "Collection README"},

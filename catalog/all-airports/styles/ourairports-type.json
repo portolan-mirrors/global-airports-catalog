@@ -2,12 +2,12 @@
   "version": 8,
   "name": "OurAirports type",
   "metadata": {
-    "portolan:collection": "derived/airport-crosswalk"
+    "portolan:collection": "all-airports"
   },
   "sources": {
-    "airport-crosswalk": {
+    "all-airports": {
       "type": "vector",
-      "url": "pmtiles://../airport-crosswalk.pmtiles",
+      "url": "pmtiles://../all-airports.pmtiles",
       "attribution": "Portolan Mirrors; contains © OpenStreetMap contributors (ODbL) and others"
     }
   },
@@ -15,8 +15,8 @@
     {
       "id": "points",
       "type": "circle",
-      "source": "airport-crosswalk",
-      "source-layer": "airport-crosswalk",
+      "source": "all-airports",
+      "source-layer": "all-airports",
       "paint": {
         "circle-color": [
           "match",
@@ -110,8 +110,8 @@
     {
       "id": "context",
       "type": "circle",
-      "source": "airport-crosswalk",
-      "source-layer": "airport-crosswalk",
+      "source": "all-airports",
+      "source-layer": "all-airports",
       "filter": [
         "match",
         [

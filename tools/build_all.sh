@@ -22,10 +22,10 @@ done
 for f in tools/collections/build_*.py; do
   id=$(basename "$f" .py); id=${id#build_}
   [[ " ${ORDER[*]} " == *" $id "* ]] && continue
-  [[ "$id" == derived-* || "$id" == airport-crosswalk || "$id" == source-gaps || "$id" == airport-access ]] && continue
+  [[ "$id" == derived-* || "$id" == all-airports || "$id" == source-gaps || "$id" == airport-access ]] && continue
   "$PY" "$f"
 done
-for id in airport-crosswalk source-gaps airport-access; do
+for id in all-airports source-gaps airport-access; do
   f="tools/collections/build_${id}.py"; [ -f "$f" ] && "$PY" "$f"
 done
 "$PY" tools/icons.py

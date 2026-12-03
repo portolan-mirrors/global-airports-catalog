@@ -1,13 +1,13 @@
 {
   "version": 8,
-  "name": "OurAirports or candidate",
+  "name": "Sources per airport",
   "metadata": {
-    "portolan:collection": "derived/airport-crosswalk"
+    "portolan:collection": "all-airports"
   },
   "sources": {
-    "airport-crosswalk": {
+    "all-airports": {
       "type": "vector",
-      "url": "pmtiles://../airport-crosswalk.pmtiles",
+      "url": "pmtiles://../all-airports.pmtiles",
       "attribution": "Portolan Mirrors; contains © OpenStreetMap contributors (ODbL) and others"
     }
   },
@@ -15,20 +15,24 @@
     {
       "id": "points",
       "type": "circle",
-      "source": "airport-crosswalk",
-      "source-layer": "airport-crosswalk",
+      "source": "all-airports",
+      "source-layer": "all-airports",
       "paint": {
         "circle-color": [
-          "match",
+          "step",
           [
             "get",
-            "entity_kind"
+            "source_count"
           ],
-          "OurAirports airport",
-          "#4292c6",
-          "candidate (not in OurAirports)",
-          "#e6550d",
-          "#d9d9d9"
+          "#d9d9d9",
+          2,
+          "#c6dbef",
+          3,
+          "#6baed6",
+          4,
+          "#2171b5",
+          5,
+          "#08306b"
         ],
         "circle-radius": [
           "interpolate",
@@ -49,16 +53,20 @@
         ],
         "circle-opacity": 0.85,
         "circle-stroke-color": [
-          "match",
+          "step",
           [
             "get",
-            "entity_kind"
+            "source_count"
           ],
-          "OurAirports airport",
           "rgba(20,20,20,0.6)",
-          "candidate (not in OurAirports)",
+          2,
           "rgba(20,20,20,0.6)",
-          "rgba(20,20,20,0.6)"
+          3,
+          "rgba(20,20,20,0.6)",
+          4,
+          "rgba(255,255,255,0.85)",
+          5,
+          "rgba(255,255,255,0.85)"
         ],
         "circle-stroke-width": [
           "interpolate",
@@ -80,14 +88,8 @@
       },
       "layout": {
         "circle-sort-key": [
-          "match",
-          [
-            "get",
-            "entity_kind"
-          ],
-          "candidate (not in OurAirports)",
-          1,
-          0
+          "get",
+          "source_count"
         ]
       }
     }

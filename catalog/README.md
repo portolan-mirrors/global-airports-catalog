@@ -10,7 +10,7 @@ Every airport, airstrip, heliport and seaplane base in the world that open data 
 
 | Collection | License | Rows | Use it for |
 |---|---|---:|---|
-| [Every airport, every source: one row each](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json)<br>`derived/airport-crosswalk` | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | 103,950 | One list of every airport the catalog knows of, each with its codes and its record in each source. Share-alike ODbL, because OpenStreetMap is an input. |
+| [Every airport, every source: one row each](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/all-airports/collection.json)<br>`all-airports` | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | 103,950 | One list of every airport the catalog knows of, each with its codes and its record in each source. Share-alike ODbL, because OpenStreetMap is an input. |
 | [Airports (OurAirports)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/ourairports/airports/collection.json)<br>`ourairports/airports` | [Public domain (OurAirports terms of use)](https://ourairports.com/data/) | 86,416 | One source in the public domain, with the elevation, runway and scheduled-service attributes on every row. |
 
 Every other collection answers a narrower question: one country's official register,
@@ -64,7 +64,6 @@ one OpenStreetMap geometry type, one derived view. The table below lists them al
 | Collection | Source | License | Rows | Docs |
 |---|---|---|---:|---|
 | [Distance to the nearest airport (H3 grid)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-access/collection.json) | [Computed from OurAirports airports (this catalog)](https://ourairports.com/data/) | [Public domain (derived only from public-domain OurAirports data)](https://ourairports.com/data/) | 590,432 | [README](derived/airport-access/README.md) · [agent guide](derived/airport-access/AGENTS.md) |
-| [Every airport, every source: one row each](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/airport-crosswalk/collection.json) | [Computed from every source collection in this catalog](https://github.com/portolan-mirrors/global-airports-catalog) | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | 103,950 | [README](derived/airport-crosswalk/README.md) · [agent guide](derived/airport-crosswalk/AGENTS.md) |
 | [Source gaps: airports missing from OurAirports or OpenStreetMap](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-airports-catalog/derived/source-gaps/collection.json) | [Computed from every source collection in this catalog](https://github.com/portolan-mirrors/global-airports-catalog) | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | 52,143 | [README](derived/source-gaps/README.md) · [agent guide](derived/source-gaps/AGENTS.md) |
 
 ## Sources assessed

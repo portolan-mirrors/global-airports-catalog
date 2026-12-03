@@ -4,7 +4,7 @@
   "_featured_comment": "The collections the root catalog points a new reader at, in order. make_catalog.py links each one as a child of the root catalog, names it in the root description, and lists it in the 'Start here' table of the root README. `when` states the reason to pick it over the other.",
   "featured": [
     {
-      "id": "airport-crosswalk",
+      "id": "all-airports",
       "when": "one list of every airport the catalog knows of, each with its codes and its record in each source. Share-alike ODbL, because OpenStreetMap is an input."
     },
     {

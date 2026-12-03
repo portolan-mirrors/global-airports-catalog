@@ -1,13 +1,13 @@
 {
   "version": 8,
-  "name": "Linked to Wikidata",
+  "name": "Linked to OSM",
   "metadata": {
-    "portolan:collection": "derived/airport-crosswalk"
+    "portolan:collection": "all-airports"
   },
   "sources": {
-    "airport-crosswalk": {
+    "all-airports": {
       "type": "vector",
-      "url": "pmtiles://../airport-crosswalk.pmtiles",
+      "url": "pmtiles://../all-airports.pmtiles",
       "attribution": "Portolan Mirrors; contains © OpenStreetMap contributors (ODbL) and others"
     }
   },
@@ -15,17 +15,17 @@
     {
       "id": "points",
       "type": "circle",
-      "source": "airport-crosswalk",
-      "source-layer": "airport-crosswalk",
+      "source": "all-airports",
+      "source-layer": "all-airports",
       "paint": {
         "circle-color": [
           "match",
           [
             "get",
-            "wikidata_linked"
+            "osm_linked"
           ],
           "linked",
-          "#6a51a3",
+          "#1b7837",
           "not linked",
           "#d9d9d9",
           "#d9d9d9"
@@ -52,7 +52,7 @@
           "match",
           [
             "get",
-            "wikidata_linked"
+            "osm_linked"
           ],
           "linked",
           "rgba(255,255,255,0.85)",
@@ -76,18 +76,6 @@
           0.9,
           14,
           1.2
-        ]
-      },
-      "layout": {
-        "circle-sort-key": [
-          "match",
-          [
-            "get",
-            "wikidata_linked"
-          ],
-          "linked",
-          1,
-          0
         ]
       }
     }
