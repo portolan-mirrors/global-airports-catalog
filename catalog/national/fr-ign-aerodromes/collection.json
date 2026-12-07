@@ -289,8 +289,8 @@
         "style",
         "default"
       ],
-      "file:size": 2979,
-      "file:checksum": "1220112e7fa8c93877bdfd384502179c180955d49e026b5b3775a564a2b250660d75"
+      "file:size": 3161,
+      "file:checksum": "1220b46ebd751b25251bbe15489d83abb7573eb2a974f068341102381043282698c8"
     },
     "style-category": {
       "href": "./styles/category.json",
@@ -300,8 +300,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2811,
-      "file:checksum": "1220677343bf77e145e9c0d70728b975bc3d1d947f5dbd2b3f166754ab1b44cc35d5"
+      "file:size": 2993,
+      "file:checksum": "12208864da93990fd7810d2fdadd65a98aa6606d4e0ceb8f0c68909fcf078a3fab3d"
     },
     "style-usage": {
       "href": "./styles/usage.json",
@@ -311,8 +311,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2983,
-      "file:checksum": "122064283e22e2e53faf3d56dd2850478ea53ec67d97cf7a5cdf19ee63092c901a9d"
+      "file:size": 3165,
+      "file:checksum": "1220ba51dee3643392f07b8505332c8c0bc53a996047e3ab03d53d5c9cd4425909f3"
     },
     "style-state": {
       "href": "./styles/state.json",
@@ -322,8 +322,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2672,
-      "file:checksum": "12201de38d46c897d76f4f83e63778b74f4336de366a6b6f434df3d0ff921b8faf5d"
+      "file:size": 2854,
+      "file:checksum": "1220dbb409be0bf843303637dc69048dc3a3e23e3c4237b5d0cd66ae0f103a9c52d6"
     },
     "style-outline": {
       "href": "./styles/outline.json",
@@ -333,8 +333,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2731,
-      "file:checksum": "12204a53977a821ba6bd4592ee15652f8b785673d1ebfea61d0b60c122597be0c077"
+      "file:size": 2913,
+      "file:checksum": "122041bcda7f30edb51e673e13819f66090644010ec939a1f3a94c6d3c8535c8c209"
     },
     "style-codes": {
       "href": "./styles/codes.json",
@@ -344,8 +344,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2865,
-      "file:checksum": "122049df5963f27cba4e9d099ee4b0899c38d911b6c34bb17f85607b094e38f3c7f4"
+      "file:size": 3047,
+      "file:checksum": "1220cb4fd7886cc9d1147b7385ddf310a945627ceb43665e038b8d7b73aefcfc81d1"
     },
     "style-altitude": {
       "href": "./styles/altitude.json",
@@ -355,8 +355,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4957,
-      "file:checksum": "12201e8eec6091e4149940670ab01281d0ce7735ef39aef9cf929f016645a58349c3"
+      "file:size": 5433,
+      "file:checksum": "1220654e2c987d9cd014f0ca65082b056c828ac6904233d21498de3e33bb452a10a8"
     },
     "style-area": {
       "href": "./styles/area.json",
@@ -366,8 +366,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3147,
-      "file:checksum": "122034b43b86626d76afdee82ee8b0528ed16ee83ab226818a2578eb357b2f48251d"
+      "file:size": 3329,
+      "file:checksum": "12201b0397971cb08b63edf2f2a956ffab1b254a0b57486d2752a6e181f0a5c0c6f8"
     },
     "style-ourairports-match": {
       "href": "./styles/ourairports-match.json",
@@ -377,8 +377,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4782,
-      "file:checksum": "1220b913bb8ce68be843bdaecf20101a3325892614c8eeedee5b9c1976acf5e7402d"
+      "file:size": 5258,
+      "file:checksum": "1220ba58e7d8b47863a1134b67ce10bd277cdf5b27638ae3535fbc1b7977e31e840d"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

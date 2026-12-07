@@ -85,10 +85,25 @@
         "circle-opacity": 0.8
       },
       "filter": [
-        "!",
+        "all",
         [
-          "has",
-          "aerodrome_categorie"
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "!",
+          [
+            "has",
+            "aerodrome_categorie"
+          ]
         ]
       ]
     },
@@ -229,8 +244,23 @@
         ]
       },
       "filter": [
-        "has",
-        "aerodrome_categorie"
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "has",
+          "aerodrome_categorie"
+        ]
       ]
     }
   ]

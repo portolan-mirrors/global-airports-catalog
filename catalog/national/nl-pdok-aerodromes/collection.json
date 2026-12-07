@@ -181,8 +181,8 @@
         "style",
         "default"
       ],
-      "file:size": 4768,
-      "file:checksum": "12205d0cd51f8229e0e9d11c59c5e1fb45335b4201c37d10c08e77beb701096ab64e"
+      "file:size": 5244,
+      "file:checksum": "1220376b75cc06abab6798362705d29064b64f82c4345af406d34f3ba47896f2da74"
     },
     "style-area": {
       "href": "./styles/area.json",
@@ -192,8 +192,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3030,
-      "file:checksum": "1220df34cf8681c24baa9417b681690252de15da7672f48f9dee1a53f37ebb715e21"
+      "file:size": 3212,
+      "file:checksum": "1220f4eff694d83dfa4d0633adc1146766dad45b275095a0b3a26289000f3000ba91"
     },
     "style-edition-year": {
       "href": "./styles/edition-year.json",
@@ -203,8 +203,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2955,
-      "file:checksum": "12203e76311b6c4c63a469f52510d980b7eb342cea412daeeeee58e159269984d40c"
+      "file:size": 3137,
+      "file:checksum": "1220740de97a3296f8f43c9b14bf9e478b8c578a6a5f7a72fc3023663638f8bdf6db"
     },
     "style-ourairports-match": {
       "href": "./styles/ourairports-match.json",
@@ -214,8 +214,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4432,
-      "file:checksum": "1220ee80ffe2a2f1fa2d48f6b5ffaf8b27dc3d3fcd0eeb92e5a06fd8e121082427f9"
+      "file:size": 4908,
+      "file:checksum": "12209314179fce52a1720b8ee682f1c48464ea2270bc469c14593357a457d94128b6"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

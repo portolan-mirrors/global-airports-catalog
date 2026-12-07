@@ -282,8 +282,8 @@
         "style",
         "default"
       ],
-      "file:size": 2609,
-      "file:checksum": "12206dddf50fed96685958bc04df4d3803a2b1adc23021a1182e1e38ba1cbb3b8bc4"
+      "file:size": 2791,
+      "file:checksum": "1220bcdbdbb50ce617c44697e0c7de702363bc00365ce9e801509b7d9540e142df65"
     },
     "style-function": {
       "href": "./styles/function.json",
@@ -293,8 +293,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3107,
-      "file:checksum": "1220e72564e0096156f4edcc6ebd510110cfbb5819920dbee1f2b8c2e850448d7aa6"
+      "file:size": 3289,
+      "file:checksum": "122028da4dd948d379c914fba87066347123e10d96e0aa32f64c08574fd3174b8d83"
     },
     "style-state": {
       "href": "./styles/state.json",
@@ -304,8 +304,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 2829,
-      "file:checksum": "1220df073bd585cee6975519752407001105daad407e952348e9cafe2c51a8ffb762"
+      "file:size": 3011,
+      "file:checksum": "1220aa7ae8e65dcdbcd03aff2d838e0c608ad91f0abe92b8d00df2539627eb5d928f"
     },
     "style-length": {
       "href": "./styles/length.json",
@@ -315,8 +315,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3161,
-      "file:checksum": "1220169f84e69dee32a22435881cd11b167db028d71df4281bd34d783666e3718266"
+      "file:size": 3343,
+      "file:checksum": "1220204683717debefbc43180d86cea5c4b32865c890a180c5f73d7ef085a27fdac6"
     },
     "style-aerodrome-reach": {
       "href": "./styles/aerodrome-reach.json",
@@ -326,8 +326,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4482,
-      "file:checksum": "122074e30554364661ad7bc95416dd838981a48bc28485d70641ff4564659fe00934"
+      "file:size": 4958,
+      "file:checksum": "1220f5ad479f746ee5793a0cca78300951054e9aebf9a27d8cb246ba74ef48a65fff"
     },
     "style-elevation": {
       "href": "./styles/elevation.json",
@@ -337,8 +337,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4912,
-      "file:checksum": "12200ea1d53f23d6a229ce4717c0875bc5226b41417a7d53dbb94214ee9805061615"
+      "file:size": 5388,
+      "file:checksum": "1220f603cb31a122f45bcf3212ea265f74632893527061e4b279cdbe18e87200550c"
     },
     "style-geometry-source": {
       "href": "./styles/geometry-source.json",
@@ -348,8 +348,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3147,
-      "file:checksum": "1220e7c9d056ae4b3c2def715c12400479177947764b86585257dfd147acec1233bd"
+      "file:size": 3329,
+      "file:checksum": "12204afca7b71abfc69f150e2d0427e6e9004a9a130a28a98a2e3db9647121e46e74"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

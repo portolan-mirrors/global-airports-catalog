@@ -157,8 +157,23 @@
         ]
       },
       "filter": [
-        "has",
-        "ourairports_type"
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "has",
+          "ourairports_type"
+        ]
       ]
     },
     {
@@ -234,10 +249,25 @@
         "circle-opacity": 0.8
       },
       "filter": [
-        "!",
+        "all",
         [
-          "has",
-          "ourairports_type"
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "!",
+          [
+            "has",
+            "ourairports_type"
+          ]
         ]
       ]
     }

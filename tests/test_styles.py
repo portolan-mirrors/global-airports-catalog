@@ -53,6 +53,19 @@ def coloured(style: dict):
             yield layer, expr
 
 
+def is_geometry_filter(f) -> bool:
+    """True for a filter that tests only ["geometry-type"]."""
+    return isinstance(f, list) and len(f) > 1 and f[1] == ["geometry-type"]
+
+
+def attr_filter(f):
+    """The attribute part of a layer filter, without a geometry-type test."""
+    if isinstance(f, list) and f and f[0] == "all":
+        rest = [sub for sub in f[1:] if not is_geometry_filter(sub)]
+        return rest[0] if len(rest) == 1 else None
+    return None if is_geometry_filter(f) else f
+
+
 def sql_value(v):
     if isinstance(v, str):
         return "'" + v.replace("'", "''") + "'"
@@ -92,6 +105,19 @@ def main() -> int:
                 sl = layer.get("source-layer")
                 if sl and sl not in layers:
                     errors.append(f"{name}: source-layer {sl} is not in pmtiles:layers {layers}")
+            # MapLibre draws a circle layer at every vertex of a polygon or line feature.
+            # A circle layer that shares a source-layer with a fill or line layer must
+            # keep to point features with a ["geometry-type"] filter (eunat.POINT_ONLY).
+            shaped = {(ly.get("source"), ly.get("source-layer")) for ly in style.get("layers", [])
+                      if ly.get("type") in ("fill", "line")}
+            for ly in style.get("layers", []):
+                if ly.get("type") != "circle" or (ly.get("source"), ly.get("source-layer")) not in shaped:
+                    continue
+                f = ly.get("filter")
+                subs = f[1:] if isinstance(f, list) and f and f[0] == "all" else [f]
+                if not any(is_geometry_filter(sub) for sub in subs):
+                    errors.append(f"{name} [{ly['id']}]: circle layer on a polygon/line source "
+                                  "has no geometry-type filter, so it draws every vertex")
 
             if con is None or not data.exists():
                 continue
@@ -101,9 +127,10 @@ def main() -> int:
                 if field is None:
                     continue
                 flt = ""
-                if layer.get("filter") and layer["filter"][0] == "match" and field_of(layer["filter"][1]):
-                    ff = field_of(layer["filter"][1])
-                    vals = layer["filter"][2] if isinstance(layer["filter"][2], list) else [layer["filter"][2]]
+                lf = attr_filter(layer.get("filter"))
+                if lf and lf[0] == "match" and field_of(lf[1]):
+                    ff = field_of(lf[1])
+                    vals = lf[2] if isinstance(lf[2], list) else [lf[2]]
                     flt = f' AND "{ff}" IN ({", ".join(sql_value(v) for v in vals)})'
                 if expr[0] == "match":
                     pairs = expr[2:-1]

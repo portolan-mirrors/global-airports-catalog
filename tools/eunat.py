@@ -203,13 +203,24 @@ def check_columns(parquet: Path, documented: list[str]) -> None:
 # ---------------------------------------------------------------------------
 # Styles and the common builder tail
 # ---------------------------------------------------------------------------
+# A circle layer on a source that holds polygons or lines needs this filter. Without it,
+# MapLibre draws a circle at every vertex of every polygon and line. MapLibre reports a
+# multi-part point as "MultiPoint", so the filter accepts both names.
+POINT_ONLY = ["match", ["geometry-type"], ["Point", "MultiPoint"], True, False]
+
+
 def poly_layers(cid: str, colour, *, layer_id: str, flt=None, opacity: float = 0.8, line_width=None) -> list[dict]:
     """A fill layer coloured by `colour`, an outline layer, and a dot layer, in the same colours.
 
     The legend comes from the fill layer's match or step. The dot layer draws the points that
     `aircommon.TILING_DEFAULTS` asks tylertoo for with `--collapse`: an airfield is far below
     one pixel at a world zoom, so the tiles carry it as a point there, and a fill layer does
-    not draw a point. The dot layer draws nothing at the zooms that carry the polygon."""
+    not draw a point.
+
+    The dot layer must carry the POINT_ONLY filter. MapLibre draws a circle layer at every
+    vertex of a polygon or line feature, not only at point features. An unfiltered dot layer
+    covers each polygon outline with circles. With the filter it draws nothing at the zooms
+    that carry the polygon."""
     lw = line_width or ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 0.8, 14, 1.4]
     fill = {"id": layer_id, "type": "fill", "source": cid, "source-layer": cid,
             "paint": {"fill-color": colour, "fill-opacity": opacity}}
@@ -219,9 +230,10 @@ def poly_layers(cid: str, colour, *, layer_id: str, flt=None, opacity: float = 0
            "paint": {"circle-color": colour,
                      "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 1.6, 4, 2.4, 8, 3.2],
                      "circle-opacity": opacity}}
-    for lyr in (fill, line, dot):
-        if flt:
-            lyr["filter"] = flt
+    if flt:
+        fill["filter"] = flt
+        line["filter"] = flt
+    dot["filter"] = ["all", POINT_ONLY, flt] if flt else POINT_ONLY
     return [fill, line, dot]
 
 

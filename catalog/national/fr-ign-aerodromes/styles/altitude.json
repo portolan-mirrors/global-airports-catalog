@@ -85,10 +85,25 @@
         "circle-opacity": 0.55
       },
       "filter": [
-        "!",
+        "all",
         [
-          "has",
-          "altitude"
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "!",
+          [
+            "has",
+            "altitude"
+          ]
         ]
       ]
     },
@@ -261,8 +276,23 @@
         ]
       },
       "filter": [
-        "has",
-        "altitude"
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "has",
+          "altitude"
+        ]
       ]
     }
   ]

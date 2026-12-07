@@ -139,7 +139,19 @@
           14,
           1.2
         ]
-      }
+      },
+      "filter": [
+        "match",
+        [
+          "geometry-type"
+        ],
+        [
+          "Point",
+          "MultiPoint"
+        ],
+        true,
+        false
+      ]
     }
   ]
 }

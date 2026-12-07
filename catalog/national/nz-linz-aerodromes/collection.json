@@ -235,8 +235,8 @@
         "style",
         "default"
       ],
-      "file:size": 4336,
-      "file:checksum": "12200a612774c7c056da63e8382d8f496d0adc850426f31f950c7de619aa58aebc08"
+      "file:size": 4822,
+      "file:checksum": "1220ba3c44683155f09373cd9ed0706505403dff28b783dc5dfd407d344b02e009de"
     },
     "style-area": {
       "href": "./styles/area.json",
@@ -246,8 +246,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 3824,
-      "file:checksum": "1220a3f7b7037e62b902f65a6cd1315d98f2a5e02031558938872855183e8bf20467"
+      "file:size": 4310,
+      "file:checksum": "12204520ce96c473db887d620ff7ef0612a8d090e9cc001c42027e11371d498052cc"
     },
     "style-runway-count": {
       "href": "./styles/runway-count.json",
@@ -257,8 +257,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 4480,
-      "file:checksum": "122034c3e4df057543280682f1b8239e4a7730140bb0b9b84dc72ed794a28b2dcc8d"
+      "file:size": 4966,
+      "file:checksum": "1220007fb920ff503ef65820b4dff5a2e3aaea78833092851a71dd302a349d007b67"
     },
     "style-ourairports-type": {
       "href": "./styles/ourairports-type.json",
@@ -268,8 +268,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 7376,
-      "file:checksum": "1220ab95d5b79a16ff9009db0deca121cac86f36c0460f447e9e1c4e0080570f6111"
+      "file:size": 8139,
+      "file:checksum": "1220be3b6b1b4ac46e2f5716651d233096c21614da3c0c0a3aa8aa9987f23435fcd4"
     },
     "style-ourairports-match": {
       "href": "./styles/ourairports-match.json",
@@ -279,8 +279,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 5107,
-      "file:checksum": "1220a3a21cc11e8ed11e9477233a3e1bdbe4e757b077508ddbdfd0471923255e9eac"
+      "file:size": 5593,
+      "file:checksum": "1220ac376a8f0adbf5fdc7cf03a82ab6a31d07b3029fd761c7161b173fec2468e03e"
     },
     "style-territory": {
       "href": "./styles/territory.json",
@@ -290,8 +290,8 @@
       "roles": [
         "style"
       ],
-      "file:size": 5305,
-      "file:checksum": "1220c6d195e6636f3d5a81c22cf14549c9096fd2cb9aabc968c7975b7a1bb3d1ff5d"
+      "file:size": 5791,
+      "file:checksum": "1220e2c2bb849686503a6ee3d451e3c514a13d4d7c48eac594c5b3f4c128d7718abe"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

@@ -165,12 +165,27 @@
         ]
       },
       "filter": [
-        "==",
+        "all",
         [
-          "get",
-          "feature_type"
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
         ],
-        "airport"
+        [
+          "==",
+          [
+            "get",
+            "feature_type"
+          ],
+          "airport"
+        ]
       ]
     },
     {
@@ -246,12 +261,27 @@
         ]
       },
       "filter": [
-        "==",
+        "all",
         [
-          "get",
-          "feature_type"
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
         ],
-        "helipad"
+        [
+          "==",
+          [
+            "get",
+            "feature_type"
+          ],
+          "helipad"
+        ]
       ]
     }
   ]

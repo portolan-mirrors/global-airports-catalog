@@ -109,18 +109,33 @@
       "filter": [
         "all",
         [
-          "==",
+          "match",
           [
-            "get",
-            "feature_type"
+            "geometry-type"
           ],
-          "airport"
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
         ],
         [
-          "!",
+          "all",
           [
-            "has",
-            "ourairports_type"
+            "==",
+            [
+              "get",
+              "feature_type"
+            ],
+            "airport"
+          ],
+          [
+            "!",
+            [
+              "has",
+              "ourairports_type"
+            ]
           ]
         ]
       ]
@@ -294,16 +309,31 @@
       "filter": [
         "all",
         [
-          "==",
+          "match",
           [
-            "get",
-            "feature_type"
+            "geometry-type"
           ],
-          "airport"
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
         ],
         [
-          "has",
-          "ourairports_type"
+          "all",
+          [
+            "==",
+            [
+              "get",
+              "feature_type"
+            ],
+            "airport"
+          ],
+          [
+            "has",
+            "ourairports_type"
+          ]
         ]
       ]
     },
@@ -380,12 +410,27 @@
         ]
       },
       "filter": [
-        "==",
+        "all",
         [
-          "get",
-          "feature_type"
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
         ],
-        "helipad"
+        [
+          "==",
+          [
+            "get",
+            "feature_type"
+          ],
+          "helipad"
+        ]
       ]
     }
   ]

@@ -85,10 +85,25 @@
         "circle-opacity": 0.8
       },
       "filter": [
-        "!",
+        "all",
         [
-          "has",
-          "ourairports_match"
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "!",
+          [
+            "has",
+            "ourairports_match"
+          ]
         ]
       ]
     },
@@ -221,8 +236,23 @@
         ]
       },
       "filter": [
-        "has",
-        "ourairports_match"
+        "all",
+        [
+          "match",
+          [
+            "geometry-type"
+          ],
+          [
+            "Point",
+            "MultiPoint"
+          ],
+          true,
+          false
+        ],
+        [
+          "has",
+          "ourairports_match"
+        ]
       ]
     }
   ]
